@@ -22,61 +22,73 @@
 </div>
 
 <figure>
-<svg viewBox="0 0 640 475" role="img" aria-labelledby="sys-t sys-d">
+<svg viewBox="0 0 670 540" class="halo" role="img" aria-labelledby="sys-t sys-d">
 <title id="sys-t">The parts of Meshkeep</title>
-<desc id="sys-d">At the top, the public MeshCore network of stock repeaters, unchanged. Below it, the organiser's own repeaters on masts, set to the event region so event messages stay on them. At the bottom left, a checkpoint: a phone linked by Bluetooth to a companion radio. At the bottom right, net control with a depot beside it. Radio links run from the checkpoint radio to the organiser repeaters and on to the depot. A sweep vehicle's radio swaps messages with the depot at close range over ESP-NOW.</desc>
+<desc id="sys-d">Inside the event region: the group's own repeater on a mast, and a public repeater whose owner opted in for the day. Both carry the event's messages between a checkpoint and the depot at net control. Outside the region, a public repeater with no change relays a station's checks and catch-up to the depot, for a checkpoint in a dip. The wider MeshCore network beyond them carries none of the event's messages. A sweep vehicle's radio swaps messages with the depot at close range over ESP-NOW.</desc>
 <defs>
-<symbol id="mast" viewBox="0 0 40 70"><path d="M20 4 V66 M8 66 L20 30 L32 66 M12 54 H28 M14 44 H26" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linejoin="round"/><path d="M10 8 a14 14 0 0 1 0 -0.1 M8 14 a14 14 0 0 1 4 -12 M32 14 a14 14 0 0 0 -4 -12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="mast" viewBox="0 0 40 70"><path d="M20 4 V66 M8 66 L20 30 L32 66 M12 54 H28 M14 44 H26" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linejoin="round"/><path d="M8 14 a14 14 0 0 1 4 -12 M32 14 a14 14 0 0 0 -4 -12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
 <symbol id="radio" viewBox="0 0 30 50"><rect x="3" y="16" width="24" height="32" rx="4" stroke="currentColor" stroke-width="2.5" fill="var(--paper)"/><path d="M21 16 V2" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><rect x="8" y="22" width="14" height="8" rx="1" stroke="currentColor" stroke-width="1.5" fill="none"/></symbol>
 <symbol id="phone" viewBox="0 0 26 46"><rect x="2" y="2" width="22" height="42" rx="5" stroke="currentColor" stroke-width="2.5" fill="var(--paper)"/><path d="M7 10 H19 M7 16 H19 M7 22 H15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
 <symbol id="depot" viewBox="0 0 60 56"><path d="M44 14 V2" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><rect x="2" y="14" width="56" height="40" rx="5" stroke="currentColor" stroke-width="2.5" fill="var(--panel)"/><path d="M10 26 H50 M10 34 H50 M10 42 H50" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
 </defs>
 
-<rect x="10" y="10" width="620" height="100" rx="10" class="f-panel"/>
-<text x="26" y="40" font-size="21" font-weight="700">Public MeshCore network</text>
-<text x="26" y="66" font-size="21" class="t-muted">Stock repeaters, unchanged</text>
-<use href="#mast" x="380" y="24" width="40" height="70" class="t-muted" style="color:var(--muted)"/>
-<use href="#mast" x="460" y="30" width="34" height="62" style="color:var(--muted)"/>
-<use href="#mast" x="540" y="24" width="40" height="70" style="color:var(--muted)"/>
+<rect x="10" y="10" width="640" height="70" rx="10" class="f-panel"/>
+<text x="26" y="40" font-size="21" font-weight="700">Wider MeshCore network</text>
+<text x="26" y="66" font-size="19" class="t-muted">The event's messages stay off it</text>
+<use href="#mast" x="440" y="20" width="30" height="52" style="color:var(--muted)"/>
+<use href="#mast" x="510" y="24" width="26" height="48" style="color:var(--muted)"/>
+<use href="#mast" x="580" y="20" width="30" height="52" style="color:var(--muted)"/>
 
-<text x="26" y="90" font-size="20" class="t-muted">Kept clear by the event region</text>
+<rect x="14" y="100" width="420" height="190" rx="14" class="s-route" stroke-width="1.5" stroke-dasharray="6 6" fill="none"/>
+<text x="30" y="126" font-size="18" class="t-route">Event region</text>
 
-<use href="#mast" x="140" y="140" width="56" height="98" style="color:var(--route)"/>
-<use href="#mast" x="410" y="140" width="56" height="98" style="color:var(--route)"/>
-<text x="303" y="164" font-size="20" font-weight="700" text-anchor="middle" class="t-route">Organiser repeaters</text>
-<text x="303" y="190" font-size="20" text-anchor="middle" class="t-muted">on masts, set to the</text>
-<text x="303" y="212" font-size="20" text-anchor="middle" class="t-muted">event region</text>
+<path class="s-route" stroke-width="2.5" stroke-dasharray="8 6" d="M138 190 L 294 190"/>
+<path class="s-route" stroke-width="2.5" stroke-dasharray="8 6" d="M106 390 L 114 268"/>
+<path class="s-route" stroke-width="2.5" stroke-dasharray="8 6" d="M346 290 L 420 380"/>
+<path class="s-muted" stroke-width="2.5" stroke-dasharray="2 6" stroke-linecap="round" d="M528 308 L 470 380"/>
+<path class="s-muted" stroke-width="2.5" stroke-dasharray="2 6" stroke-linecap="round" d="M596 390 L 576 308"/>
 
-<path class="s-route" stroke-width="2.5" stroke-dasharray="8 6" d="M104 330 L 168 240"/>
-<path class="s-route" stroke-width="2.5" stroke-dasharray="8 6" d="M196 232 L 410 232"/>
-<path class="s-route" stroke-width="2.5" stroke-dasharray="8 6" d="M450 240 L 500 318"/>
+<use href="#mast" x="92" y="136" width="52" height="92" style="color:var(--route)"/>
+<use href="#mast" x="294" y="136" width="52" height="92" style="color:var(--route)"/>
+<use href="#mast" x="526" y="136" width="52" height="92" style="color:var(--muted)"/>
+<g font-size="19" text-anchor="middle">
+<text x="118" y="256" font-weight="700" class="t-route">Group's repeater</text>
+<text x="320" y="256" font-weight="700" class="t-route">Public, opted in</text>
+<text x="320" y="278" class="t-muted">for the day</text>
+<text x="552" y="256" font-weight="700">Public, no change</text>
+<text x="552" y="278" class="t-muted">relays checks</text>
+<text x="552" y="298" class="t-muted">and catch-up</text>
+</g>
 
-<use href="#phone" x="30" y="350" width="34" height="58" style="color:var(--ink)"/>
-<path class="s-ink" stroke-width="2" d="M66 380 H 86"/>
-<use href="#radio" x="86" y="330" width="40" height="66" style="color:var(--ink)"/>
-<text x="26" y="436" font-size="20" font-weight="700">Checkpoint</text>
-<text x="26" y="460" font-size="20" class="t-muted">Phone and companion radio</text>
+<use href="#phone" x="30" y="400" width="34" height="58" style="color:var(--ink)"/>
+<path class="s-ink" stroke-width="2" d="M66 430 H 84"/>
+<use href="#radio" x="84" y="380" width="40" height="66" style="color:var(--ink)"/>
+<text x="26" y="486" font-size="20" font-weight="700">Checkpoint</text>
 
-<use href="#depot" x="470" y="320" width="76" height="70" style="color:var(--ink)"/>
-<text x="508" y="420" font-size="20" font-weight="700" text-anchor="middle">Depot at net control</text>
-<text x="508" y="442" font-size="20" class="t-muted" text-anchor="middle">Stores what it cannot read</text>
+<use href="#radio" x="230" y="380" width="40" height="66" style="color:var(--ink)"/>
+<path class="s-stored" stroke-width="3" stroke-dasharray="2 5" stroke-linecap="round" d="M276 414 L 404 414"/>
+<text x="340" y="402" font-size="17" text-anchor="middle" class="t-stored">ESP-NOW</text>
+<text x="250" y="486" font-size="20" font-weight="700" text-anchor="middle">Sweep</text>
 
-<use href="#radio" x="300" y="330" width="40" height="66" style="color:var(--ink)"/>
-<path class="s-stored" stroke-width="3" stroke-dasharray="2 5" stroke-linecap="round" d="M346 364 L 466 364"/>
-<text x="320" y="420" font-size="20" font-weight="700" text-anchor="middle">Sweep</text>
-<text x="406" y="352" font-size="18" text-anchor="middle" class="t-stored">ESP-NOW</text>
+<use href="#depot" x="406" y="372" width="76" height="70" style="color:var(--ink)"/>
+<text x="444" y="486" font-size="20" font-weight="700" text-anchor="middle">Depot</text>
+<text x="444" y="510" font-size="18" text-anchor="middle" class="t-muted">at net control</text>
+
+<use href="#radio" x="580" y="380" width="40" height="66" style="color:var(--ink)"/>
+<text x="600" y="486" font-size="20" font-weight="700" text-anchor="middle">Checkpoint</text>
+<text x="600" y="510" font-size="18" text-anchor="middle" class="t-muted">in a dip</text>
 </svg>
-<figcaption>Dashed lines are LoRa radio links. The event's floods stay on its own repeaters. A sweep vehicle passing the depot swaps everything at close range in seconds.</figcaption>
+<figcaption>Dashes carry the event's messages, inside the event region. Grey dots are a station's checks and catch-up passing through a public repeater on the way to the depot. Green is a sweep vehicle swapping everything with the depot at close range, in seconds.</figcaption>
 </figure>
 
 <div class="col">
 <h2>The parts</h2>
 <h3>Companion radios</h3>
 <p>The small LoRa radio each station carries, usually paired with a phone over Bluetooth. Stock MeshCore firmware works: the app keeps the outbox while the phone is connected. A Meshkeep firmware build keeps the outbox on the radio itself, so messages keep moving when the phone is in a pocket or flat.</p>
-<h3>Stock repeaters</h3>
-<p>The existing MeshCore network, untouched. To a repeater, Meshkeep traffic looks like ordinary private channel traffic.</p>
+<h3>Public repeaters</h3>
+<p>The existing MeshCore network. To a repeater, Meshkeep traffic looks like ordinary private channel traffic, so public repeaters can help an event with no change at all; more on that below.</p>
 <h3>Organiser repeaters</h3>
-<p>The event's own repeaters, on masts at high points along the route. Set to an event region, they keep event messages among themselves instead of spreading them across the county. They are optional.</p>
+<p>The event's own repeaters, on masts at high points along the route. Set to an event region, they keep event messages among themselves instead of spreading them across the country. A public repeater whose owner opts in for the day joins them. They are optional.</p>
 <h3>Depots</h3>
 <p>Small LoRa boards that keep a copy of the channel's messages and hand them back to anyone who missed them. A depot stores messages it cannot read, and only those carrying the channel's mark, so outsiders cannot fill it with junk. A depot can sit beside a repeater, or be one. An ESP32 depot can also swap messages with an ESP32 radio standing nearby, over a short-range link called ESP-NOW: everything outstanding in seconds.</p>
 <h3>The app</h3>
