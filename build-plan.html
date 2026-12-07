@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="format-detection" content="telephone=no">
 <title>Build plan and hardware - Meshkeep</title>
 <meta name="description" content="Meshkeep: a design for text messages over MeshCore that are never lost silently, for event marshalling groups.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -17,48 +18,33 @@
 <main id="main">
 <div class="col">
 <h1>Build plan and hardware</h1>
-<p class="lede">The design is written and reviewed. What comes next is mostly testing on cheap boards that run stock MeshCore today, then a trial alongside the voice net.</p>
+<p class="lede">The design is written and reviewed. Next come bench tests, then firmware, then a demonstration to the group on real radios, then a trial at an event alongside the voice net.</p>
 
 <h2>Phases</h2>
 <ol class="steps">
-<li class="done"><strong>Design. Done.</strong> Written up in full, independently reviewed in December 2026, and revised after the review.</li>
-<li><strong>Bench tests.</strong> A day with a few radios on a quiet frequency, away from the live network, checking that MeshCore behaves as the design assumes: regions, local broadcast, stock radios passing Meshkeep messages, real airtime, and how often a station misses a message.</li>
-<li><strong>Simulation.</strong> The design's timers run on a computer over deliberately lossy links, to check the promise holds before anything is built.</li>
-<li><strong>Talk to the MeshCore developers and UK repeater operators.</strong> Whether event traffic through their repeaters is welcome matters more than any bench result.</li>
-<li><strong>Prototype on stock radios.</strong> The depot and the app as software on a laptop or small computer, driving stock companion radios. No firmware changes.</li>
-<li><strong>First trial event.</strong> On the prototype, at a real event, alongside the voice net.</li>
-<li><strong>Firmware.</strong> Depots on small boards, and the Meshkeep companion build that keeps the outbox on the radio. This waits until the prototype has proved the design.</li>
+<li class="done"><strong>Design and review. Done.</strong> Written up in full, independently reviewed in December 2026, and revised after the review.</li>
+<li><strong>Bench tests with a prototype.</strong> A few radios on a quiet frequency, away from the live network, checking that MeshCore behaves as the design assumes: regions, local broadcast, stock radios passing Meshkeep messages, and how often a station misses a message.</li>
+<li><strong>Companion and depot firmware.</strong> Depots on small boards, and the Meshkeep companion build that keeps the outbox on the radio.</li>
+<li><strong>Demonstration to the group.</strong> On real firmware and real radios, not a laptop.</li>
+<li><strong>First event trial.</strong> At a real event, alongside the voice net.</li>
 </ol>
-<p>No dates are promised. The full design, every figure on this site, and the review are in the <a href="https://github.com/meshkeep/meshkeep-spec">design repository</a>.</p>
+<p>No dates are promised. The full design and the review are in the <a href="https://github.com/meshkeep/meshkeep-spec">design repository</a>.</p>
 
 <h2>Trial hardware</h2>
-<p>Enough for the bench and a first trial with three repeaters on masts. Every board here runs stock MeshCore now, so it is useful from the first bench day. The microSD boards become depots when the firmware exists; until then the trial depot is a laptop at net control driving one of the Heltecs.</p>
-<div class="table-wrap">
-<table>
-<thead><tr><th>Item</th><th>For</th><th class="n">Qty</th><th class="n">Each</th><th class="n">Total</th></tr></thead>
-<tbody>
-<tr><td>Heltec WiFi LoRa 32 V4, 868 MHz (ESP32-S3)</td><td>Organiser repeaters, and the prototype depot's radio</td><td class="n">4</td><td class="n">&pound;30</td><td class="n">&pound;120</td></tr>
-<tr><td>LilyGo T3-S3, SX1262, 868 MHz, microSD slot</td><td>Depots once firmware exists; spare radios until then</td><td class="n">2</td><td class="n">&pound;30</td><td class="n">&pound;60</td></tr>
-<tr><td>microSD card, 32 GB, high endurance</td><td>Depot storage</td><td class="n">2</td><td class="n">&pound;8</td><td class="n">&pound;16</td></tr>
-<tr><td>RAK WisBlock starter kit, RAK4631 (nRF52), 868 MHz</td><td>Low-power option for a solar or long-running site; about a tenth of an ESP32's draw</td><td class="n">1</td><td class="n">&pound;35</td><td class="n">&pound;35</td></tr>
-<tr><td>Solar panel, about 6 W, and a LiPo cell</td><td>For the RAK</td><td class="n">1</td><td class="n">&pound;25</td><td class="n">&pound;25</td></tr>
-<tr><td>868 MHz fibreglass collinear, N-type, about 6 dBi</td><td>Repeater masts</td><td class="n">3</td><td class="n">&pound;45</td><td class="n">&pound;135</td></tr>
-<tr><td>Low-loss feeder, N to SMA, 3 m</td><td>Repeater masts</td><td class="n">3</td><td class="n">&pound;15</td><td class="n">&pound;45</td></tr>
-<tr><td>IP65 enclosure with cable glands</td><td>Repeaters and depot</td><td class="n">4</td><td class="n">&pound;12</td><td class="n">&pound;48</td></tr>
-<tr><td>USB power bank, 20,000 mAh</td><td>A day's running for each repeater or depot</td><td class="n">4</td><td class="n">&pound;22</td><td class="n">&pound;88</td></tr>
-<tr><td>Heltec V4 kit with case and battery</td><td>Companions for checkpoints without their own radio</td><td class="n">4</td><td class="n">&pound;40</td><td class="n">&pound;160</td></tr>
-</tbody>
-<tfoot><tr><td colspan="4">Total, approximate</td><td class="n">&pound;732</td></tr></tfoot>
-</table>
-</div>
-<p>Prices are typical UK figures including VAT, found online on 7 December 2026 and rounded. Boards are often cheaper from EU distributors that ship to the UK, and dearer as ready-built kits. Check before ordering.</p>
-<p>Not included: masts, guys and voice kit the group already has, phones, and the laptop for the prototype depot.</p>
+<p>The kinds of kit a trial needs. Every board here runs stock MeshCore today, so it is useful from the first bench day.</p>
+<ul>
+<li><strong>ESP32-S3 LoRa boards</strong>, such as the Heltec V4, for the group's own repeaters and for companion radios at checkpoints without one.</li>
+<li><strong>ESP32-S3 boards with a microSD slot</strong>, such as the LilyGo T3-S3, for depots, with high-endurance microSD cards.</li>
+<li><strong>A low-power nRF52 board</strong>, such as a RAK WisBlock kit, with a small solar panel, for a site that must run for days.</li>
+<li><strong>868 MHz mast antennas</strong> and low-loss feeder for the repeaters.</li>
+<li><strong>Weatherproof enclosures and USB power banks</strong> for a day on battery.</li>
+</ul>
 <h3>Buying notes</h3>
 <ul>
 <li>Order 868 MHz versions, not 915 or 433.</li>
-<li>The Heltec V4 can transmit well over the band's 500 mW ERP once a mast antenna is fitted. Set its power to suit the antenna.</li>
+<li>With a gain antenna on a mast, turn the board's transmit power down to stay within the band's power limit.</li>
 <li>Pick power banks that do not switch off at low current. Many do, and a LoRa board draws very little.</li>
-<li>ESP32 boards can swap messages with a depot at close range. The nRF52 board cannot, and has no WiFi, but runs far longer on a battery.</li>
+<li>ESP32 boards can swap messages with a depot at close range. The nRF52 boards cannot, and have no WiFi, but run far longer on a battery.</li>
 </ul>
 </div>
 

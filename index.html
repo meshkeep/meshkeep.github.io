@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="format-detection" content="telephone=no">
 <title>Meshkeep: text over MeshCore that does not go missing</title>
 <meta name="description" content="Meshkeep: a design for text messages over MeshCore that are never lost silently, for event marshalling groups.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -41,14 +42,14 @@
 
 <div class="col">
 <h2>The problem</h2>
-<p>MeshCore text is best effort. A message goes out once. If the marshal's radio was behind a hedge, the phone had dropped its Bluetooth link, or two radios keyed up together, the message is gone and nobody is told. For chat that is fine. For a checkpoint report saying which runners have passed, a missed message is a runner nobody can account for, and nobody notices until the sweep arrives.</p>
+<p>MeshCore text is best effort. A message goes out once. If the checkpoint is in a dip or behind a hill, the phone has dropped its Bluetooth link to the radio, two stations transmit at once, or a repeater is busy, the message is gone and nobody is told. For chat that is fine. For a checkpoint report saying which runners have passed, a missed message is a runner nobody can account for, and nobody notices until the sweep arrives.</p>
 <p>On voice, operators read back. Meshkeep gives text the same habit, without anyone having to do it.</p>
 
 <h2>The promise</h2>
 <ul class="promise">
 <li><strong>No silent loss.</strong> Every message is either still in the sender's outbox or held by a depot that has confirmed it. A depot is a small storage box on the event's network. The sender keeps its own copy too, in case that depot is lost.</li>
 <li><strong>You know what arrived.</strong> Each message shows where it has got to. Every station checks with the depots whenever it reconnects, spots anything it missed, and fetches it. Each sender's messages appear in order, with gaps marked rather than hidden.</li>
-<li><strong>Honest limits.</strong> Nothing can deliver to a radio that never comes back into range, and airtime is rationed by law. Meshkeep shows both on screen rather than guessing. An event can plan on about 50 full messages an hour.</li>
+<li><strong>Honest limits.</strong> Nothing can deliver to a radio that never comes back into range. When a message is not yet safe, Meshkeep says so on screen rather than guessing.</li>
 </ul>
 
 <h2>Alongside voice</h2>
