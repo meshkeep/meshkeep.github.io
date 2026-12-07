@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy and the rules - Meshkeep</title>
+<meta name="description" content="Meshkeep: a design for text messages over MeshCore that are never lost silently, for event marshalling groups.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+<a class="brand" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><path class="s-route" stroke-width="3" d="M3 24 C 10 24, 12 8, 20 8 S 29 14, 29 14"/><circle class="f-paper s-route" stroke-width="3" cx="20" cy="8" r="4"/><circle class="f-route" cx="3.5" cy="24" r="3"/></svg>Meshkeep</a>
+<nav class="route-nav" aria-label="Pages"><ol><li><a href="./">Home</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="on-the-day.html">On the day</a></li><li aria-current="page"><a href="privacy-and-rules.html">Privacy and the rules</a></li><li><a href="build-plan.html">Build plan and hardware</a></li></ol></nav>
+</header>
+<main id="main">
+<div class="col">
+<h1>Privacy and the rules</h1>
+<p class="lede">Meshkeep messages are encrypted, the boxes that store them cannot read them, and every radio is designed to stay inside the band's airtime limit. Here is how, and what it still gives away.</p>
+
+<h2>Encrypted like a private channel, and better</h2>
+<ul>
+<li>Every message is encrypted with the channel's key, exactly as on a MeshCore private channel.</li>
+<li>Inside that, a second layer adds a stronger seal. A message forged or altered by someone outside the channel is rejected, and repeated text does not show up as a repeated pattern on air.</li>
+<li>Depots cannot read what they store. A depot keeps each message exactly as it was heard, scrambled, and never holds the key that opens it. A stolen depot gives a thief nothing readable.</li>
+<li>Receipts give nothing away. "Stored" comes from a broadcast that serves every sender at once, so nothing on air links a sender to a message.</li>
+</ul>
+
+<h2>What it still gives away</h2>
+<ul>
+<li>As with any MeshCore channel, a listener can see that the channel is busy, and when.</li>
+<li>A station that missed something asks a depot for it. That request shows that someone near a particular repeater is following the channel.</li>
+<li>A depot is an archive. Someone who steals the channel's key later could fetch whatever the depots still hold. A fresh key for each event limits this.</li>
+<li>A depot's announcements show how busy it is and which stretches of the route it serves.</li>
+<li>Members are trusted. Anyone with the invite is inside, and one member could pretend to be another. The design makes that visible, not impossible.</li>
+</ul>
+
+<h2>Why encryption is allowed here</h2>
+<p>An amateur licence forbids messages encoded to obscure their meaning. Meshkeep does not use amateur bands or an amateur licence. MeshCore in the UK runs at 869.4 to 869.65 MHz, a licence-exempt short range device band open to anyone, within its limits: 500 mW ERP and 10% of any hour. The amateur rule on obscured messages does not apply there, and the band's own rules say nothing about message content.</p>
+<p>So a group can run its FM voice net under members' amateur licences and Meshkeep under the licence-exempt rules, side by side.</p>
+<p>The power limit counts the antenna. With a 6 dBi collinear on a mast, keep the board at about 22 dBm or below. Some boards can transmit far more than that.</p>
+
+<h2>Duty cycle</h2>
+<p>The band allows each transmitter 10% of any hour: six minutes. That applies to every station, depot and repeater separately.</p>
+<ul>
+<li><strong>MeshCore's own airtime setting is not enough.</strong> A radio that has been quiet can briefly send well over 10% of an hour, even at its strictest setting. Meshkeep turns that setting to strictest anyway, as a backstop only.</li>
+<li><strong>Every Meshkeep radio counts for itself.</strong> The app driving each companion radio, and every depot, keeps a running total of its own airtime over the last hour and stops at 8%, leaving a margin. A message over the limit waits as Queued, on screen.</li>
+<li><strong>Repeaters are kept in bounds by the budget.</strong> Meshkeep cannot count for a repeater, so the event's hourly message budget is sized from the airtime model to keep the busiest repeater under 10% with room to spare, and every station's app enforces it.</li>
+</ul>
+<p>In the worked example on the <a href="on-the-day.html">On the day</a> page, the depot uses about 140 seconds an hour at 50 messages, against its 288 second stop. Each checkpoint station uses under 1%.</p>
+</div>
+
+<p class="next">Next: <a href="build-plan.html">Build plan and hardware</a></p>
+</main>
+<footer class="site-foot">
+<p>Meshkeep is a design, not yet built. The full design, with every figure and decision behind this site, is at <a href="https://github.com/meshkeep/meshkeep-spec">github.com/meshkeep/meshkeep-spec</a>.</p>
+<p>An independent project built on MeshCore; not affiliated with or endorsed by the MeshCore team. Text CC BY 4.0.</p>
+</footer>
+</body>
+</html>

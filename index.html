@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meshkeep: text over MeshCore that does not go missing</title>
+<meta name="description" content="Meshkeep: a design for text messages over MeshCore that are never lost silently, for event marshalling groups.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+<a class="brand" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><path class="s-route" stroke-width="3" d="M3 24 C 10 24, 12 8, 20 8 S 29 14, 29 14"/><circle class="f-paper s-route" stroke-width="3" cx="20" cy="8" r="4"/><circle class="f-route" cx="3.5" cy="24" r="3"/></svg>Meshkeep</a>
+<nav class="route-nav" aria-label="Pages"><ol><li aria-current="page"><a href="./">Home</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="on-the-day.html">On the day</a></li><li><a href="privacy-and-rules.html">Privacy and the rules</a></li><li><a href="build-plan.html">Build plan and hardware</a></li></ol></nav>
+</header>
+<main id="main">
+<div class="col">
+<h1>Messages that arrive, or tell you they have not.</h1>
+<p class="lede">Meshkeep is a design for sending checkpoint reports and other short text over MeshCore at a marshalled walk or run, so that no message is ever lost without someone knowing. It works alongside FM voice, not instead of it.</p>
+<p class="status">This is a design, not working kit. It is written up in full and has been independently reviewed. Building starts with bench tests; see the <a href="build-plan.html">build plan</a>.</p>
+</div>
+
+<figure>
+<svg viewBox="0 0 900 170" role="img" aria-labelledby="hero-t hero-d">
+<title id="hero-t">Where a message is, at a glance</title>
+<desc id="hero-d">A route line with three stops. Queued: the message is in your outbox. Sent: a repeater was heard passing it on. Stored: a depot has confirmed it holds a copy.</desc>
+<path class="s-route" stroke-width="6" stroke-linecap="round" d="M60 70 L 840 70"/>
+<circle class="f-paper s-route" stroke-width="5" cx="80" cy="70" r="16"/>
+<circle class="f-paper s-route" stroke-width="5" cx="450" cy="70" r="16"/>
+<circle class="f-stored" cx="820" cy="70" r="20"/>
+<path d="M810 70 l7 8 l14 -16" fill="none" stroke="var(--paper)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="80" y="122" font-size="30" font-weight="700" text-anchor="start" dx="-16">Queued</text>
+<text x="80" y="150" font-size="20" class="t-muted" dx="-16">In your outbox</text>
+<text x="450" y="122" font-size="30" font-weight="700" text-anchor="middle">Sent</text>
+<text x="450" y="150" font-size="20" class="t-muted" text-anchor="middle">A repeater passed it on</text>
+<text x="840" y="122" font-size="30" font-weight="700" text-anchor="end" class="t-stored">Stored</text>
+<text x="840" y="150" font-size="20" class="t-muted" text-anchor="end">A depot holds a copy</text>
+</svg>
+</figure>
+
+<div class="col">
+<h2>The problem</h2>
+<p>MeshCore text is best effort. A message goes out once. If the marshal's radio was behind a hedge, the phone had dropped its Bluetooth link, or two radios keyed up together, the message is gone and nobody is told. For chat that is fine. For a checkpoint report saying which runners have passed, a missed message is a runner nobody can account for, and nobody notices until the sweep arrives.</p>
+<p>On voice, operators read back. Meshkeep gives text the same habit, without anyone having to do it.</p>
+
+<h2>The promise</h2>
+<ul class="promise">
+<li><strong>No silent loss.</strong> Every message is either still in the sender's outbox or held by a depot that has confirmed it. A depot is a small storage box on the event's network. The sender keeps its own copy too, in case that depot is lost.</li>
+<li><strong>You know what arrived.</strong> Each message shows where it has got to. Every station checks with the depots whenever it reconnects, spots anything it missed, and fetches it. Each sender's messages appear in order, with gaps marked rather than hidden.</li>
+<li><strong>Honest limits.</strong> Nothing can deliver to a radio that never comes back into range, and airtime is rationed by law. Meshkeep shows both on screen rather than guessing. An event can plan on about 50 full messages an hour.</li>
+</ul>
+
+<h2>Alongside voice</h2>
+<p>FM voice stays the main net, for urgent traffic and anything that needs a conversation. Meshkeep carries the lists that are tedious to read over the air and easy to mishear: runner numbers past a checkpoint, retirements, where the sweep has got to.</p>
+
+<h2>Built on what is already there</h2>
+<p>Meshkeep rides the MeshCore network as it is. Stock repeaters carry it unchanged, and stock companion radios work with it. Messages are encrypted at least as well as on a MeshCore private channel. Nothing needs an internet connection or mobile signal.</p>
+</div>
+
+<p class="next">Next: <a href="how-it-works.html">How it works</a></p>
+</main>
+<footer class="site-foot">
+<p>Meshkeep is a design, not yet built. The full design, with every figure and decision behind this site, is at <a href="https://github.com/meshkeep/meshkeep-spec">github.com/meshkeep/meshkeep-spec</a>.</p>
+<p>An independent project built on MeshCore; not affiliated with or endorsed by the MeshCore team. Text CC BY 4.0.</p>
+</footer>
+</body>
+</html>

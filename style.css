@@ -1,0 +1,317 @@
+/* Meshkeep site. No external assets. */
+
+:root {
+  --paper: #f4f6f6;
+  --panel: #e7ecec;
+  --ink: #1c2a33;
+  --muted: #52626c;
+  --rule: #c4cfd2;
+  --route: #b8195a;
+  --stored: #237a52;
+  --wait: #a8660d;
+  --contour: #b48a63;
+  --serif: Charter, "Bitstream Charter", "Sitka Text", Cambria, "Iowan Old Style", Georgia, serif;
+  --sans: "Avenir Next Condensed", "Roboto Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #121b21;
+    --panel: #1b272f;
+    --ink: #e2e9ec;
+    --muted: #9fb0b8;
+    --rule: #34444d;
+    --route: #f0679c;
+    --stored: #5cc893;
+    --wait: #e7a64a;
+    --contour: #8f6f52;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 1.125rem;
+  line-height: 1.62;
+}
+
+a { color: var(--route); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--route); outline-offset: 3px; border-radius: 2px; }
+
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; background: var(--paper); padding: 0.4rem 0.7rem; z-index: 2; }
+
+/* Header: the site name and a route-line navigation. The pages are a reading order, so they sit as stops on a line. */
+
+.site-head {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 1.4rem 1.25rem 0;
+}
+
+.brand {
+  font-family: var(--sans);
+  font-stretch: condensed;
+  font-weight: 700;
+  font-size: 1.35rem;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.brand svg { width: 1.6rem; height: 1.6rem; }
+
+.route-nav { margin-top: 1.1rem; }
+.route-nav ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  position: relative;
+}
+.route-nav ol::before {
+  content: "";
+  position: absolute;
+  left: 0.55rem;
+  right: 0.55rem;
+  top: 0.5rem;
+  border-top: 3px solid var(--route);
+}
+.route-nav li { position: relative; padding-top: 1.45rem; }
+.route-nav li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.05rem;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 3px solid var(--route);
+}
+.route-nav li[aria-current]::before { background: var(--route); }
+.route-nav a {
+  font-family: var(--sans);
+  font-stretch: condensed;
+  font-size: 0.98rem;
+  line-height: 1.2;
+  color: var(--ink);
+  text-decoration: none;
+  display: block;
+  padding-right: 0.5rem;
+}
+.route-nav a:hover { color: var(--route); }
+.route-nav li[aria-current] a { font-weight: 700; }
+
+/* Body column */
+
+main {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 2.2rem 1.25rem 3rem;
+}
+
+.col { max-width: 38rem; }
+
+h1, h2, h3 {
+  font-family: var(--sans);
+  font-stretch: condensed;
+  line-height: 1.12;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+}
+
+h1 {
+  font-size: clamp(2.2rem, 6.5vw, 3.7rem);
+  margin: 0 0 1.2rem;
+  max-width: 15ch;
+}
+h2 { font-size: 1.75rem; margin: 2.6rem 0 0.6rem; }
+h3 { font-size: 1.28rem; margin: 1.8rem 0 0.4rem; }
+
+p, ul, ol { margin: 0 0 1rem; }
+ul, ol { padding-left: 1.3rem; }
+li { margin-bottom: 0.35rem; }
+
+.lede { font-size: 1.28rem; line-height: 1.5; }
+
+.status {
+  border-left: 4px solid var(--wait);
+  padding: 0.2rem 0 0.2rem 1rem;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+/* Promise list on the home page */
+
+.promise { list-style: none; padding: 0; margin: 1.6rem 0 2rem; }
+.promise li {
+  border-top: 1px solid var(--rule);
+  padding: 0.9rem 0 0.9rem 0;
+  margin: 0;
+}
+.promise li:last-child { border-bottom: 1px solid var(--rule); }
+.promise strong {
+  display: block;
+  font-family: var(--sans);
+  font-stretch: condensed;
+  font-size: 1.3rem;
+  line-height: 1.2;
+  margin-bottom: 0.15rem;
+}
+
+/* Figures */
+
+figure { margin: 2rem 0 2.4rem; }
+figure svg { display: block; width: 100%; height: auto; max-width: 60rem; }
+figcaption {
+  font-size: 0.98rem;
+  color: var(--muted);
+  max-width: 38rem;
+  margin-top: 0.7rem;
+}
+
+svg text { font-family: var(--sans); font-stretch: condensed; fill: var(--ink); }
+svg .t-muted { fill: var(--muted); }
+svg .t-route { fill: var(--route); }
+svg .t-stored { fill: var(--stored); }
+svg .t-wait { fill: var(--wait); }
+svg .s-ink { stroke: var(--ink); fill: none; }
+svg .s-muted { stroke: var(--muted); fill: none; }
+svg .s-rule { stroke: var(--rule); fill: none; }
+svg .s-route { stroke: var(--route); fill: none; }
+svg .s-stored { stroke: var(--stored); fill: none; }
+svg .s-wait { stroke: var(--wait); fill: none; }
+svg .s-contour { stroke: var(--contour); fill: none; }
+svg .f-paper { fill: var(--paper); }
+svg .f-panel { fill: var(--panel); }
+svg .f-ink { fill: var(--ink); }
+svg .f-route { fill: var(--route); }
+svg .f-stored { fill: var(--stored); }
+svg .f-wait { fill: var(--wait); }
+
+/* Message states, shown as the app would show them */
+
+.states { list-style: none; padding: 0; margin: 1.2rem 0 1.6rem; }
+.states li {
+  display: grid;
+  grid-template-columns: 11rem 1fr;
+  gap: 1rem;
+  padding: 0.55rem 0;
+  border-top: 1px solid var(--rule);
+  margin: 0;
+}
+.states li:last-child { border-bottom: 1px solid var(--rule); }
+.state {
+  font-family: var(--sans);
+  font-stretch: condensed;
+  font-weight: 700;
+}
+.state.ok { color: var(--stored); }
+.state.hold { color: var(--wait); }
+
+/* Tables */
+
+.table-wrap { overflow-x: auto; margin: 1.2rem 0 1.6rem; }
+table { border-collapse: collapse; width: 100%; font-size: 1rem; }
+th, td { text-align: left; padding: 0.5rem 0.75rem 0.5rem 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-family: var(--sans); font-stretch: condensed; font-size: 1.05rem; }
+td.n, th.n { text-align: right; white-space: nowrap; }
+tfoot td { font-weight: 700; border-bottom: none; border-top: 2px solid var(--ink); }
+
+.figure-big {
+  font-family: var(--sans);
+  font-stretch: condensed;
+  font-weight: 700;
+  font-size: 1.3rem;
+}
+
+/* Steps that really are a sequence */
+
+.steps { counter-reset: step; list-style: none; padding: 0; }
+.steps > li {
+  counter-increment: step;
+  position: relative;
+  padding-left: 2.6rem;
+  margin-bottom: 1rem;
+}
+.steps > li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0.05rem;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  border: 2px solid var(--route);
+  color: var(--route);
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.55rem;
+  text-align: center;
+}
+.steps > li.done::before { background: var(--route); color: var(--paper); }
+
+.next {
+  margin-top: 2.6rem;
+  padding-top: 1rem;
+  border-top: 3px solid var(--route);
+  font-family: var(--sans);
+  font-stretch: condensed;
+  font-size: 1.2rem;
+}
+
+.site-foot {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 1.2rem 1.25rem 2.5rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+  border-top: 1px solid var(--rule);
+}
+.site-foot p { margin: 0 0 0.4rem; max-width: 44rem; }
+
+@media (max-width: 40rem) {
+  body { font-size: 1.06rem; }
+  .route-nav a { font-size: 0.86rem; }
+  .states li { grid-template-columns: 1fr; gap: 0; }
+  h2 { font-size: 1.5rem; }
+}
+
+/* Print: a short handout. No navigation, black on white, link targets spelled out. */
+
+@media print {
+  :root {
+    --paper: #fff; --panel: #eee; --ink: #000; --muted: #333; --rule: #999;
+    --route: #000; --stored: #000; --wait: #000; --contour: #777;
+  }
+  body { font-size: 10.5pt; line-height: 1.45; }
+  .route-nav, .skip, .next { display: none; }
+  .site-head { padding-top: 0; }
+  main { padding: 0.8rem 0 0; max-width: none; }
+  .col { max-width: none; }
+  h1 { font-size: 22pt; max-width: none; }
+  h2 { font-size: 15pt; margin-top: 1.4rem; break-after: avoid; }
+  h3 { break-after: avoid; }
+  figure, table, .states li, .promise li { break-inside: avoid; }
+  figure svg { max-height: 9cm; }
+  a { color: #000; text-decoration: none; }
+  main a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.85em; }
+  .site-foot { border-top: 1px solid #999; }
+}
+
+@page { margin: 16mm 15mm; }
+
+svg.halo text { paint-order: stroke; stroke: var(--paper); stroke-width: 6px; stroke-linejoin: round; }

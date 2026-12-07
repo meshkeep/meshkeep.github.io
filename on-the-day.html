@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>On the day - Meshkeep</title>
+<meta name="description" content="Meshkeep: a design for text messages over MeshCore that are never lost silently, for event marshalling groups.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+<a class="brand" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><path class="s-route" stroke-width="3" d="M3 24 C 10 24, 12 8, 20 8 S 29 14, 29 14"/><circle class="f-paper s-route" stroke-width="3" cx="20" cy="8" r="4"/><circle class="f-route" cx="3.5" cy="24" r="3"/></svg>Meshkeep</a>
+<nav class="route-nav" aria-label="Pages"><ol><li><a href="./">Home</a></li><li><a href="how-it-works.html">How it works</a></li><li aria-current="page"><a href="on-the-day.html">On the day</a></li><li><a href="privacy-and-rules.html">Privacy and the rules</a></li><li><a href="build-plan.html">Build plan and hardware</a></li></ol></nav>
+</header>
+<main id="main">
+<div class="col">
+<h1>On the day</h1>
+<p class="lede">A worked example: a sponsored walk with twelve organiser stations. Net control, nine checkpoints and two sweep vehicles, along a route covered by three of the group's own repeaters.</p>
+<p class="status">The figures on this page come from the design's airtime model. They are planning estimates until bench tests and a first event measure them.</p>
+</div>
+
+<figure>
+<svg viewBox="-20 -20 700 640" class="halo" role="img" aria-labelledby="ev-t ev-d" style="max-width:44rem">
+<title id="ev-t">An event laid out along a route</title>
+<desc id="ev-d">A route runs from the start, where net control and the depot sit beside the first organiser repeater, to the finish. Nine checkpoints are spaced along it. Three organiser repeaters on masts each cover one stretch, with about four stations in each stretch: net control and checkpoints 1 to 3 in the first, checkpoints 4 to 6 and a sweep vehicle in the second, checkpoints 7 to 9 and the second sweep vehicle in the third. On a busy site a second depot goes at the finish.</desc>
+<g class="s-contour" stroke-width="1.3" opacity="0.7">
+<ellipse cx="150" cy="159" rx="30" ry="22"/>
+<ellipse cx="150" cy="159" rx="57" ry="42"/>
+<ellipse cx="150" cy="159" rx="84" ry="62"/>
+<ellipse cx="340" cy="349" rx="30" ry="22"/>
+<ellipse cx="340" cy="349" rx="57" ry="42"/>
+<ellipse cx="340" cy="349" rx="84" ry="62"/>
+<ellipse cx="478" cy="449" rx="30" ry="22"/>
+<ellipse cx="478" cy="449" rx="57" ry="42"/>
+<ellipse cx="478" cy="449" rx="84" ry="62"/>
+</g>
+<circle cx="150" cy="145" r="155" class="s-muted" stroke-width="1.5" stroke-dasharray="6 7" fill="none"/>
+<circle cx="340" cy="335" r="155" class="s-muted" stroke-width="1.5" stroke-dasharray="6 7" fill="none"/>
+<circle cx="478" cy="435" r="155" class="s-muted" stroke-width="1.5" stroke-dasharray="6 7" fill="none"/>
+<path class="s-route" stroke-width="6" stroke-linecap="round" d="M60 95 C 200 40, 330 120, 300 220 C 270 320, 110 330, 160 430 C 210 520, 450 470, 590 540"/>
+<g style="color:var(--route)" transform="translate(136 115)"><path d="M14 0 V48 M4 48 L14 20 L24 48 M7 39 H21" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linejoin="round"/></g>
+<text x="166" y="137" font-size="20" font-weight="700" class="t-route">R1</text>
+<g style="color:var(--route)" transform="translate(326 305)"><path d="M14 0 V48 M4 48 L14 20 L24 48 M7 39 H21" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linejoin="round"/></g>
+<text x="356" y="327" font-size="20" font-weight="700" class="t-route">R2</text>
+<g style="color:var(--route)" transform="translate(464 405)"><path d="M14 0 V48 M4 48 L14 20 L24 48 M7 39 H21" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linejoin="round"/></g>
+<text x="494" y="427" font-size="20" font-weight="700" class="t-route">R3</text>
+<circle cx="155" cy="77" r="14" class="f-paper s-ink" stroke-width="2.5"/>
+<text x="155" y="83" font-size="17" font-weight="700" text-anchor="middle">1</text>
+<circle cx="237" cy="96" r="14" class="f-paper s-ink" stroke-width="2.5"/>
+<text x="237" y="102" font-size="17" font-weight="700" text-anchor="middle">2</text>
+<circle cx="296" cy="153" r="14" class="f-paper s-ink" stroke-width="2.5"/>
+<text x="296" y="159" font-size="17" font-weight="700" text-anchor="middle">3</text>
+<circle cx="254" cy="285" r="14" class="f-paper s-ink" stroke-width="2.5"/>
+<text x="254" y="291" font-size="17" font-weight="700" text-anchor="middle">4</text>
+<circle cx="186" cy="336" r="14" class="f-paper s-ink" stroke-width="2.5"/>
+<text x="186" y="342" font-size="17" font-weight="700" text-anchor="middle">5</text>
+<circle cx="152" cy="408" r="14" class="f-paper s-ink" stroke-width="2.5"/>
+<text x="152" y="414" font-size="17" font-weight="700" text-anchor="middle">6</text>
+<circle cx="279" cy="486" r="14" class="f-paper s-ink" stroke-width="2.5"/>
+<text x="279" y="492" font-size="17" font-weight="700" text-anchor="middle">7</text>
+<circle cx="374" cy="495" r="14" class="f-paper s-ink" stroke-width="2.5"/>
+<text x="374" y="501" font-size="17" font-weight="700" text-anchor="middle">8</text>
+<circle cx="468" cy="506" r="14" class="f-paper s-ink" stroke-width="2.5"/>
+<text x="468" y="512" font-size="17" font-weight="700" text-anchor="middle">9</text>
+<rect x="186" y="453" width="22" height="22" transform="rotate(45 197 464)" class="f-ink"/>
+<rect x="520" y="507" width="22" height="22" transform="rotate(45 531 518)" class="f-ink"/>
+<rect x="38" y="73" width="44" height="44" rx="6" class="f-ink"/>
+<path d="M48 89 H72 M48 97 H72 M48 105 H72" stroke="var(--paper)" stroke-width="2.5" stroke-linecap="round"/>
+<text x="38" y="61" font-size="22" font-weight="700">Start: net control and depot</text>
+<rect x="570" y="520" width="40" height="40" rx="6" class="f-paper s-ink" stroke-width="2.5" stroke-dasharray="5 4"/>
+<text x="612" y="510" font-size="20" font-weight="700" text-anchor="end">Finish</text>
+<text x="612" y="586" font-size="20" text-anchor="end" class="t-muted">Second depot, on a busy site</text>
+<g font-size="21"><circle cx="380" cy="48" r="10" class="f-paper s-ink" stroke-width="2.5"/><text x="400" y="54">Checkpoint</text>
+<rect x="372" y="70" width="16" height="16" transform="rotate(45 380 78)" class="f-ink"/><text x="400" y="84">Sweep vehicle</text>
+<circle cx="380" cy="110" r="12" fill="none" class="s-muted" stroke-width="1.5" stroke-dasharray="4 4"/><text x="400" y="116">Repeater coverage</text></g>
+</svg><figcaption>Each repeater covers one stretch of the route and about four stations. The depot sits at net control, beside the first repeater.</figcaption>
+</figure>
+
+<div class="col">
+<h2>Before the event</h2>
+<ol class="steps">
+<li>The organiser creates the event's channel and sets up each depot with it. The group's own repeaters are set to the event region, and to limit their own airtime.</li>
+<li>The app produces the invite as a QR code. It carries the channel's key, when it is valid, which depots to trust, the region and the event name.</li>
+<li>Each station scans it at the briefing. Treat it like a password: whoever holds it is inside. Show it in person or share it in a closed organisers' group; never send it over MeshCore.</li>
+</ol>
+<p>A station that joins late and has an ESP32 radio can stand by the depot at net control and catch up in seconds, instead of over the air.</p>
+
+<h2>Kit on the masts</h2>
+<p>The three repeaters go up on masts at high points, on battery for the day, each covering one stretch of the route. The depot sits at net control next to the first. Nothing is needed on public repeaters, and nothing on them changes.</p>
+
+<h2>Checkpoint reports</h2>
+<p>A full message is 101 characters. That holds a report of about 18 runner numbers:</p>
+<p class="figure-big">CP4 1042 thru 112 118 121 140 153 167 172 188 201 215 230 244 251 263 270 288 294 301</p>
+<p>So marshals batch numbers into reports rather than sending one per runner. A short message still costs about three quarters of a full one, because the receipt and any repairs do not shrink with it.</p>
+<p>The organiser sets the event's hourly budget, 50 messages by default. Each station's app shows its share, about four an hour here, and net control can be given more. A message over the share waits in the outbox as Queued, on screen, and goes when there is room.</p>
+
+<h2>What net control sees</h2>
+<ul>
+<li>Each checkpoint's reports in the order they were sent, with any gap marked.</li>
+<li>Against each message, how many depots hold it.</li>
+<li>When the app last checked with the depots. A report net control missed shows up as a gap, and is fetched.</li>
+</ul>
+
+<h2>How much it can carry</h2>
+<p>A full message takes about one and a half seconds on air. With its receipt and the odd repair for stations that missed it, each costs the busiest repeater about three and a half seconds. The law allows every transmitter six minutes an hour, and Meshkeep keeps a margin. That gives:</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Situation</th><th class="n">Full messages an hour, whole event</th></tr></thead>
+<tbody>
+<tr><td>Plan figure, own repeaters set to the event region</td><td class="n">about 50</td></tr>
+<tr><td>Ceiling, same set-up</td><td class="n">about 62</td></tr>
+<tr><td>Busy site: repeaters already carrying public traffic, more messages missed</td><td class="n">plan on 25</td></tr>
+<tr><td>No event region: public repeaters carry every message</td><td class="n">under 20</td></tr>
+</tbody>
+</table>
+</div>
+<p>Fifty full reports an hour is about 900 runner numbers. That allows for phones dropping their Bluetooth link a few times an hour and a late joiner catching up now and then. Voice carries the rest.</p>
+<h3>Why the region matters</h3>
+<p>Without a region, every message spreads as far as the public network carries it, using a slice of the legal airtime of every repeater it reaches, for traffic of no use to them. So Meshkeep caps such an event at 20 messages an hour, and the organiser should ask local repeater operators first. With the group's own repeaters set to a region, event messages stay on them and the event can send two and a half times as much. Some older repeaters forward region traffic anyway, so a region narrows the spread but may not end it.</p>
+<h3>On a busy site</h3>
+<p>If the event's repeaters are already carrying walkers' own MeshCore traffic, plan on about 25 an hour, catch late joiners up at net control, and put a second depot at the far end of the route. That halves the repairs crossing the first repeater.</p>
+
+<h2>Closing the event</h2>
+<p>Each event gets its own secret. Closing the event retires it. A lost radio or depot is shut out the same way, by issuing a new invite with a new secret to everyone else. A depot can also be dropped from an event with an updated invite, by QR or on air. A fresh secret per event also limits what anyone could later pull from a depot with a stolen key.</p>
+</div>
+
+<p class="next">Next: <a href="privacy-and-rules.html">Privacy and the rules</a></p>
+</main>
+<footer class="site-foot">
+<p>Meshkeep is a design, not yet built. The full design, with every figure and decision behind this site, is at <a href="https://github.com/meshkeep/meshkeep-spec">github.com/meshkeep/meshkeep-spec</a>.</p>
+<p>An independent project built on MeshCore; not affiliated with or endorsed by the MeshCore team. Text CC BY 4.0.</p>
+</footer>
+</body>
+</html>
