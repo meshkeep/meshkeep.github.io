@@ -24,7 +24,7 @@
 <figure>
 <svg viewBox="0 0 670 540" class="halo" role="img" aria-labelledby="sys-t sys-d">
 <title id="sys-t">The parts of Meshkeep</title>
-<desc id="sys-d">Inside the event region: the group's own repeater on a mast, and a public repeater whose owner opted in for the day. Both carry the event's messages between a checkpoint and the depot at net control. Outside the region, a public repeater with no change relays a station's checks and catch-up to the depot, for a checkpoint in a dip. The wider MeshCore network beyond them carries none of the event's messages. A sweep vehicle's radio swaps messages with the depot at close range over ESP-NOW.</desc>
+<desc id="sys-d">Inside the event region: two of the group's own repeaters on masts, carrying the event's messages between a checkpoint and the depot at net control. Outside the region, a public repeater, unchanged, relays a station's checks and catch-up to the depot, for a checkpoint in a dip. The wider MeshCore network beyond them carries none of the event's messages. A sweep vehicle's radio swaps messages with the depot at close range over ESP-NOW.</desc>
 <defs>
 <symbol id="mast" viewBox="0 0 40 70"><path d="M20 4 V66 M8 66 L20 30 L32 66 M12 54 H28 M14 44 H26" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linejoin="round"/><path d="M8 14 a14 14 0 0 1 4 -12 M32 14 a14 14 0 0 0 -4 -12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
 <symbol id="radio" viewBox="0 0 30 50"><rect x="3" y="16" width="24" height="32" rx="4" stroke="currentColor" stroke-width="2.5" fill="var(--paper)"/><path d="M21 16 V2" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><rect x="8" y="22" width="14" height="8" rx="1" stroke="currentColor" stroke-width="1.5" fill="none"/></symbol>
@@ -53,9 +53,8 @@
 <use href="#mast" x="526" y="136" width="52" height="92" style="color:var(--muted)"/>
 <g font-size="19" text-anchor="middle">
 <text x="118" y="256" font-weight="700" class="t-route">Group's repeater</text>
-<text x="320" y="256" font-weight="700" class="t-route">Public, opted in</text>
-<text x="320" y="278" class="t-muted">for the day</text>
-<text x="552" y="256" font-weight="700">Public, no change</text>
+<text x="320" y="256" font-weight="700" class="t-route">Group's repeater</text>
+<text x="552" y="256" font-weight="700">Public repeater</text>
 <text x="552" y="278" class="t-muted">relays checks</text>
 <text x="552" y="298" class="t-muted">and catch-up</text>
 </g>
@@ -86,9 +85,9 @@
 <h3>Companion radios</h3>
 <p>The small LoRa radio each station carries, usually paired with a phone over Bluetooth. Stock MeshCore firmware works: the app keeps the outbox while the phone is connected. A Meshkeep firmware build keeps the outbox on the radio itself, so messages keep moving when the phone is in a pocket or flat.</p>
 <h3>Public repeaters</h3>
-<p>The existing MeshCore network. To a repeater, Meshkeep traffic looks like ordinary private channel traffic, so public repeaters can help an event with no change at all; more on that below.</p>
+<p>The existing MeshCore network. To a repeater, Meshkeep traffic looks like ordinary private channel traffic, so public repeaters help an event exactly as their owners run them; more on that below.</p>
 <h3>Organiser repeaters</h3>
-<p>The event's own repeaters, on masts at high points along the route. Set to an event region, they keep event messages among themselves instead of spreading them across the country. A public repeater whose owner opts in for the day joins them. They are optional.</p>
+<p>The event's own repeaters, on masts at high points along the route. Set to an event region, they keep event messages among themselves instead of spreading them across the country. They are optional.</p>
 <h3>Depots</h3>
 <p>Small LoRa boards that keep a copy of the channel's messages and hand them back to anyone who missed them. A depot stores messages it cannot read, and only those carrying the channel's mark, so outsiders cannot fill it with junk. A depot can sit beside a repeater, or be one. An ESP32 depot can also swap messages with an ESP32 radio standing nearby, over a short-range link called ESP-NOW: everything outstanding in seconds.</p>
 <h3>The app</h3>
@@ -182,8 +181,8 @@
 <p>An event can lean on public MeshCore repeaters safely, and they do useful work.</p>
 <ul>
 <li><strong>Safe to carry.</strong> A public repeater only ever handles scrambled event traffic it cannot read. It cannot slip in anything a depot would store or a station would accept. At worst it drops a packet, and Meshkeep already catches that like any other miss.</li>
-<li><strong>Useful with no change.</strong> When the best route to a depot runs through a public repeater, it relays a station's checks and catch-up like any other traffic. A checkpoint in a dip, for example, can reach net control by way of a public repeater on a hilltop.</li>
-<li><strong>More useful for the day, by choice.</strong> A repeater owner can opt in by adding the event's region, a single setting removed afterwards. The event's own messages then use that site too, without spreading across the country.</li>
+<li><strong>Useful with no change.</strong> When the best route to a depot runs through a public repeater, it relays a station's checks, catch-up and the depot's announcements like any other traffic. A checkpoint in a dip, for example, can reach net control by way of a public repeater on a hilltop. Nobody asks the owner to do anything.</li>
+<li><strong>Spared the broadcasts.</strong> Each message is broadcast once, on the group's own repeaters inside the event region. Public repeaters carry only the follow-up traffic routed through them, never a broadcast across the country.</li>
 </ul>
 </div>
 
