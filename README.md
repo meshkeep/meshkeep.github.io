@@ -1,5 +1,7 @@
 # meshkeep.github.io
 
+Meshkeep adds guaranteed delivery to MeshCore private channels for event organisers. Guides for organisers and members: https://meshkeep.github.io/guides/. Design: https://github.com/meshkeep/meshkeep-spec.
+
 The Meshkeep website: what Meshkeep is, how it works, guides for organisers and members, privacy, and current status.
 
 It is plain hand-written HTML and one `style.css`, with no generator and no external assets. GitHub Pages serves it from `main`. The design and the code live in the other repos in the `meshkeep` organisation; the site only explains them.
