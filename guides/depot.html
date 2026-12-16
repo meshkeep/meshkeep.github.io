@@ -43,8 +43,8 @@ sudo cp target/release/mkhost /usr/local/bin/</code></pre>
 <h2>Create the invite and set up the depot</h2>
 <p>Do these steps on a machine you trust, in a private folder. An invite holds the channel's secret: it goes to the screen and to the file you name, readable only by you, and never to a log.</p>
 <ol class="steps">
-<li>Create the event's invite. Dates are UTC days; it is valid from the start of the first to the end of the last. This first file is a working copy: do not hand it out. <code>--qr-svg</code> also writes its QR code as an image, readable only by you.
-<pre><code>mkhost invite create --event "Event name" --from 2027-03-06 --until 2027-03-07 --out invite.txt --qr-svg invite.svg</code></pre></li>
+<li>Create the event's invite. Dates are UTC days; it is valid from the start of the first to the end of the last. This first file is a working copy: do not hand it out.
+<pre><code>mkhost invite create --event "Event name" --from 2027-03-06 --until 2027-03-07 --out invite.txt</code></pre></li>
 <li>Create the depot's keys from it. This prints the new depot's ID and writes <code>depot.toml</code>, which holds the depot's keys: keep it private. It refuses to overwrite an existing file.
 <pre><code>mkhost provision --invite-file invite.txt --out depot.toml</code></pre></li>
 <li>Reissue the invite with the depot's ID. This is the invite you hand to members. It is printed as <code>MESHKEEP:</code> text and as a QR code in the terminal, which scans on a dark terminal only. <code>invite.svg</code> is the same code as an image to share with members.
@@ -63,7 +63,8 @@ sudo install -m 0644 deploy/field-test/mkhost-depot.service /etc/systemd/system/
 <pre><code>sudo systemctl daemon-reload
 sudo systemctl enable --now mkhost-depot</code></pre>
 <p>The service keeps the stored messages in <code>/var/lib/meshkeep-depot</code> and restarts itself if it stops. If the radio drops off, the depot tries again every few seconds.</p>
-<p>To run it by hand instead, use a folder you own: <code>mkhost depot --config depot.toml --radio /dev/ttyACM0 --data ~/meshkeep-depot</code>. The radio can also be given as <code>host:port</code>.</p>
+<p>To run it by hand instead, use a folder you own. The radio can also be given as <code>host:port</code>.</p>
+<pre><code>mkhost depot --config depot.toml --radio /dev/ttyACM0 --data ~/meshkeep-depot</code></pre>
 
 <h2>Check it is working</h2>
 <pre><code>systemctl status mkhost-depot
@@ -89,7 +90,7 @@ journalctl -u mkhost-depot -f</code></pre>
 <ol class="steps">
 <li>Stop the depot: <code>sudo systemctl disable --now mkhost-depot</code>.</li>
 <li>Copy <code>/var/lib/meshkeep-depot</code> if you want a record. Stored messages are unreadable without the channel's key.</li>
-<li>Delete the data and the keys: <code>sudo rm -rf /var/lib/meshkeep-depot /etc/meshkeep-depot</code>, then <code>shred -u invite.txt depot.toml</code>.</li>
+<li>Delete the data and the keys: <code>sudo rm -rf /var/lib/meshkeep-depot /etc/meshkeep-depot</code>, then <code>shred -u invite.txt invite.svg depot.toml</code>.</li>
 <li>Retire the invite: delete every copy you made, and do not reuse it.</li>
 </ol>
 <p>Each event gets its own channel secret and its own depot setup. A backup holds the depot's keys: keep it private or delete it.</p>
