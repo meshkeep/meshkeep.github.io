@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="format-detection" content="telephone=no">
+<title>Troubleshooting - Meshkeep</title>
+<meta name="description" content="Symptom, cause and fix for the problems members, organisers and depot operators meet with Meshkeep.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+<a class="brand" href="../"><svg viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="220" fill="#36283D"/><path fill="#FFB39B" fill-rule="evenodd" d="M192 246h152v102h92V246h152v102h92V246h152v345a94 94 0 0 1-94 94H453L296 794V685h-10a94 94 0 0 1-94-94zm149 206a29 29 0 0 0 0 58h342a29 29 0 0 0 0-58zm0 103a29 29 0 0 0 0 58h216a29 29 0 0 0 0-58z"/></svg>Meshkeep</a>
+<nav class="route-nav" aria-label="Pages"><ol><li><a href="../">Home</a></li><li><a href="../how-it-works.html">How it works</a></li><li aria-current="page"><a href="./">Guides</a></li><li><a href="../privacy-and-rules.html">Privacy</a></li><li><a href="../status.html">Status</a></li></ol></nav>
+</header>
+<main id="main">
+<div class="col">
+<h1>Troubleshooting</h1>
+<p class="lede">Find the message you see, then the fix. Grouped by who it affects.</p>
+<p>On this page: <a href="#member">Member</a>, <a href="#organiser">Organiser</a>, <a href="#depot">Depot</a>.</p>
+
+<h2 id="member">Member</h2>
+
+<h3>Not a Meshkeep invite.</h3>
+<p>The text is not a whole invite. Paste it again, or scan the QR code. It starts with <code>MESHKEEP:</code> and must not be cut or edited.</p>
+
+<h3>Connect a radio first.</h3>
+<p>Joining needs your companion radio connected to the app. Connect it, then join.</p>
+
+<h3>Leave the current channel first.</h3>
+<p>You can be in one Meshkeep channel at a time. Open it, then the menu at the top right, then Leave channel.</p>
+
+<h3>Connect the radio to leave.</h3>
+<p>Leaving frees the radio's channel slot, so the radio must be connected. Connect it, then leave.</p>
+
+<h3>No free channel slot on the radio. Remove a channel, then join again.</h3>
+<p>The radio has no spare channel slot. Remove a channel you do not need from the radio, then join again.</p>
+
+<h3>Over 101 bytes. Shorten the text.</h3>
+<p>One message holds 101 characters; accented letters and symbols count for more. Shorten it, or send two.</p>
+
+<h3>Too many unsent messages. Wait, then send.</h3>
+<p>Your outbox is full of messages still waiting to go. Wait until some show Sent, then send.</p>
+
+<h3>No more messages this session. Restart the app.</h3>
+<p>The app has used up what it can send until it is restarted. Close the app fully and open it again. Your held messages are kept.</p>
+
+<h3>Cannot save to the phone. Free space.</h3>
+<p>The phone is too full for the app to keep its records. Free some space. The app keeps trying and clears this when saving works again.</p>
+
+<h3>Depot X is not storing.</h3>
+<p>That depot is not accepting messages, so it is not counted in Stored. Tell the organiser; see "Depot log says state full or state stuck" below. Other depots still count.</p>
+
+<h3>A message sits on Waiting for a depot or No depot in reach</h3>
+<p>No depot has heard you or confirmed the message. Move to higher ground or closer to a repeater, and keep the radio connected. When a depot is heard the message goes. Tap Try again to send it now. If every station sees this, ask the organiser to check the depot.</p>
+
+<h3>Checked with depot at is old</h3>
+<p>The app has not heard from a depot since that time. Check the radio is connected, move if you can, then choose Catch up from the menu. If it stays old, you are out of reach of a depot; use voice for anything urgent.</p>
+
+<h3>Message missing never fills</h3>
+<p>The depot may not hold it: the sender was out of reach, or it is older than the depots keep, in which case it changes to Expired. Choose Catch up, then ask the sender to repeat it by voice or send it again.</p>
+
+<h3>The invite shows the wrong dates, or the channel does not work</h3>
+<p>An invite is valid only between the dates shown under the event name when you join. Outside them, ask the organiser for a current invite.</p>
+
+<h3>Meshkeep and the original MeshCore Open app are both installed</h3>
+<p>A radio talks to one app at a time. Close the other app, and connect from Meshkeep. Do not run both against the same radio.</p>
+
+<h2 id="organiser">Organiser</h2>
+
+<h3>A member cannot join</h3>
+<p>Check they have the whole invite, with no edits, and that today is inside its dates. Check their radio has a free channel slot. Do not send an invite over MeshCore; hand it over in person or in a closed group.</p>
+
+<h3>Members never see Stored</h3>
+<p>No depot is confirming. Check the depot is running and its radio is connected; see the depot entries below.</p>
+
+<h3>A lost phone or radio</h3>
+<p>Whoever holds the invite is inside. Make a new invite with a new secret using <code>mkhost invite create</code>, set up the depot again from it (see <a href="depot.html">Depot setup</a>), and give it to everyone else.</p>
+
+<h2 id="depot">Depot</h2>
+
+<h3>Depot log says radio lost</h3>
+<p>The radio's USB link dropped. The depot retries every few seconds and carries on when it returns. Check the cable and the power supply, and that nothing else has opened the port. Repeated drops usually mean a poor cable or a weak supply.</p>
+
+<h3>Depot log says radio connect failed</h3>
+<p>The depot could not open the radio. Check the path given to <code>--radio</code>, that the radio is plugged in, and that you may use the port (on Linux, membership of the <code>dialout</code> group). It keeps trying.</p>
+
+<h3>Depot log says state full or state stuck</h3>
+<p>Full: the store is full and the depot is dropping its oldest messages to make room; it still works. Stuck: the depot cannot store, and members see Depot X is not storing. It retries by itself every 10 minutes. Check the computer's free disk space and its storage card. If it stays stuck, stop it, then start it again with the same data folder.</p>
+
+<h3>Depot log has lines starting limit</h3>
+<p>A message was too long to capture, or a reply was too long to send. See the limits on <a href="depot.html#limits">Depot setup</a>. These are not message loss.</p>
+
+<h3>mkhost: invite is not valid</h3>
+<p>The depot tool did not accept the text given to <code>--invite</code>. Quote the whole invite, including <code>MESHKEEP:</code>.</p>
+
+<h3>Depot refuses to start, naming a file in its data folder</h3>
+<p>A stored file is unreadable. Follow the message: stop the depot, restore the file from a backup or delete it, then start again.</p>
+
+<p class="next">Next: <a href="faq.html">FAQ</a></p>
+</div>
+</main>
+<footer class="site-foot">
+<p>An independent project built on MeshCore; not affiliated with or endorsed by the MeshCore team. Text CC BY 4.0.</p>
+<p><a href="https://github.com/meshkeep/meshkeep-spec">Design and source</a> | <a href="../privacy.html">App privacy</a></p>
+</footer>
+</body>
+</html>
