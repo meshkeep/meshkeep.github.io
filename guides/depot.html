@@ -28,61 +28,78 @@
 
 <h2>Kit</h2>
 <ul>
-<li>A small Linux computer, such as a Raspberry Pi.</li>
-<li>A companion radio on stock MeshCore firmware, on USB. Its radio settings are the ones your group already uses.</li>
-<li>The event's invite, the text starting <code>MESHKEEP:</code>. Making invites is not available yet.</li>
+<li>A Debian or Ubuntu computer with systemd, such as a Raspberry Pi.</li>
+<li>A companion radio on stock MeshCore firmware, on USB. Set its frequency, bandwidth, spreading factor and coding rate to what your group already uses, before you start.</li>
 </ul>
 
 <h2>Install</h2>
-<p>There is no package or ready-made download yet. Build it from the <a href="https://github.com/meshkeep/meshkeep-core">meshkeep-core</a> source with a current Rust toolchain.</p>
+<p>There is no package or ready-made download yet. Build <code>mkhost</code> from the <a href="https://github.com/meshkeep/meshkeep-core">meshkeep-core</a> source with a current Rust toolchain.</p>
 <pre><code>git clone https://github.com/meshkeep/meshkeep-core
 cd meshkeep-core
-cargo build --release -p meshkeep-host</code></pre>
-<p>The program is <code>target/release/meshkeep-host</code>. The examples below call it <code>meshkeep-host</code>. Run it with no arguments to see its usage.</p>
+cargo build --release -p meshkeep-host
+sudo cp target/release/mkhost /usr/local/bin/</code></pre>
+<p>Run <code>mkhost</code> with no arguments to see its usage.</p>
 
-<h2>Set up the depot</h2>
-<p>Create the depot's keys from the invite. The invite goes in quotes.</p>
-<pre><code>meshkeep-host provision --invite "MESHKEEP:..." --out depot.toml</code></pre>
-<p>This writes <code>depot.toml</code>, readable only by you, and prints the new depot's ID. The file holds the depot's keys: keep it private and out of backups that others can read. It refuses to overwrite an existing file.</p>
-<p>Adding the depot's ID to the invite, so that members trust it, is not available yet.</p>
-<p>Plug in the radio, find its port (often <code>/dev/ttyACM0</code> or <code>/dev/ttyUSB0</code>), and start the depot.</p>
-<pre><code>meshkeep-host depot --config depot.toml --radio /dev/ttyACM0 --data /var/lib/meshkeep-depot</code></pre>
-<p>This runs until you stop it. The data folder is created if needed and holds the stored messages. If the radio drops off, the depot tries again every few seconds. To start it at boot, run it from your system's service manager.</p>
-<p>A radio reachable over the network can be given as <code>host:port</code> instead of a serial port.</p>
+<h2>Create the invite and set up the depot</h2>
+<p>Do these steps on a machine you trust, in a private folder. An invite holds the channel's secret: it goes to the screen and to the file you name, readable only by you, and never to a log.</p>
+<ol class="steps">
+<li>Create the event's invite. Dates are UTC days; it is valid from the start of the first to the end of the last. This first file is a working copy: do not hand it out.
+<pre><code>mkhost invite create --event "Event name" --from 2027-03-06 --until 2027-03-07 --out invite.txt</code></pre></li>
+<li>Create the depot's keys from it. This prints the new depot's ID and writes <code>depot.toml</code>, which holds the depot's keys: keep it private. It refuses to overwrite an existing file.
+<pre><code>mkhost provision --invite "$(cat invite.txt)" --out depot.toml</code></pre></li>
+<li>Reissue the invite with the depot's ID. This is the invite you hand to members. It is printed as <code>MESHKEEP:</code> text and as a QR code drawn in text, which scans on a dark terminal; on a light one, invert the colours.
+<pre><code>mkhost invite reissue --in invite.txt --add-depot DEPOT-ID --out invite.txt</code></pre></li>
+<li>Install and start the depot, below.</li>
+</ol>
+<p>Only the reissued invite goes to members. Treat it like a password; never send it over MeshCore.</p>
+
+<h2>Install and start the depot</h2>
+<p>The <code>deploy/field-test</code> folder in meshkeep-core holds a service file. Put <code>depot.toml</code> where the service reads it, and install the service:</p>
+<pre><code>sudo useradd --system --home-dir /var/lib/meshkeep-depot --shell /usr/sbin/nologin meshkeep-depot
+sudo install -d -m 0700 -o meshkeep-depot -g meshkeep-depot /etc/meshkeep-depot
+sudo install -m 0600 -o meshkeep-depot -g meshkeep-depot depot.toml /etc/meshkeep-depot/depot.toml
+sudo install -m 0644 deploy/field-test/mkhost-depot.service /etc/systemd/system/</code></pre>
+<p>Plug in the radio and find its stable path with <code>ls /dev/serial/by-id/</code>. Put it after <code>--radio</code> in <code>/etc/systemd/system/mkhost-depot.service</code>, then start it:</p>
+<pre><code>sudo systemctl daemon-reload
+sudo systemctl enable --now mkhost-depot</code></pre>
+<p>The service keeps the stored messages in <code>/var/lib/meshkeep-depot</code> and restarts itself if it stops. If the radio drops off, the depot tries again every few seconds.</p>
+<p>To run it by hand instead, use a folder you own: <code>mkhost depot --config depot.toml --radio /dev/ttyACM0 --data ~/meshkeep-depot</code>. The radio can also be given as <code>host:port</code>.</p>
 
 <h2>Check it is working</h2>
-<p>The depot prints one plain line per event. Look for these.</p>
+<pre><code>systemctl status mkhost-depot
+journalctl -u mkhost-depot -f</code></pre>
+<p>The depot prints one plain line per event.</p>
 <ul>
 <li><code>radio connected</code>: the companion is talking.</li>
 <li><code>start depot=... store=... record=...</code>: the depot's ID and what it found in its data folder.</li>
-<li><code>state running</code>: ready to store. <code>state full</code> means the store is full and the oldest messages are being dropped. <code>state stuck</code> means it cannot store.</li>
 <li><code>rx ...</code> lines appear as channel traffic is heard.</li>
+<li>No <code>state</code> line means it is running normally. <code>state full</code> means the store is full and the oldest messages are being dropped. <code>state stuck</code> means it cannot store. <code>state running</code> appears only when it recovers from one of those.</li>
 </ul>
-<p>Send a message from a member's phone. It should show Sent, then Stored (1). The channel screen shows Checked with depot at, with a recent time.</p>
+<p>Once a member has joined with the reissued invite, a message they send should show Sent, then Stored (1), and their channel screen shows Checked with depot at with a recent time.</p>
 <p>Lines starting <code>radio lost</code> or <code>radio connect failed</code> mean the radio dropped or could not be opened; see <a href="troubleshooting.html">Troubleshooting</a>.</p>
 
 <h2 id="limits">Know the limits</h2>
 <ul>
 <li>A message that has passed through a long chain of repeaters may be too long for the depot to capture. The depot logs a line starting <code>limit</code> when it skips one. Site it near net control so few repeaters lie between.</li>
 <li>For the same reason it can answer a far-off station only along a short route.</li>
-<li>If these show up in a test, they are limits of the depot, not message loss on the air.</li>
+<li>These are limits of the depot, not message loss on the air.</li>
 </ul>
 
 <h2>After the event</h2>
 <ol class="steps">
-<li>Stop the depot (Ctrl-C in its terminal, or stop its service).</li>
-<li>Copy the data folder if you want a record. Stored messages are unreadable without the channel's key.</li>
-<li>Delete the data folder and <code>depot.toml</code>.</li>
+<li>Stop the depot: <code>sudo systemctl disable --now mkhost-depot</code>.</li>
+<li>Copy <code>/var/lib/meshkeep-depot</code> if you want a record. Stored messages are unreadable without the channel's key.</li>
+<li>Delete the data and the keys: <code>sudo rm -rf /var/lib/meshkeep-depot /etc/meshkeep-depot</code>, then <code>shred -u invite.txt depot.toml</code>.</li>
+<li>Retire the invite: delete every copy you made, and do not reuse it.</li>
 </ol>
-<p>Each event gets its own channel secret and its own depot setup. Do not reuse a depot's files for the next event.</p>
-<p>Depots on small radio boards are not available yet.</p>
+<p>Each event gets its own channel secret and its own depot setup. A backup holds the depot's keys: keep it private or delete it.</p>
 
 <p class="next">Next: <a href="troubleshooting.html">Troubleshooting</a></p>
 </div>
 </main>
 <footer class="site-foot">
 <p>An independent project built on MeshCore; not affiliated with or endorsed by the MeshCore team. Text CC BY 4.0.</p>
-<p><a href="https://github.com/meshkeep/meshkeep-spec">Design and source</a></p>
+<p><a href="https://github.com/meshkeep/meshkeep-spec">Design and source</a> | <a href="../privacy.html">App privacy</a></p>
 </footer>
 </body>
 </html>
