@@ -315,3 +315,9 @@ tfoot td { font-weight: 700; border-bottom: none; border-top: 2px solid var(--in
 @page { margin: 16mm 15mm; }
 
 svg.halo text { paint-order: stroke; stroke: var(--paper); stroke-width: 6px; stroke-linejoin: round; }
+
+/* Guides index */
+.guides { list-style: none; padding: 0; margin: 1.4rem 0 1.8rem; }
+.guides li { padding: 0.55rem 0; border-top: 1px solid var(--rule); }
+.guides li:last-child { border-bottom: 1px solid var(--rule); }
+.guides .soon { color: var(--muted); font-family: var(--sans); font-size: 0.95rem; margin-left: 0.6rem; }

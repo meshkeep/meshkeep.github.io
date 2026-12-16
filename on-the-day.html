@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="format-detection" content="telephone=no">
 <title>On the day - Meshkeep</title>
-<meta name="description" content="Meshkeep: a design for text messages over MeshCore that are never lost silently, for event marshalling groups.">
+<meta name="description" content="Meshkeep: text messages over MeshCore that are never lost silently, for event marshalling groups.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
@@ -14,13 +14,13 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
 <a class="brand" href="./"><svg viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="220" fill="#36283D"/><path fill="#FFB39B" fill-rule="evenodd" d="M192 246h152v102h92V246h152v102h92V246h152v345a94 94 0 0 1-94 94H453L296 794V685h-10a94 94 0 0 1-94-94zm149 206a29 29 0 0 0 0 58h342a29 29 0 0 0 0-58zm0 103a29 29 0 0 0 0 58h216a29 29 0 0 0 0-58z"/></svg>Meshkeep</a>
-<nav class="route-nav" aria-label="Pages"><ol><li><a href="./">Home</a></li><li><a href="how-it-works.html">How it works</a></li><li aria-current="page"><a href="on-the-day.html">On the day</a></li><li><a href="privacy-and-rules.html">Privacy and the rules</a></li><li><a href="build-plan.html">Build plan and hardware</a></li></ol></nav>
+<nav class="route-nav" aria-label="Pages"><ol><li><a href="./">Home</a></li><li><a href="how-it-works.html">How it works</a></li><li aria-current="page"><a href="guides/">Guides</a></li><li><a href="privacy-and-rules.html">Privacy</a></li><li><a href="status.html">Status</a></li></ol></nav>
 </header>
 <main id="main">
 <div class="col">
 <h1>On the day</h1>
 <p class="lede">A worked example: a sponsored walk with twelve organiser stations. Net control, nine checkpoints and two sweep vehicles, along a route covered by three of the group's own repeaters.</p>
-<p class="status">This shows how the design is meant to work. None of it has run at an event yet.</p>
+<p class="status">This is how an event is meant to run. It has not been used at a real event yet.</p>
 </div>
 
 <figure>
@@ -84,10 +84,9 @@
 <h2>Before the event</h2>
 <ol class="steps">
 <li>The organiser creates the event's channel and sets up each depot with it. The group's own repeaters are set to the event region.</li>
-<li>The app produces the invite as a QR code. It carries the channel's key, when it is valid, which depots to trust, the region and the event name.</li>
-<li>Each station scans it at the briefing. Treat it like a password: whoever holds it is inside. Show it in person or share it in a closed organisers' group; never send it over MeshCore.</li>
+<li>The organiser makes the invite, a QR code or a line of text. It carries the channel's key, when it is valid, which depots to trust, the region and the event name.</li>
+<li>Each station scans or pastes it at the briefing. Treat it like a password: whoever holds it is inside. Show it in person or share it in a closed organisers' group; never send it over MeshCore.</li>
 </ol>
-<p>A station that joins late and has an ESP32 radio can stand by the depot at net control and catch up in seconds, instead of over the air.</p>
 
 <h2>Kit on the masts</h2>
 <p>The three repeaters go up on masts at high points, on battery for the day, each covering one stretch of the route. The depot sits at net control next to the first. Set to the event region, the repeaters keep event messages among themselves rather than spreading them across the country. Public repeaters need no change, and can help; see <a href="how-it-works.html">How it works</a>.</p>
@@ -95,7 +94,7 @@
 <h2>Checkpoint reports</h2>
 <p>A full message is 101 characters. That holds a report of about 18 runner numbers:</p>
 <p class="figure-big">CP4 1042 thru 112 118 121 140 153 167 172 188 201 215 230 244 251 263 270 288 294 301</p>
-<p>So marshals batch numbers into reports rather than sending one per runner. Fewer, fuller messages are kinder to the network.</p>
+<p>So marshals batch numbers into reports rather than sending one per runner.</p>
 
 <h2>What net control sees</h2>
 <ul>
@@ -106,14 +105,14 @@
 <p>Voice stays the main net throughout.</p>
 
 <h2>Closing the event</h2>
-<p>Each event gets its own secret. Closing the event retires it. A lost radio or depot is shut out the same way, by issuing a new invite with a new secret to everyone else. A depot can also be dropped from an event with an updated invite, by QR or on air. A fresh secret per event also limits what anyone could later pull from a depot with a stolen key.</p>
+<p>Each event gets its own secret. Closing the event retires it. A lost radio or depot is shut out the same way, by issuing a new invite with a new secret to everyone else. A depot can also be dropped from an event with an updated invite. A fresh secret per event also limits what anyone could later pull from a depot with a stolen key.</p>
 </div>
 
 <p class="next">Next: <a href="privacy-and-rules.html">Privacy and the rules</a></p>
 </main>
 <footer class="site-foot">
-<p>Meshkeep is a design, not yet built. The full design, with every figure and decision behind this site, is at <a href="https://github.com/meshkeep/meshkeep-spec">github.com/meshkeep/meshkeep-spec</a>.</p>
 <p>An independent project built on MeshCore; not affiliated with or endorsed by the MeshCore team. Text CC BY 4.0.</p>
+<p><a href="https://github.com/meshkeep/meshkeep-spec">Design and source</a></p>
 </footer>
 </body>
 </html>
