@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="format-detection" content="telephone=no">
+<title>App privacy - Meshkeep</title>
+<meta name="description" content="What the Meshkeep app stores, what it sends and who it contacts.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+<a class="brand" href="./"><svg viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="220" fill="#36283D"/><path fill="#FFB39B" fill-rule="evenodd" d="M192 246h152v102h92V246h152v102h92V246h152v345a94 94 0 0 1-94 94H453L296 794V685h-10a94 94 0 0 1-94-94zm149 206a29 29 0 0 0 0 58h342a29 29 0 0 0 0-58zm0 103a29 29 0 0 0 0 58h216a29 29 0 0 0 0-58z"/></svg>Meshkeep</a>
+<nav class="route-nav" aria-label="Pages"><ol><li><a href="./">Home</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="guides/">Guides</a></li><li><a href="privacy-and-rules.html">Privacy</a></li><li><a href="status.html">Status</a></li></ol></nav>
+</header>
+<main id="main">
+<div class="col">
+<h1>App privacy</h1>
+<p class="lede">The Meshkeep app has no account, no analytics and no server of ours. Nothing you do in it is sent to the Meshkeep project, and it collects and shares no personal data.</p>
+<p>Last changed 16 December 2026. For how Meshkeep messages are protected, see <a href="privacy-and-rules.html">Privacy and the rules</a>.</p>
+<h2>What stays on your phone</h2>
+<ul>
+<li>The invite for the channel you joined, the channel's messages, and a log of when each message was sent, stored and received.</li>
+<li>The app is built on MeshCore Open, so it also keeps your MeshCore contacts, direct and channel messages, settings, map pictures you have looked at, and any backup files you export.</li>
+<li>The Meshkeep log is only shared when you tap Export log. It holds times and message states, never message text or keys.</li>
+</ul>
+<h2>Your radio</h2>
+<p>The app talks to your MeshCore radio over Bluetooth, USB cable, or Wi-Fi to the address you type in. Wi-Fi connects only to that address. Messages leave your phone only through the radio. The radio itself broadcasts its name, and its position if you set one, and public MeshCore channels use a key everyone knows.</p>
+<h2>Optional features that contact other companies</h2>
+<p>Each of these sends your phone's internet address to the company named, and nothing else unless stated.</p>
+<ul>
+<li><strong>Maps.</strong> Opening a map fetches map pictures from OpenStreetMap, which sees the area you are looking at. If you pick a Stadia Maps style, the pictures come from Stadia Maps instead, with the app's map key attached to each request.</li>
+<li><strong>Online map layer.</strong> Off until you choose Online or Both on the map. It asks map.meshcoreopen.org for repeaters in the area you are viewing.</li>
+<li><strong>Link images and GIFs.</strong> Off by default. A link in a message is never opened by the app until you tap it, and then it opens in your browser. A GIF from Giphy loads only when you tap it. If you turn on automatic link images, the app fetches them from the sites linked.</li>
+<li><strong>Line of sight.</strong> Sends the coordinates of points along the path you are checking to Open-Meteo, to get ground heights.</li>
+<li><strong>Translation and image models.</strong> Off by default. Tapping download fetches a model file from Hugging Face. After that they run on the phone.</li>
+<li><strong>Photo upload.</strong> Only if you enter your own IPFS service in settings. Pictures you attach go to that service.</li>
+</ul>
+<p>Their own privacy policies apply to what they receive.</p>
+<h2>Permissions</h2>
+<ul>
+<li><strong>Bluetooth.</strong> To find and connect to your radio. Android 11 and older also ask for location, because Android requires it for Bluetooth scanning. The app does not read your phone's location.</li>
+<li><strong>Camera.</strong> To scan an invite QR code. Nothing is recorded or kept.</li>
+<li><strong>Notifications and background running.</strong> To keep the radio connection open and alert you to new messages.</li>
+<li><strong>Local network (iPhone).</strong> To reach a radio over Wi-Fi.</li>
+<li><strong>Photos.</strong> Only when you pick a photo to send, or save one.</li>
+</ul>
+<h2>Deleting your data</h2>
+<p>Leave channel erases the invite, messages and log of the Meshkeep channel only. Contacts, other messages, settings and exports stay until you delete them in the app or uninstall it, which removes everything the app stored. Messages already delivered to other members, and copies held by depots in the field, are not under the app's control.</p>
+<h2>Contact</h2>
+<p>Questions, corrections or requests: open an issue at <a href="https://github.com/meshkeep/meshkeep-spec/issues">github.com/meshkeep/meshkeep-spec/issues</a>.</p>
+<!-- CONTACT_EMAIL -->
+</div>
+</main>
+<footer class="site-foot">
+<p>An independent project built on MeshCore; not affiliated with or endorsed by the MeshCore team. Text CC BY 4.0.</p>
+<p><a href="https://github.com/meshkeep/meshkeep-spec">Design and source</a> | <a href="privacy.html">App privacy</a></p>
+</footer>
+</body>
+</html>
