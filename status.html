@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="format-detection" content="telephone=no">
+<title>Status - Meshkeep</title>
+<meta name="description" content="Meshkeep: text messages over MeshCore that are never lost silently, for event marshalling groups.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+<a class="brand" href="./"><svg viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="220" fill="#36283D"/><path fill="#FFB39B" fill-rule="evenodd" d="M192 246h152v102h92V246h152v102h92V246h152v345a94 94 0 0 1-94 94H453L296 794V685h-10a94 94 0 0 1-94-94zm149 206a29 29 0 0 0 0 58h342a29 29 0 0 0 0-58zm0 103a29 29 0 0 0 0 58h216a29 29 0 0 0 0-58z"/></svg>Meshkeep</a>
+<nav class="route-nav" aria-label="Pages"><ol><li><a href="./">Home</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="guides/">Guides</a></li><li><a href="privacy-and-rules.html">Privacy</a></li><li aria-current="page"><a href="status.html">Status</a></li></ol></nav>
+</header>
+<main id="main">
+<div class="col">
+<h1>Status</h1>
+<p class="lede">Meshkeep is at an early stage. The core parts work and early testers are next. Radio firmware is still to come.</p>
+
+<h2>Works today</h2>
+<ul>
+<li><strong>The core library.</strong> Everything that makes a message safe: sending, storing, checking and catching up.</li>
+<li><strong>The depot.</strong> Runs on a small Linux computer with a stock companion radio attached.</li>
+<li><strong>The Meshkeep app.</strong> Join a Meshkeep channel by invite, send messages, see each message's state, and catch up on what you missed. Ordinary MeshCore channels and messages work as before.</li>
+</ul>
+
+<h2>Test builds</h2>
+<p>Android: a signed APK from the <a href="https://github.com/meshkeep/meshkeep-app/releases">Releases page</a> of the app. iPhone: TestFlight, through a public link. Neither is published yet.</p>
+
+<h2>Not yet</h2>
+<ul>
+<li>Meshkeep radio firmware, which keeps the outbox on the radio.</li>
+<li>Depots on small radio boards.</li>
+<li>Close-range sync from a sweep vehicle.</li>
+<li>The radio's own web page.</li>
+<li>Making invites in the app.</li>
+</ul>
+<p>No dates are promised. The roadmap is in the <a href="https://github.com/meshkeep/meshkeep-spec">design repository</a>.</p>
+
+<h2>Hardware</h2>
+<p>The kinds of kit a trial needs. Every board here runs stock MeshCore today, so it is useful straight away.</p>
+<ul>
+<li><strong>ESP32-S3 LoRa boards</strong> for the group's own repeaters and for companion radios at checkpoints without one.</li>
+<li><strong>ESP32-S3 boards with a microSD slot</strong> for depots, with high-endurance microSD cards.</li>
+<li><strong>A low-power nRF52 board</strong> with a small solar panel, for a site that must run for days.</li>
+<li><strong>868 MHz mast antennas</strong> and low-loss feeder for the repeaters.</li>
+<li><strong>Weatherproof enclosures and USB power banks</strong> for a day on battery.</li>
+</ul>
+<h3>Buying notes</h3>
+<ul>
+<li>Order 868 MHz versions, not 915 or 433.</li>
+<li>Pick power banks that do not switch off at low current. Many do, and a LoRa board draws very little.</li>
+<li>ESP32 boards will be able to swap messages with a depot at close range once that is built. The nRF52 boards will not, and have no WiFi, but run far longer on a battery.</li>
+</ul>
+</div>
+</main>
+<footer class="site-foot">
+<p>An independent project built on MeshCore; not affiliated with or endorsed by the MeshCore team. Text CC BY 4.0.</p>
+<p><a href="https://github.com/meshkeep/meshkeep-spec">Design and source</a></p>
+</footer>
+</body>
+</html>

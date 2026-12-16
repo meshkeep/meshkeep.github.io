@@ -2,57 +2,11 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="format-detection" content="telephone=no">
-<title>Build plan and hardware - Meshkeep</title>
-<meta name="description" content="Meshkeep: a design for text messages over MeshCore that are never lost silently, for event marshalling groups.">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css">
+<meta http-equiv="refresh" content="0; url=status.html">
+<title>Status - Meshkeep</title>
+<link rel="canonical" href="status.html">
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="site-head">
-<a class="brand" href="./"><svg viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="220" fill="#36283D"/><path fill="#FFB39B" fill-rule="evenodd" d="M192 246h152v102h92V246h152v102h92V246h152v345a94 94 0 0 1-94 94H453L296 794V685h-10a94 94 0 0 1-94-94zm149 206a29 29 0 0 0 0 58h342a29 29 0 0 0 0-58zm0 103a29 29 0 0 0 0 58h216a29 29 0 0 0 0-58z"/></svg>Meshkeep</a>
-<nav class="route-nav" aria-label="Pages"><ol><li><a href="./">Home</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="on-the-day.html">On the day</a></li><li><a href="privacy-and-rules.html">Privacy and the rules</a></li><li aria-current="page"><a href="build-plan.html">Build plan and hardware</a></li></ol></nav>
-</header>
-<main id="main">
-<div class="col">
-<h1>Build plan and hardware</h1>
-<p class="lede">The design is written and reviewed. Next come bench tests, then firmware, then a demonstration to the group on real radios, then a trial at an event alongside the voice net.</p>
-
-<h2>Phases</h2>
-<ol class="steps">
-<li class="done"><strong>Design and review. Done.</strong> Written up in full, independently reviewed in December 2026, and revised after the review.</li>
-<li><strong>Bench tests with a prototype.</strong> A few radios on a quiet frequency, away from the live network, checking that MeshCore behaves as the design assumes: regions, local broadcast, stock radios passing Meshkeep messages, and how often a station misses a message.</li>
-<li><strong>Companion and depot firmware.</strong> Depots on small boards, and the Meshkeep companion build that keeps the outbox on the radio.</li>
-<li><strong>Demonstration to the group.</strong> On real firmware and real radios, not a laptop.</li>
-<li><strong>First event trial.</strong> At a real event, alongside the voice net.</li>
-</ol>
-<p>No dates are promised. The full design and the review are in the <a href="https://github.com/meshkeep/meshkeep-spec">design repository</a>.</p>
-
-<h2>Trial hardware</h2>
-<p>The kinds of kit a trial needs. Every board here runs stock MeshCore today, so it is useful from the first bench day.</p>
-<ul>
-<li><strong>ESP32-S3 LoRa boards</strong>, such as the Heltec V4, for the group's own repeaters and for companion radios at checkpoints without one.</li>
-<li><strong>ESP32-S3 boards with a microSD slot</strong>, such as the LilyGo T3-S3, for depots, with high-endurance microSD cards.</li>
-<li><strong>A low-power nRF52 board</strong>, such as a RAK WisBlock kit, with a small solar panel, for a site that must run for days.</li>
-<li><strong>868 MHz mast antennas</strong> and low-loss feeder for the repeaters.</li>
-<li><strong>Weatherproof enclosures and USB power banks</strong> for a day on battery.</li>
-</ul>
-<h3>Buying notes</h3>
-<ul>
-<li>Order 868 MHz versions, not 915 or 433.</li>
-<li>Pick power banks that do not switch off at low current. Many do, and a LoRa board draws very little.</li>
-<li>ESP32 boards can swap messages with a depot at close range. The nRF52 boards cannot, and have no WiFi, but run far longer on a battery.</li>
-</ul>
-</div>
-
-
-</main>
-<footer class="site-foot">
-<p>Meshkeep is a design, not yet built. The full design, with every figure and decision behind this site, is at <a href="https://github.com/meshkeep/meshkeep-spec">github.com/meshkeep/meshkeep-spec</a>.</p>
-<p>An independent project built on MeshCore; not affiliated with or endorsed by the MeshCore team. Text CC BY 4.0.</p>
-</footer>
+<p>This page has moved: <a href="status.html">Status</a>.</p>
 </body>
 </html>
