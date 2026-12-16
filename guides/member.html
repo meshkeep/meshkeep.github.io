@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="format-detection" content="telephone=no">
+<title>Member guide - Meshkeep</title>
+<meta name="description" content="How to install Meshkeep, join your event channel and read what each message state means.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+<a class="brand" href="../"><svg viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="220" fill="#36283D"/><path fill="#FFB39B" fill-rule="evenodd" d="M192 246h152v102h92V246h152v102h92V246h152v345a94 94 0 0 1-94 94H453L296 794V685h-10a94 94 0 0 1-94-94zm149 206a29 29 0 0 0 0 58h342a29 29 0 0 0 0-58zm0 103a29 29 0 0 0 0 58h216a29 29 0 0 0 0-58z"/></svg>Meshkeep</a>
+<nav class="route-nav" aria-label="Pages"><ol><li><a href="../">Home</a></li><li><a href="../how-it-works.html">How it works</a></li><li aria-current="page"><a href="./">Guides</a></li><li><a href="../privacy-and-rules.html">Privacy</a></li><li><a href="../status.html">Status</a></li></ol></nav>
+</header>
+<main id="main">
+<div class="col">
+<h1>Member guide</h1>
+<p class="lede">For checkpoint marshals, sweeps and net control operators. Five minutes from install to your first message.</p>
+
+<h2>What it does for you</h2>
+<p>A message you send either arrives or shows you that it has not. Each one carries a label saying where it has got to.</p>
+<p>FM voice stays the main net. Use Meshkeep for the lists: runner numbers past a checkpoint, retirements, where the sweep is.</p>
+
+<h2>Install</h2>
+<ul>
+<li>iPhone: the organiser sends a TestFlight link. Accept it in TestFlight and install Meshkeep.</li>
+<li>Android: the organiser sends a link to an APK. Open it and allow the install when the phone asks.</li>
+</ul>
+<p>Meshkeep is also an ordinary MeshCore app. Your normal channels and direct messages work in it as before.</p>
+
+<h2>Connect your radio</h2>
+<p>Connect your companion radio as you always do. Nothing on the radio needs changing.</p>
+
+<h2>Join the event channel</h2>
+<p>The organiser gives you an invite, as a QR code or a line of text starting <code>MESHKEEP:</code>. Treat it like a password: whoever holds it is inside. Never send it over MeshCore.</p>
+<ol class="steps">
+<li>On the Channels screen, tap the add button.</li>
+<li>Under JOIN EXISTING, tap Join a Meshkeep channel.</li>
+<li>Tap Scan and point the camera at the QR code, or tap Paste if you were sent text.</li>
+<li>Check the event name and the dates under it, then tap Join.</li>
+</ol>
+<p>Scanning the QR code with the add sheet's own scanner (Scan a QR Code) opens the same screen.</p>
+<p>The channel then appears in the Channels list under the event name. It takes one of the radio's channel slots. You can be in one Meshkeep channel at a time.</p>
+
+<h2>Sending</h2>
+<p>Type in the Message box and tap Send. One message holds 101 characters; accented letters and symbols count for more. Put several runner numbers in one report rather than sending one per runner:</p>
+<p><code>CP4 1042 thru 112 118 121 140 153 167 172 188 201</code></p>
+
+<h2>What the labels mean</h2>
+<p>Each message you send shows one of these under it.</p>
+<ul class="states">
+<li><span class="state">Queued</span><span>In your outbox, not yet transmitted.</span></li>
+<li><span class="state">Sent</span><span>Transmitted. No depot has confirmed it yet; the app is checking.</span></li>
+<li><span class="state hold">Waiting for a depot</span><span>Not confirmed, and no depot heard yet. The app keeps trying for up to 30 minutes.</span></li>
+<li><span class="state hold">No depot in reach</span><span>The message is held. The app sends it when a depot is heard, or when you tap Try again.</span></li>
+<li><span class="state ok">Stored (2)</span><span>That many depots hold a copy, so anyone who missed it can still get it. It does not mean anyone has read it.</span></li>
+<li><span class="state">Expired</span><span>Older than the depots keep.</span></li>
+</ul>
+<p>There is no "failed". A message that is not yet safe stays on screen and says so.</p>
+<p>A depot is a small box, usually at net control, that keeps a copy of the channel's messages for anyone who missed them.</p>
+<p>Notes you may see in the message list.</p>
+<ul class="states">
+<li><span class="state">Message missing</span><span>One message from another station is missing. It is filled in when the app catches up.</span></li>
+<li><span class="state">Messages may be missing</span><span>The app knows something is missing but not how many.</span></li>
+<li><span class="state">Expired</span><span>A missing message the depots no longer keep. It will not arrive.</span></li>
+<li><span class="state">Conflicting messages</span><span>Two different messages claim the same place from the same sender. Both are shown. Check by voice.</span></li>
+<li><span class="state">Unreadable message</span><span>Something arrived that the app could not read. Ask the sender to send it again.</span></li>
+<li><span class="state">Earlier messages on the depot</span><span>Messages from before you joined or reconnected. Tap Load to fetch them.</span></li>
+</ul>
+
+<h2>Catch up</h2>
+<p>At the top of the channel, Checked with depot at hh:mm shows when the app last heard from a depot. The app checks every time the radio reconnects.</p>
+<p>If the time is old, you may have gaps you cannot see yet. Open the menu at the top right and choose Catch up. If it stays old, you are probably out of reach of a depot; see <a href="troubleshooting.html">Troubleshooting</a>.</p>
+
+<h2>After the event</h2>
+<p>Open the menu at the top right and choose Leave channel, then confirm. The radio must be connected. This frees the radio's channel slot and removes the channel and its messages from the phone.</p>
+
+<p class="next">Next: <a href="troubleshooting.html">Troubleshooting</a> or the <a href="faq.html">FAQ</a></p>
+</div>
+</main>
+<footer class="site-foot">
+<p>An independent project built on MeshCore; not affiliated with or endorsed by the MeshCore team. Text CC BY 4.0.</p>
+<p><a href="https://github.com/meshkeep/meshkeep-spec">Design and source</a></p>
+</footer>
+</body>
+</html>

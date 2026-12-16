@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="format-detection" content="telephone=no">
+<title>Depot setup - Meshkeep</title>
+<meta name="description" content="How an organiser sets up and runs a Meshkeep depot on a small Linux computer with a stock companion radio.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+<a class="brand" href="../"><svg viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="220" fill="#36283D"/><path fill="#FFB39B" fill-rule="evenodd" d="M192 246h152v102h92V246h152v102h92V246h152v345a94 94 0 0 1-94 94H453L296 794V685h-10a94 94 0 0 1-94-94zm149 206a29 29 0 0 0 0 58h342a29 29 0 0 0 0-58zm0 103a29 29 0 0 0 0 58h216a29 29 0 0 0 0-58z"/></svg>Meshkeep</a>
+<nav class="route-nav" aria-label="Pages"><ol><li><a href="../">Home</a></li><li><a href="../how-it-works.html">How it works</a></li><li aria-current="page"><a href="./">Guides</a></li><li><a href="../privacy-and-rules.html">Privacy</a></li><li><a href="../status.html">Status</a></li></ol></nav>
+</header>
+<main id="main">
+<div class="col">
+<h1>Depot setup</h1>
+<p class="lede">For an organiser who is comfortable installing software on a Raspberry Pi. You do not need to be a developer.</p>
+
+<h2>What a depot is, and where it goes</h2>
+<p>A depot keeps a copy of the channel's messages and hands them back to anyone who missed them. It cannot read what it stores.</p>
+<p>Put it beside net control, or at a high point that the event's stations can reach. It needs steady power: mains, or a large battery for the day.</p>
+<p>For now a depot is a small Linux computer with a stock companion radio on USB. Depots on small radio boards are not available yet.</p>
+
+<h2>Kit</h2>
+<ul>
+<li>A small Linux computer, such as a Raspberry Pi.</li>
+<li>A companion radio on stock MeshCore firmware, on USB. Its radio settings are the ones your group already uses.</li>
+<li>The event's invite, the text starting <code>MESHKEEP:</code>. Making invites is not available yet.</li>
+</ul>
+
+<h2>Install</h2>
+<p>There is no package or ready-made download yet. Build it from the <a href="https://github.com/meshkeep/meshkeep-core">meshkeep-core</a> source with a current Rust toolchain.</p>
+<pre><code>git clone https://github.com/meshkeep/meshkeep-core
+cd meshkeep-core
+cargo build --release -p meshkeep-host</code></pre>
+<p>The program is <code>target/release/meshkeep-host</code>. The examples below call it <code>meshkeep-host</code>. Run it with no arguments to see its usage.</p>
+
+<h2>Set up the depot</h2>
+<p>Create the depot's keys from the invite. The invite goes in quotes.</p>
+<pre><code>meshkeep-host provision --invite "MESHKEEP:..." --out depot.toml</code></pre>
+<p>This writes <code>depot.toml</code>, readable only by you, and prints the new depot's ID. The file holds the depot's keys: keep it private and out of backups that others can read. It refuses to overwrite an existing file.</p>
+<p>Adding the depot's ID to the invite, so that members trust it, is not available yet.</p>
+<p>Plug in the radio, find its port (often <code>/dev/ttyACM0</code> or <code>/dev/ttyUSB0</code>), and start the depot.</p>
+<pre><code>meshkeep-host depot --config depot.toml --radio /dev/ttyACM0 --data /var/lib/meshkeep-depot</code></pre>
+<p>This runs until you stop it. The data folder is created if needed and holds the stored messages. If the radio drops off, the depot tries again every few seconds. To start it at boot, run it from your system's service manager.</p>
+<p>A radio reachable over the network can be given as <code>host:port</code> instead of a serial port.</p>
+
+<h2>Check it is working</h2>
+<p>The depot prints one plain line per event. Look for these.</p>
+<ul>
+<li><code>radio connected</code>: the companion is talking.</li>
+<li><code>start depot=... store=... record=...</code>: the depot's ID and what it found in its data folder.</li>
+<li><code>state running</code>: ready to store. <code>state full</code> means the store is full and the oldest messages are being dropped. <code>state stuck</code> means it cannot store.</li>
+<li><code>rx ...</code> lines appear as channel traffic is heard.</li>
+</ul>
+<p>Send a message from a member's phone. It should show Sent, then Stored (1). The channel screen shows Checked with depot at, with a recent time.</p>
+<p>Lines starting <code>radio lost</code> or <code>radio connect failed</code> mean the radio dropped or could not be opened; see <a href="troubleshooting.html">Troubleshooting</a>.</p>
+
+<h2 id="limits">Know the limits</h2>
+<ul>
+<li>A message that has passed through a long chain of repeaters may be too long for the depot to capture. The depot logs a line starting <code>limit</code> when it skips one. Site it near net control so few repeaters lie between.</li>
+<li>For the same reason it can answer a far-off station only along a short route.</li>
+<li>If these show up in a test, they are limits of the depot, not message loss on the air.</li>
+</ul>
+
+<h2>After the event</h2>
+<ol class="steps">
+<li>Stop the depot (Ctrl-C in its terminal, or stop its service).</li>
+<li>Copy the data folder if you want a record. Stored messages are unreadable without the channel's key.</li>
+<li>Delete the data folder and <code>depot.toml</code>.</li>
+</ol>
+<p>Each event gets its own channel secret and its own depot setup. Do not reuse a depot's files for the next event.</p>
+<p>Depots on small radio boards are not available yet.</p>
+
+<p class="next">Next: <a href="troubleshooting.html">Troubleshooting</a></p>
+</div>
+</main>
+<footer class="site-foot">
+<p>An independent project built on MeshCore; not affiliated with or endorsed by the MeshCore team. Text CC BY 4.0.</p>
+<p><a href="https://github.com/meshkeep/meshkeep-spec">Design and source</a></p>
+</footer>
+</body>
+</html>
