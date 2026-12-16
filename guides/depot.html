@@ -43,15 +43,15 @@ sudo cp target/release/mkhost /usr/local/bin/</code></pre>
 <h2>Create the invite and set up the depot</h2>
 <p>Do these steps on a machine you trust, in a private folder. An invite holds the channel's secret: it goes to the screen and to the file you name, readable only by you, and never to a log.</p>
 <ol class="steps">
-<li>Create the event's invite. Dates are UTC days; it is valid from the start of the first to the end of the last. This first file is a working copy: do not hand it out.
-<pre><code>mkhost invite create --event "Event name" --from 2027-03-06 --until 2027-03-07 --out invite.txt</code></pre></li>
+<li>Create the event's invite. Dates are UTC days; it is valid from the start of the first to the end of the last. This first file is a working copy: do not hand it out. <code>--qr-svg</code> also writes its QR code as an image, readable only by you.
+<pre><code>mkhost invite create --event "Event name" --from 2027-03-06 --until 2027-03-07 --out invite.txt --qr-svg invite.svg</code></pre></li>
 <li>Create the depot's keys from it. This prints the new depot's ID and writes <code>depot.toml</code>, which holds the depot's keys: keep it private. It refuses to overwrite an existing file.
-<pre><code>mkhost provision --invite "$(cat invite.txt)" --out depot.toml</code></pre></li>
-<li>Reissue the invite with the depot's ID. This is the invite you hand to members. It is printed as <code>MESHKEEP:</code> text and as a QR code drawn in text, which scans on a dark terminal; on a light one, invert the colours.
-<pre><code>mkhost invite reissue --in invite.txt --add-depot DEPOT-ID --out invite.txt</code></pre></li>
+<pre><code>mkhost provision --invite-file invite.txt --out depot.toml</code></pre></li>
+<li>Reissue the invite with the depot's ID. This is the invite you hand to members. It is printed as <code>MESHKEEP:</code> text and as a QR code in the terminal, which scans on a dark terminal only. <code>invite.svg</code> is the same code as an image to share with members.
+<pre><code>mkhost invite reissue --in invite.txt --add-depot DEPOT-ID --out invite.txt --qr-svg invite.svg</code></pre></li>
 <li>Install and start the depot, below.</li>
 </ol>
-<p>Only the reissued invite goes to members. Treat it like a password; never send it over MeshCore.</p>
+<p>Only the reissued invite goes to members: send its text or <code>invite.svg</code> through a message app, not over MeshCore. Treat both like a password.</p>
 
 <h2>Install and start the depot</h2>
 <p>The <code>deploy/field-test</code> folder in meshkeep-core holds a service file. Put <code>depot.toml</code> where the service reads it, and install the service:</p>
