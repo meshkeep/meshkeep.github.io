@@ -24,7 +24,7 @@
 <h2>What a depot is, and where it goes</h2>
 <p>A depot keeps a copy of the channel's messages and hands them back to anyone who missed them. It cannot read what it stores.</p>
 <p>Put it beside net control, or at a high point that the event's stations can reach. It needs steady power: mains, or a large battery for the day.</p>
-<p>For now a depot is a small Linux computer with a stock companion radio on USB. Depots on small radio boards are not available yet.</p>
+<p>For now a depot is a small Linux computer with a stock companion radio on USB. <strong>Depot radio (coming):</strong> a radio that works as a depot on its own needs Meshkeep firmware, which is not released yet, and <code>mkhost depot --port</code> will set it up over USB.</p>
 
 <h2>Kit</h2>
 <ul>
@@ -59,12 +59,12 @@ sudo cp target/release/mkhost /usr/local/bin/</code></pre>
 sudo install -d -m 0700 -o meshkeep-depot -g meshkeep-depot /etc/meshkeep-depot
 sudo install -m 0600 -o meshkeep-depot -g meshkeep-depot depot.toml /etc/meshkeep-depot/depot.toml
 sudo install -m 0644 deploy/field-test/mkhost-depot.service /etc/systemd/system/</code></pre>
-<p>Plug in the radio and find its stable path with <code>ls /dev/serial/by-id/</code>. Put it after <code>--radio</code> in <code>/etc/systemd/system/mkhost-depot.service</code>, then start it:</p>
+<p>Plug in the radio and find its stable path with <code>ls /dev/serial/by-id/</code>. Put it after <code>--port</code> in <code>/etc/systemd/system/mkhost-depot.service</code>, then start it:</p>
 <pre><code>sudo systemctl daemon-reload
 sudo systemctl enable --now mkhost-depot</code></pre>
 <p>The service keeps the stored messages in <code>/var/lib/meshkeep-depot</code> and restarts itself if it stops. If the radio drops off, the depot tries again every few seconds.</p>
 <p>To run it by hand instead, use a folder you own. The radio can also be given as <code>host:port</code>.</p>
-<pre><code>mkhost depot --config depot.toml --radio /dev/ttyACM0 --data ~/meshkeep-depot</code></pre>
+<pre><code>mkhost depot --config depot.toml --port /dev/ttyACM0 --data ~/meshkeep-depot</code></pre>
 
 <h2>Check it is working</h2>
 <pre><code>systemctl status mkhost-depot

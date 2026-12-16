@@ -86,7 +86,7 @@
 <p>The radio's USB link dropped. The depot retries every few seconds and carries on when it returns. Check the cable and the power supply, and that nothing else has opened the port. Repeated drops usually mean a poor cable or a weak supply.</p>
 
 <h3>Depot log says radio connect failed</h3>
-<p>The depot could not open the radio. Check the path given to <code>--radio</code>, that the radio is plugged in, and that you may use the port (on Linux, membership of the <code>dialout</code> group). It keeps trying.</p>
+<p>The depot could not open the radio. Check the path given to <code>--port</code>, that the radio is plugged in, and that you may use the port (on Linux, membership of the <code>dialout</code> group). It keeps trying.</p>
 
 <h3>Depot log says state full or state stuck</h3>
 <p>Full: the store is full and the depot is dropping its oldest messages to make room; it still works. Stuck: the depot cannot store, and members see Depot X is not storing. It retries by itself every 10 minutes. Check the computer's free disk space and its storage card. If it stays stuck, stop it, then start it again with the same data folder.</p>
