@@ -25,7 +25,7 @@
 <figure>
 <svg viewBox="0 0 670 540" class="halo" role="img" aria-labelledby="sys-t sys-d">
 <title id="sys-t">The parts of Meshkeep</title>
-<desc id="sys-d">Inside the event region: two of the group's own repeaters on masts, carrying the event's messages between a checkpoint and the depot at net control. Outside the region, a public repeater, unchanged, relays a station's checks and catch-up to the depot, for a checkpoint in a dip. The wider MeshCore network beyond them carries none of the event's messages. A sweep vehicle's radio swaps messages with the depot at close range over ESP-NOW.</desc>
+<desc id="sys-d">Inside the event region: two of the group's own repeaters on masts, carrying the event's messages between a checkpoint and the depot at net control. Outside the region, a public repeater, unchanged, relays a station's checks and catch-up to the depot, for a checkpoint in a dip. The wider MeshCore network beyond them carries none of the event's messages. A sweep vehicle's radio could swap messages with the depot at close range; that is not available yet.</desc>
 <defs>
 <symbol id="mast" viewBox="0 0 40 70"><path d="M20 4 V66 M8 66 L20 30 L32 66 M12 54 H28 M14 44 H26" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linejoin="round"/><path d="M8 14 a14 14 0 0 1 4 -12 M32 14 a14 14 0 0 0 -4 -12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
 <symbol id="radio" viewBox="0 0 30 50"><rect x="3" y="16" width="24" height="32" rx="4" stroke="currentColor" stroke-width="2.5" fill="var(--paper)"/><path d="M21 16 V2" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><rect x="8" y="22" width="14" height="8" rx="1" stroke="currentColor" stroke-width="1.5" fill="none"/></symbol>
@@ -67,7 +67,7 @@
 
 <use href="#radio" x="230" y="380" width="40" height="66" style="color:var(--ink)"/>
 <path class="s-stored" stroke-width="3" stroke-dasharray="2 5" stroke-linecap="round" d="M276 414 L 404 414"/>
-<text x="340" y="402" font-size="17" text-anchor="middle" class="t-stored">ESP-NOW</text>
+<text x="340" y="402" font-size="17" text-anchor="middle" class="t-stored">Close range</text>
 <text x="250" y="486" font-size="20" font-weight="700" text-anchor="middle">Sweep</text>
 
 <use href="#depot" x="406" y="372" width="76" height="70" style="color:var(--ink)"/>
@@ -90,7 +90,7 @@
 <h3>Organiser repeaters</h3>
 <p>The event's own repeaters, on masts at high points along the route. Set to an event region, they keep event messages among themselves instead of spreading them across the country. They are optional.</p>
 <h3>Depots</h3>
-<p>A depot keeps a copy of the channel's messages and hands them back to anyone who missed them. It stores messages it cannot read, and only those carrying the channel's mark, so outsiders cannot fill it with junk. Today a depot is a small Linux computer with a stock companion radio attached. Depots on small radio boards are not available yet, nor is swapping messages at close range over ESP-NOW.</p>
+<p>A depot keeps a copy of the channel's messages and hands them back to anyone who missed them. It stores messages it cannot read, and only those carrying the channel's mark, so outsiders cannot fill it with junk. Today a depot is a small Linux computer with a stock companion radio attached. Depots on small radio boards are not available yet.</p>
 <h3>The app</h3>
 <p>On a phone. It shows each message's state honestly, and when it last checked with the depots. Using the app from a browser served by the radio itself is not available yet.</p>
 <p>It is also an ordinary MeshCore app. Normal channels and direct messages work as usual, so an operator needs one radio and one app for both. Only Meshkeep channels carry the delivery promise.</p>
