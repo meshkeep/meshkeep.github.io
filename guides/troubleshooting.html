@@ -78,7 +78,7 @@
 <p>No depot is confirming. Check the depot is running and its radio is connected; see the depot entries below.</p>
 
 <h3>A lost phone or radio</h3>
-<p>Whoever holds the invite is inside. Make a new invite with a new secret using <code>mkhost invite create</code>, set up the depot again from it (see <a href="depot.html">Depot setup</a>), and give it to everyone else.</p>
+<p>Whoever holds the invite is inside. Make a new invite with a new secret (<strong>New secret</strong> in the plan, or <code>mkhost invite create</code>), set up the depot again from it (see <a href="depot.html">Depot setup</a>), and give it to everyone else.</p>
 
 <h2 id="depot">Depot</h2>
 
@@ -95,7 +95,7 @@
 <p>A message was too long to capture, or a reply was too long to send. See the limits on <a href="depot.html#limits">Depot setup</a>. These are not message loss.</p>
 
 <h3>mkhost: invite is not valid</h3>
-<p>The depot tool did not accept the text given to <code>--invite</code>. Quote the whole invite, including <code>MESHKEEP:</code>.</p>
+<p>The depot tool did not accept the invite given to <code>--invite</code> or <code>--invite-file</code>. Give the whole invite, including <code>MESHKEEP:</code>, with no edits.</p>
 
 <h3>Depot refuses to start, naming a file in its data folder</h3>
 <p>A stored file is unreadable. Follow the message: stop the depot, restore the file from a backup or delete it, then start again.</p>
