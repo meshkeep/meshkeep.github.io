@@ -1,6 +1,6 @@
 name: pages
 
-# Deploys the site with the console under /console/. Push to main and manual runs only.
+# Checks the site, then deploys it with the console under /console/. Push to main and manual runs only.
 # The console is the meshkeep-app release named in console.lock: "<app tag> <sha256>".
 # The archive is downloaded and checked here and never committed; a missing release or
 # a different hash fails the run before anything is deployed.
@@ -17,8 +17,54 @@ concurrency:
   group: pages
   cancel-in-progress: false
 
+env:
+  # One pattern per line, grep -P. Case-insensitive lines first; ERP and mW are exact case.
+  BANNED_PHRASES: |
+    (?i)\b(duty cycle|affiliate link)\b
+    \b(ERP|mW)\b
+
 jobs:
+  check:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Plain ASCII
+        run: |
+          if grep -rlP '[^\x00-\x7F]' --include='*.html' --include='*.css' --include='*.md' --exclude-dir=.git .; then
+            echo "non-ASCII bytes in the files above" >&2
+            exit 1
+          fi
+          echo "ASCII check passed"
+      - name: Banned phrases
+        run: |
+          status=0
+          while IFS= read -r pattern; do
+            [ -n "$pattern" ] || continue
+            if grep -rnP --include='*.html' --include='*.css' --exclude-dir=.git "$pattern" .; then
+              status=1
+            fi
+          done <<< "$BANNED_PHRASES"
+          if [ "$status" -ne 0 ]; then
+            echo "banned phrase found in site pages above" >&2
+            exit 1
+          fi
+          echo "banned phrase check passed"
+      - name: Internal links
+        run: python3 scripts/check-links.py .
+      - name: HTML validity
+        run: |
+          curl -fsSL -o vnu.zip https://github.com/validator/validator/releases/download/20.6.30/vnu.jar_20.6.30.zip
+          unzip -q vnu.zip
+          echo "8369c533e79495a78b2ec5b5378c07213dc2cb87b21159ab4850d0ed97a09f79  dist/vnu.jar" | sha256sum -c -
+          mapfile -t pages < <(find . -name '*.html' -not -path './.git/*' | sort)
+          java -jar dist/vnu.jar --errors-only "${pages[@]}"
+          echo "HTML validity check passed"
+
   deploy:
+    needs: check
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       contents: read
