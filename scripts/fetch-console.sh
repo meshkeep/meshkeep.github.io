@@ -36,6 +36,11 @@ if tar -tzf "$work/$file" | grep -Eq '(^/|(^|/)\.\.(/|$))'; then
   echo "$file has an absolute or parent path" >&2
   exit 1
 fi
+# No links: the build is plain files.
+if tar -tvzf "$work/$file" | grep -Eq '^[lh]'; then
+  echo "$file contains a symbolic or hard link" >&2
+  exit 1
+fi
 mkdir -p "$work/out"
 tar -xzf "$work/$file" -C "$work/out" --no-same-owner --no-same-permissions
 [ -s "$work/out/index.html" ] || { echo "$file has no index.html at its root" >&2; exit 1; }
