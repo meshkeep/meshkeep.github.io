@@ -32,10 +32,13 @@
 <h2>Plan the event</h2>
 <ol class="steps">
 <li>Open <strong>Organiser</strong> and tap <strong>New event</strong>. Give it a name and the dates it is valid, in UTC.</li>
-<li>Under <strong>Depots</strong>, tap <strong>Add depot</strong> for each one. Give it a label, and optionally notes.</li>
+<li>Under <strong>Depots</strong>, tap <strong>Add a depot</strong>. The screen shows the two kinds: a Linux computer with a stock companion radio, run by <code>mkhost</code>, which works only as a depot; or a repeater with Meshkeep firmware, which keeps repeating while it stores messages (not released yet).</li>
+<li>For a repeater depot, give it a label, and optionally notes, then tap <strong>Add depot</strong>. It shows as Planned until you provision it.</li>
+<li>For a Linux depot, set it up with <a href="depot.html">Depot setup</a>, then tap <strong>Paste mkhost invite</strong> and paste the invite <code>mkhost</code> updated. The depot joins the plan as Provisioned.</li>
 <li>Optional: add up to 8 area paths to a depot, so it announces itself on your own repeaters. See <em>Provision the depots</em> below.</li>
 </ol>
-<p>Already have an invite, such as one reissued with <code>mkhost</code> for a Linux depot? Tap <strong>Add an existing invite</strong>, so the plan and Health tab know the depot.</p>
+<p>You never type a depot ID. IDs come from provisioning a depot, or from an invite <code>mkhost</code> updated. To start from an invite made elsewhere, tap <strong>Add an existing invite</strong> on the Organiser screen.</p>
+<p>The region and the depots' ESP-NOW channel are under <strong>Advanced</strong> on the new event form. Leave the region empty unless your own repeaters carry it: repeaters without it do not relay the event.</p>
 
 <h2>Provision the depots</h2>
 <p><em>Needs firmware depots.</em></p>
@@ -52,7 +55,7 @@
 <p>The invite carries the channel's secret and the depot IDs. Treat it like a password: share it by message app or show the QR code in person, never over MeshCore.</p>
 <ul>
 <li><strong>Share invite</strong> gives the text or QR code for members.</li>
-<li><strong>Reissue</strong> makes a new version of the same invite, for example after you add a depot. Members join again with the new one.</li>
+<li><strong>Update invite</strong> makes a new version of the same invite: change the dates, remove depots or start a new secret. Provisioning a depot updates the invite by itself. Members join again with the new one.</li>
 <li><strong>Retire</strong> takes a depot out of the invite. The depot keeps the channel until a visit removes it.</li>
 <li><strong>New secret</strong> replaces the channel under a new secret, for when an invite has gone somewhere it should not. The old plan is kept read-only, marked Replaced, with a link to the new event.</li>
 </ul>
@@ -75,8 +78,8 @@
 <ul>
 <li>Plan the event and add each depot.</li>
 <li>Set up every depot (<a href="depot.html">Depot setup</a>) and check its ID is in the invite.</li>
-<li>Reissue the invite with the depots, and share it only by message app or in person.</li>
-<li>Optional: put the event region on your own repeaters.</li>
+<li>Check the invite lists every depot, and share it only by message app or in person.</li>
+<li>Optional: set a region under Advanced only if your own repeaters carry it.</li>
 <li>Charge the kit. Test everything together at HQ.</li>
 <li>Export the plan file and keep it safe.</li>
 </ul>
