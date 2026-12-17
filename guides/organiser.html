@@ -27,7 +27,7 @@
 <li>One or more depots near net control or on high ground, with steady power. A depot keeps a copy of the channel's messages and hands them back to anyone who missed them. It cannot read them.</li>
 <li>A companion radio for each member, set to your group's usual radio settings.</li>
 </ul>
-<p>A depot is, for now, a small Linux computer with a stock companion radio; see <a href="depot.html">Depot setup</a>. Radios that work as a depot on their own need Meshkeep firmware, which is not released yet.</p>
+<p><strong>What works today:</strong> plans, invites, the Health tab (from your own radio) and plan files. The only depot that exists is a small Linux computer running <code>mkhost</code>; set it up with <a href="depot.html">Depot setup</a>. Steps marked <em>needs firmware depots</em> below, namely provisioning, reading a depot, visits and removal after the event, wait for depot firmware, which is not released yet.</p>
 
 <h2>Plan the event</h2>
 <ol class="steps">
@@ -38,6 +38,7 @@
 <p>Already have an invite from someone else? Tap <strong>Add an existing invite</strong>.</p>
 
 <h2>Provision the depots</h2>
+<p><em>Needs firmware depots.</em></p>
 <p>In the plan, tap <strong>Provision</strong> on a depot. The app opens the provisioning screen with the plan's invite and area paths ready. Choose USB or Bluetooth, then connect.</p>
 <ol class="steps">
 <li>A new depot asks you to set a password of 8 to 63 characters. A depot you already own asks you to unlock it.</li>
@@ -45,10 +46,10 @@
 <li>Area paths: tap <strong>Pick from radio</strong>, then tap repeaters in order from the depot. The last one transmits to its area. You can also type paths as hex, one per line.</li>
 <li>Back in the plan, the depot now shows its ID and the state <strong>Provisioned</strong>.</li>
 </ol>
-<p>The app on a phone cannot use USB on iOS. Use Android or a computer for that step.</p>
+<p>iOS has no USB: use Android or a computer.</p>
 
 <h2>Create and hand out invites</h2>
-<p>The invite carries the channel's secret and the depot IDs. Treat it like a password: send it by message app or show the QR code in person, never over MeshCore.</p>
+<p>The invite carries the channel's secret and the depot IDs. Treat it like a password: share it by message app or show the QR code in person, never over MeshCore.</p>
 <ul>
 <li><strong>Share invite</strong> gives the text or QR code for members.</li>
 <li><strong>Reissue</strong> makes a new version of the same invite, for example after you add a depot. Members join again with the new one.</li>
@@ -57,6 +58,7 @@
 </ul>
 
 <h2>Visit a depot</h2>
+<p><em>Needs firmware depots.</em></p>
 <p>A visit reads a depot's state over its provisioning link. Open the depot in the provisioning screen and tap <strong>Read depot</strong>. You see its firmware, faults, how full the store is, how many messages it holds, the oldest one held, and the area paths it has. A depot whose paths differ from the plan is marked, and the plan shows <strong>Needs a visit</strong>.</p>
 
 <h2>Watch the event</h2>
@@ -72,24 +74,24 @@
 <h3>Before</h3>
 <ul>
 <li>Plan the event and add each depot.</li>
-<li>Provision every depot and check its ID appears in the plan.</li>
-<li>Reissue the invite with the depots, and share it only through a message app.</li>
-<li>Optional: put the event region on your own repeaters. See the <a href="https://github.com/meshkeep/meshkeep-spec/blob/main/docs/firmware-facts.md#regions-flood-scopes">firmware facts</a>.</li>
-<li>Charge and flash kit. Test everything together at HQ.</li>
+<li>Set up every depot (<a href="depot.html">Depot setup</a>) and check its ID is in the invite.</li>
+<li>Reissue the invite with the depots, and share it only by message app or in person.</li>
+<li>Optional: put the event region on your own repeaters.</li>
+<li>Charge the kit. Test everything together at HQ.</li>
 <li>Export the plan file and keep it safe.</li>
 </ul>
 <h3>On the day</h3>
 <ul>
-<li>Hand out QR codes in person.</li>
+<li>Hand out the invite, as a QR code in person or by message app.</li>
 <li>Check each station's channel screen shows <strong>Checked with depot at</strong> with a recent time.</li>
 <li>Watch the Health tab for flags.</li>
 </ul>
 <h3>After</h3>
 <ul>
-<li>Visit each depot and choose <strong>Remove after the event</strong>.</li>
-<li>Retire the invite and delete the plan.</li>
+<li>Visit each depot and choose <strong>Remove after the event</strong> (needs firmware depots).</li>
+<li>Retire the invite: stop handing it out, delete the copies you shared, then tap <strong>Delete plan</strong>.</li>
 </ul>
-<p>Design detail is in the <a href="https://github.com/meshkeep/meshkeep-spec/blob/main/docs/wire-format.md#8-depot-provisioning">depot provisioning spec</a>. If something goes wrong, see <a href="troubleshooting.html">Troubleshooting</a>.</p>
+<p>If something goes wrong, see <a href="troubleshooting.html">Troubleshooting</a>.</p>
 </div>
 </main>
 <footer class="site-foot">
