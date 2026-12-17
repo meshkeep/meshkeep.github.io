@@ -1,0 +1,47 @@
+name: pages
+
+# Deploys the site with the console under /console/. Push to main and manual runs only.
+# The console is the meshkeep-app release named in console.lock: "<app tag> <sha256>".
+# The archive is downloaded and checked here and never committed; a missing release or
+# a different hash fails the run before anything is deployed.
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Assemble the site
+        run: |
+          mkdir _site
+          tar --exclude=./.git --exclude=./.github --exclude=./_site --exclude=./console.lock --exclude=./scripts -cf - . | tar -xf - -C _site
+      - name: No service worker outside the console
+        run: scripts/check-no-service-worker.sh _site
+      - name: Fetch and check the console
+        run: scripts/fetch-console.sh console.lock _site/console
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
