@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="format-detection" content="telephone=no">
+<title>Organiser guide - Meshkeep</title>
+<meta name="description" content="How an organiser plans a Meshkeep event: invites, depots, visits and a checklist.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+<a class="brand" href="../"><svg viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="220" fill="#36283D"/><path fill="#FFB39B" fill-rule="evenodd" d="M192 246h152v102h92V246h152v102h92V246h152v345a94 94 0 0 1-94 94H453L296 794V685h-10a94 94 0 0 1-94-94zm149 206a29 29 0 0 0 0 58h342a29 29 0 0 0 0-58zm0 103a29 29 0 0 0 0 58h216a29 29 0 0 0 0-58z"/></svg>Meshkeep</a>
+<nav class="route-nav" aria-label="Pages"><ol><li><a href="../">Home</a></li><li><a href="../how-it-works.html">How it works</a></li><li aria-current="page"><a href="./">Guides</a></li><li><a href="../privacy-and-rules.html">Privacy</a></li><li><a href="../status.html">Status</a></li></ol></nav>
+</header>
+<main id="main">
+<div class="col">
+<h1>Organiser guide</h1>
+<p class="lede">Plan an event, hand out one invite, and keep an eye on the depots. You do not need to be a developer.</p>
+
+<h2>What you need</h2>
+<ul>
+<li>The Meshkeep app, on the phone or computer you plan from. Plan, invite and visit screens are under <strong>Organiser</strong> in the add-channel sheet.</li>
+<li>One or more depots near net control or on high ground, with steady power. A depot keeps a copy of the channel's messages and hands them back to anyone who missed them. It cannot read them.</li>
+<li>A companion radio for each member, set to your group's usual radio settings.</li>
+</ul>
+<p>A depot is, for now, a small Linux computer with a stock companion radio; see <a href="depot.html">Depot setup</a>. Radios that work as a depot on their own need Meshkeep firmware, which is not released yet.</p>
+
+<h2>Plan the event</h2>
+<ol class="steps">
+<li>Open <strong>Organiser</strong> and tap <strong>New event</strong>. Give it a name and the dates it is valid, in UTC.</li>
+<li>Under <strong>Depots</strong>, tap <strong>Add depot</strong> for each one. Give it a label, and optionally notes.</li>
+<li>Optional: add up to 8 area paths to a depot, so it announces itself on your own repeaters. See <em>Provision the depots</em> below.</li>
+</ol>
+<p>Already have an invite from someone else? Tap <strong>Add an existing invite</strong>.</p>
+
+<h2>Provision the depots</h2>
+<p>In the plan, tap <strong>Provision</strong> on a depot. The app opens the provisioning screen with the plan's invite and area paths ready. Choose USB or Bluetooth, then connect.</p>
+<ol class="steps">
+<li>A new depot asks you to set a password of 8 to 63 characters. A depot you already own asks you to unlock it.</li>
+<li>Check the invite and paths, then tap <strong>Add or update channel</strong>.</li>
+<li>Area paths: tap <strong>Pick from radio</strong>, then tap repeaters in order from the depot. The last one transmits to its area. You can also type paths as hex, one per line.</li>
+<li>Back in the plan, the depot now shows its ID and the state <strong>Provisioned</strong>.</li>
+</ol>
+<p>The app on a phone cannot use USB on iOS. Use Android or a computer for that step.</p>
+
+<h2>Create and hand out invites</h2>
+<p>The invite carries the channel's secret and the depot IDs. Treat it like a password: send it by message app or show the QR code in person, never over MeshCore.</p>
+<ul>
+<li><strong>Share invite</strong> gives the text or QR code for members.</li>
+<li><strong>Reissue</strong> makes a new version of the same invite, for example after you add a depot. Members join again with the new one.</li>
+<li><strong>Retire</strong> takes a depot out of the invite. The depot keeps the channel until a visit removes it.</li>
+<li><strong>New secret</strong> replaces the channel under a new secret, for when an invite has gone somewhere it should not. The old plan is kept read-only, marked Replaced, with a link to the new event.</li>
+</ul>
+
+<h2>Visit a depot</h2>
+<p>A visit reads a depot's state over its provisioning link. Open the depot in the provisioning screen and tap <strong>Read depot</strong>. You see its firmware, faults, how full the store is, how many messages it holds, the oldest one held, and the area paths it has. A depot whose paths differ from the plan is marked, and the plan shows <strong>Needs a visit</strong>.</p>
+
+<h2>Watch the event</h2>
+<p>The plan's <strong>Health</strong> tab shows, for each depot, when it was last heard through your radio, how it compares with your last visit, and any flags: not heard for a while, a different store than at the last visit, a nearly full store, a fault, or changed area paths. It also shows the senders heard and the state of your own messages. On-air facts need a radio joined to the channel.</p>
+
+<h2>Keep a plan file</h2>
+<p><strong>Export plan file</strong> saves the plan, invite and depot IDs as one sealed <code>.mkplan</code> file protected by a passphrase of 8 to 128 characters. Use it as a backup or to move the plan to another device with <strong>Import plan file</strong>. Anyone with the file and the passphrase can read the plan. Replaced plans are not exported.</p>
+
+<h2>What members see</h2>
+<p>Members add the invite and the channel appears under the event name. Each message they send shows where it has got to, and the channel screen shows when it last checked with a depot. The <a href="member.html">Member guide</a> covers it.</p>
+
+<h2 id="checklist">Event checklist</h2>
+<h3>Before</h3>
+<ul>
+<li>Plan the event and add each depot.</li>
+<li>Provision every depot and check its ID appears in the plan.</li>
+<li>Reissue the invite with the depots, and share it only through a message app.</li>
+<li>Optional: put the event region on your own repeaters. See the <a href="https://github.com/meshkeep/meshkeep-spec/blob/main/docs/firmware-facts.md#regions-flood-scopes">firmware facts</a>.</li>
+<li>Charge and flash kit. Test everything together at HQ.</li>
+<li>Export the plan file and keep it safe.</li>
+</ul>
+<h3>On the day</h3>
+<ul>
+<li>Hand out QR codes in person.</li>
+<li>Check each station's channel screen shows <strong>Checked with depot at</strong> with a recent time.</li>
+<li>Watch the Health tab for flags.</li>
+</ul>
+<h3>After</h3>
+<ul>
+<li>Visit each depot and choose <strong>Remove after the event</strong>.</li>
+<li>Retire the invite and delete the plan.</li>
+</ul>
+<p>Design detail is in the <a href="https://github.com/meshkeep/meshkeep-spec/blob/main/docs/wire-format.md#8-depot-provisioning">depot provisioning spec</a>. If something goes wrong, see <a href="troubleshooting.html">Troubleshooting</a>.</p>
+</div>
+</main>
+<footer class="site-foot">
+<p>An independent project built on MeshCore; not affiliated with or endorsed by the MeshCore team. Text CC BY 4.0.</p>
+<p><a href="https://github.com/meshkeep/meshkeep-spec">Design and source</a> | <a href="../privacy.html">App privacy</a></p>
+</footer>
+</body>
+</html>
