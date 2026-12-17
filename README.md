@@ -4,7 +4,7 @@ Meshkeep adds guaranteed delivery to MeshCore private channels for event organis
 
 The Meshkeep website: what Meshkeep is, how it works, guides for organisers and members, privacy, and current status.
 
-It is plain hand-written HTML and one `style.css`, with no generator and no external assets. GitHub Pages serves it from `main`. The design and the code live in the other repos in the `meshkeep` organisation; the site only explains them.
+It is plain hand-written HTML and one `style.css`, with no generator and no external assets. A GitHub Actions workflow (`.github/workflows/pages.yml`) deploys it with the web console, which is not in this repo: `console.lock` names the meshkeep-app release (`<tag> <sha256>`) whose `meshkeep-console-<tag>.tar.gz` is downloaded, checked and published under `/console/`. A hash mismatch or a missing release fails the run before anything is deployed. Updating the console is a one-line change to `console.lock`. No page here registers a service worker scoped to `/`; the workflow checks it. The design and the code live in the other repos in the `meshkeep` organisation; the site only explains them.
 
 ## Writing rules
 
