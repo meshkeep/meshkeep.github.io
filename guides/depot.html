@@ -24,15 +24,40 @@
 <h2>What a depot is, and where it goes</h2>
 <p>A depot keeps a copy of the channel's messages and hands them back to anyone who missed them. It cannot read what it stores.</p>
 <p>Put it beside net control, or at a high point that the event's stations can reach. It needs steady power: mains, or a large battery for the day.</p>
-<p>For now a depot is a small Linux computer with a stock companion radio on USB. <strong>Depot radio (coming):</strong> a radio that works as a depot on its own needs Meshkeep firmware, which is not released yet, and <code>mkhost depot claim</code> and <code>mkhost depot add</code> will set it up over USB.</p>
+<p>A depot is either a radio board running Meshkeep firmware, which needs no computer, or a small Linux computer with a stock companion radio on USB. This page covers both. The board is the simpler one to set up.</p>
 
-<h2>Kit</h2>
+<h2 id="board">Depot on a radio board</h2>
+<p>The first firmware release is a <a href="https://github.com/meshkeep/meshkeep-firmware/releases/tag/meshkeep-v0.1.0-upstream-1.19.0">pre-release</a>. It has images for the Heltec V3, the Heltec V4 and the LilyGo T3-S3. Boards with a nRF52 chip are not included yet. The board is also the site's repeater.</p>
+
+<h3>Flash it</h3>
+<ol class="steps">
+<li>From the release page, download the <code>mk_depot</code> image for your board ending in <code>-merged.bin</code>, plus <code>SHA256SUMS</code>. Check the file with <code>sha256sum -c --ignore-missing SHA256SUMS</code>.</li>
+<li>Plug the board in over USB and write the image at offset 0 with <a href="https://docs.espressif.com/projects/esptool/">esptool</a>:
+<pre><code>esptool --chip esp32s3 write-flash 0x0 mk_depot_Heltec_v3-VERSION-merged.bin</code></pre></li>
+<li>To update later, use the file without <code>-merged</code> in its name.</li>
+</ol>
+
+<h3>Set it up</h3>
+<ol class="steps">
+<li>Power the board. For the first 10 minutes after boot its screen shows a Wi-Fi name, <code>Meshkeep-XXXX</code>, and a password. To bring the Wi-Fi back later, press the PRG button.</li>
+<li>Join that Wi-Fi from a phone or laptop. A phone keeps its mobile data while joined.</li>
+<li>Open <code>http://192.168.4.1</code> and claim the depot with a password of your own.</li>
+<li>Paste the event invite and press <strong>Add to depot</strong>. The page then shows the updated invite, with the depot's ID in it.</li>
+<li>Give that updated invite, as text or QR, to everyone, including your own app. The first invite will not do: it does not name the depot.</li>
+</ol>
+<p>Treat the invite like a password: send it through a message app, not over MeshCore. Members can use stock MeshCore companion radios with the Meshkeep app.</p>
+<p>Put the board beside net control, or at a high point that the event's stations can reach, on steady power. See <a href="#limits">the limits</a> below.</p>
+
+<h2 id="linux">Depot on a Linux computer</h2>
+<p>This route needs a Debian or Ubuntu computer and a stock companion radio. It is for organisers who are comfortable on a command line.</p>
+
+<h3>Kit</h3>
 <ul>
 <li>A Debian or Ubuntu computer with systemd, such as a Raspberry Pi.</li>
 <li>A companion radio on stock MeshCore firmware, on USB. Set its frequency, bandwidth, spreading factor and coding rate to what your group already uses, before you start.</li>
 </ul>
 
-<h2>Install</h2>
+<h3>Install</h3>
 <p>There is no package or ready-made download yet. Build <code>mkhost</code> from the <a href="https://github.com/meshkeep/meshkeep-core">meshkeep-core</a> source with a current Rust toolchain.</p>
 <pre><code>git clone https://github.com/meshkeep/meshkeep-core
 cd meshkeep-core
@@ -40,7 +65,7 @@ cargo build --release -p meshkeep-host
 sudo cp target/release/mkhost /usr/local/bin/</code></pre>
 <p>Run <code>mkhost</code> with no arguments to see its usage.</p>
 
-<h2>Create the invite and set up the depot</h2>
+<h3>Create the invite and set up the depot</h3>
 <p>Do these steps on a machine you trust, in a private folder. An invite holds the channel's secret: it goes to the screen and to the file you name, readable only by you, and never to a log.</p>
 <ol class="steps">
 <li>Create the event's invite. Dates are UTC days; it is valid from the start of the first to the end of the last. This first file is a working copy: do not hand it out.
@@ -53,7 +78,7 @@ sudo cp target/release/mkhost /usr/local/bin/</code></pre>
 </ol>
 <p>Only the reissued invite goes to members: send its text or <code>invite.svg</code> through a message app, not over MeshCore. Treat both like a password.</p>
 
-<h2>Install and start the depot</h2>
+<h3>Install and start the depot</h3>
 <p>The <code>deploy/field-test</code> folder in meshkeep-core holds a service file. Put <code>depot.toml</code> where the service reads it, and install the service:</p>
 <pre><code>sudo useradd --system --home-dir /var/lib/meshkeep-depot --shell /usr/sbin/nologin meshkeep-depot
 sudo install -d -m 0700 -o meshkeep-depot -g meshkeep-depot /etc/meshkeep-depot
@@ -66,7 +91,7 @@ sudo systemctl enable --now mkhost-depot</code></pre>
 <p>To run it by hand instead, use a folder you own. The radio can also be given as <code>host:port</code>.</p>
 <pre><code>mkhost depot --config depot.toml --port /dev/ttyACM0 --data ~/meshkeep-depot</code></pre>
 
-<h2>Check it is working</h2>
+<h3>Check it is working</h3>
 <pre><code>systemctl status mkhost-depot
 journalctl -u mkhost-depot -f</code></pre>
 <p>The depot prints one plain line per event.</p>
