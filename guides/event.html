@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="format-detection" content="telephone=no">
+<title>Running an event - Meshkeep</title>
+<meta name="description" content="Who does what, where and why at a Meshkeep event: roles, a timeline, choosing where depots and repeaters go, and a worked marathon.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+<a class="brand" href="../"><svg viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="220" fill="#36283D"/><path fill="#FFB39B" fill-rule="evenodd" d="M192 246h152v102h92V246h152v102h92V246h152v345a94 94 0 0 1-94 94H453L296 794V685h-10a94 94 0 0 1-94-94zm149 206a29 29 0 0 0 0 58h342a29 29 0 0 0 0-58zm0 103a29 29 0 0 0 0 58h216a29 29 0 0 0 0-58z"/></svg>Meshkeep</a>
+<nav class="route-nav" aria-label="Pages"><ol><li><a href="../">Home</a></li><li><a href="../how-it-works.html">How it works</a></li><li aria-current="page"><a href="./">Guides</a></li><li><a href="../privacy-and-rules.html">Privacy</a></li><li><a href="../status.html">Status</a></li></ol></nav>
+</header>
+<main id="main">
+<div class="col">
+<h1>Running an event</h1>
+<p class="lede">Who does what, where, and why: from the first look at the course to clearing up afterwards.</p>
+<p>Most people at an event need to do very little. Marshals join with an invite and send reports. The decisions that matter come early and belong to the organiser: where the depots go, whether to use a region, and what happens to a marshal who cannot be reached. This page covers those and the order to do things in. For button-by-button steps, see the <a href="organiser.html">Organiser guide</a>.</p>
+
+<h2>In short</h2>
+<ul>
+<li>One depot at net control is a sound start. Add a second at the far end of a long course.</li>
+<li>Put depots high, powered and close to where marshals are.</li>
+<li>Use a region only if you own the repeaters to carry it.</li>
+<li>Test from every marshal spot the day before.</li>
+<li>A marshal out of reach is never lost silently: the message is held and goes when a depot is next in reach.</li>
+</ul>
+
+<h2 id="roles">The roles</h2>
+<p>Four jobs, usually five to twenty people. One person can hold several: at a small event the organiser is often also net control and hosts the depot.</p>
+</div>
+
+<figure>
+<svg viewBox="0 0 720 600" role="img" aria-labelledby="roles-t roles-d" style="max-width:44rem">
+<title id="roles-t">The roles and how a message flows</title>
+<desc id="roles-d">Top half, before the day: the organiser, who plans the event, makes the invite and watches Health, passes the same invite to the depot host, the marshals and net control. Bottom half, on the day: a marshal sends a report, a repeater relays it, the depot stores it and answers that it holds it, so the marshal sees Stored. Net control fetches from the depot anything it missed.</desc>
+<defs>
+<marker id="roles-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="f-route"/></marker>
+<marker id="roles-as" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="f-stored"/></marker>
+</defs>
+<text x="20" y="28" font-size="20" font-weight="700" class="t-muted">Before the day: one invite</text>
+<rect x="20" y="60" width="210" height="180" rx="8" class="f-panel s-ink" stroke-width="2"/>
+<text x="38" y="100" font-size="26" font-weight="700">Organiser</text>
+<text x="38" y="134" font-size="19">Plans the event</text>
+<text x="38" y="160" font-size="19">Makes the invite</text>
+<text x="38" y="186" font-size="19">Watches Health</text>
+<text x="38" y="220" font-size="17" class="t-muted">At home, then at HQ</text>
+<rect x="430" y="40" width="270" height="76" rx="8" class="f-panel s-stored" stroke-width="2.5"/>
+<text x="448" y="72" font-size="23" font-weight="700">Depot host</text>
+<text x="448" y="98" font-size="17" class="t-muted">At the depot site: power, position</text>
+<rect x="430" y="130" width="270" height="76" rx="8" class="f-panel s-ink" stroke-width="2"/>
+<text x="448" y="162" font-size="23" font-weight="700">Marshal</text>
+<text x="448" y="188" font-size="17" class="t-muted">On the course: sends reports</text>
+<rect x="430" y="220" width="270" height="76" rx="8" class="f-panel s-ink" stroke-width="2"/>
+<text x="448" y="252" font-size="23" font-weight="700">Net control</text>
+<text x="448" y="278" font-size="17" class="t-muted">At HQ, beside a depot</text>
+<path d="M230 140 L428 80" class="s-route" stroke-width="3" marker-end="url(#roles-ar)"/>
+<path d="M230 150 L428 168" class="s-route" stroke-width="3" marker-end="url(#roles-ar)"/>
+<path d="M230 160 L428 256" class="s-route" stroke-width="3" marker-end="url(#roles-ar)"/>
+<text x="300" y="138" font-size="19" font-weight="700" class="t-route">the invite</text>
+<path d="M20 320 H700" class="s-rule" stroke-width="1.5"/>
+<text x="20" y="352" font-size="20" font-weight="700" class="t-muted">On the day: one report</text>
+<rect x="20" y="376" width="140" height="64" rx="8" class="f-panel s-ink" stroke-width="2"/>
+<text x="90" y="404" font-size="22" font-weight="700" text-anchor="middle">Marshal</text>
+<text x="90" y="426" font-size="17" class="t-muted" text-anchor="middle">sends</text>
+<rect x="290" y="376" width="140" height="64" rx="8" class="f-panel s-route" stroke-width="2.5"/>
+<text x="360" y="404" font-size="22" font-weight="700" text-anchor="middle">Repeater</text>
+<text x="360" y="426" font-size="17" class="t-muted" text-anchor="middle">relays</text>
+<rect x="560" y="376" width="140" height="64" rx="8" class="f-panel s-stored" stroke-width="2.5"/>
+<text x="630" y="404" font-size="22" font-weight="700" text-anchor="middle">Depot</text>
+<text x="630" y="426" font-size="17" class="t-muted" text-anchor="middle">stores a copy</text>
+<path d="M162 408 H286" class="s-route" stroke-width="3" marker-end="url(#roles-ar)"/>
+<text x="224" y="396" font-size="18" font-weight="700" text-anchor="middle" class="t-route">1 report</text>
+<path d="M432 408 H556" class="s-route" stroke-width="3" marker-end="url(#roles-ar)"/>
+<text x="494" y="396" font-size="18" font-weight="700" text-anchor="middle" class="t-route">2 relay</text>
+<path d="M600 442 V490 H90 V444" class="s-stored" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#roles-as)"/>
+<text x="345" y="480" font-size="18" font-weight="700" text-anchor="middle" class="t-stored">3 "I hold it": the marshal sees Stored</text>
+<rect x="560" y="528" width="140" height="64" rx="8" class="f-panel s-ink" stroke-width="2"/>
+<text x="630" y="556" font-size="22" font-weight="700" text-anchor="middle">Net control</text>
+<text x="630" y="578" font-size="17" class="t-muted" text-anchor="middle">catches up</text>
+<path d="M662 526 V446" class="s-stored" stroke-width="3" marker-end="url(#roles-as)"/>
+<text x="650" y="520" font-size="18" font-weight="700" text-anchor="end" class="t-stored">4 fetch what it missed</text>
+</svg>
+<figcaption>Before the day the organiser hands one invite to everyone. On the day a report goes marshal, repeater, depot. The depot's reply is what turns the marshal's label to Stored, and net control asks the depot for anything it did not hear first time.</figcaption>
+</figure>
+
+<div class="col">
+<h3>Organiser</h3>
+<ul>
+<li><strong>Does:</strong> plans the event, adds the depots, makes and updates the invite, checks it lists every depot, shares it, watches the Health tab and closes the event.</li>
+<li><strong>Where:</strong> anywhere with the app or the <a href="../console/">web console</a> while planning; at or near net control on the day.</li>
+<li><strong>Achieves:</strong> one plan and one invite, so nobody else has to configure anything.</li>
+</ul>
+<h3>Depot host</h3>
+<ul>
+<li><strong>Does:</strong> takes a depot to its agreed spot, keeps it powered for the whole event and glances at it now and then. They need not read or send any message.</li>
+<li><strong>Where:</strong> the depot site, such as a church tower, the hall at the finish or net control's table.</li>
+<li><strong>Achieves:</strong> a copy of every message sits near the net, so a message someone missed can be fetched. It is the one piece of kit nobody can do without.</li>
+</ul>
+<h3>Marshal</h3>
+<ul>
+<li><strong>Does:</strong> joins with the invite at the briefing, sends reports in batches (about 18 runner numbers to a message), and checks the label under each one. Sweep vehicles do the same on the move.</li>
+<li><strong>Where:</strong> on the course, with a stock companion radio and the Meshkeep app.</li>
+<li><strong>Achieves:</strong> a report either arrives or says it has not. Voice stays the main net for anything urgent.</li>
+</ul>
+<h3>Net control</h3>
+<ul>
+<li><strong>Does:</strong> a marshal with a bigger job. Reads every checkpoint's reports in order, notes gaps, uses Catch up when the time beside <strong>Checked with depot at</strong> gets old, and runs the voice net.</li>
+<li><strong>Where:</strong> HQ, usually beside a depot.</li>
+<li><strong>Achieves:</strong> the complete picture, with the reports that went missing shown rather than hidden.</li>
+</ul>
+<p>The <a href="member.html">Member guide</a> covers what marshals and net control see on screen.</p>
+
+<h2 id="timeline">Timeline</h2>
+<p>The same few steps in the order that works. The diagram shows the set-up; the sections below put dates on it.</p>
+</div>
+
+<figure>
+<svg viewBox="0 0 720 640" role="img" aria-labelledby="seq-t seq-d" style="max-width:44rem">
+<title id="seq-t">The setup sequence</title>
+<desc id="seq-d">Three columns: the organiser's console or app, each depot's own page, and the marshals' phones. Step 1, in the organiser column: plan the event and add each depot. Step 2, in the depot column: claim the depot and paste the invite, which gives an updated invite. Step 3, organiser: paste the updated invite into Update invite. Steps 2 and 3 repeat for each depot. Step 4, organiser: share the final invite. Step 5, marshals: join. Step 6, organiser: check Health and send a test message from each marshal spot.</desc>
+<defs>
+<marker id="seq-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="f-route"/></marker>
+</defs>
+<text x="20" y="28" font-size="21" font-weight="700">Organiser</text>
+<text x="20" y="48" font-size="16" class="t-muted">console or app</text>
+<text x="260" y="28" font-size="21" font-weight="700">Each depot</text>
+<text x="260" y="48" font-size="16" class="t-muted">its own page</text>
+<text x="500" y="28" font-size="21" font-weight="700">Marshals</text>
+<text x="500" y="48" font-size="16" class="t-muted">phones and radios</text>
+<path d="M240 60 V630 M480 60 V630" class="s-rule" stroke-width="1.5" stroke-dasharray="3 6"/>
+<g font-size="18">
+<rect x="20" y="70" width="200" height="72" rx="8" class="f-panel s-ink" stroke-width="2"/>
+<circle cx="40" cy="106" r="13" class="f-route"/><text x="40" y="112" font-size="16" font-weight="700" text-anchor="middle" class="f-paper">1</text>
+<text x="64" y="100">Plan the event.</text><text x="64" y="122">Add each depot.</text>
+
+<rect x="260" y="170" width="200" height="86" rx="8" class="f-panel s-stored" stroke-width="2.5"/>
+<circle cx="280" cy="213" r="13" class="f-route"/><text x="280" y="219" font-size="16" font-weight="700" text-anchor="middle" class="f-paper">2</text>
+<text x="304" y="197">Claim it. Paste</text><text x="304" y="219">the invite. Add</text><text x="304" y="241">to depot.</text>
+
+<rect x="20" y="284" width="200" height="86" rx="8" class="f-panel s-ink" stroke-width="2"/>
+<circle cx="40" cy="327" r="13" class="f-route"/><text x="40" y="333" font-size="16" font-weight="700" text-anchor="middle" class="f-paper">3</text>
+<text x="64" y="311">Update invite:</text><text x="64" y="333">paste the depot's</text><text x="64" y="355">updated invite.</text>
+
+<rect x="20" y="420" width="200" height="72" rx="8" class="f-panel s-ink" stroke-width="2"/>
+<circle cx="40" cy="456" r="13" class="f-route"/><text x="40" y="462" font-size="16" font-weight="700" text-anchor="middle" class="f-paper">4</text>
+<text x="64" y="450">Share the final</text><text x="64" y="472">invite.</text>
+
+<rect x="500" y="420" width="200" height="72" rx="8" class="f-panel s-ink" stroke-width="2"/>
+<circle cx="520" cy="456" r="13" class="f-route"/><text x="520" y="462" font-size="16" font-weight="700" text-anchor="middle" class="f-paper">5</text>
+<text x="544" y="450">Join with the</text><text x="544" y="472">invite.</text>
+
+<rect x="20" y="540" width="200" height="86" rx="8" class="f-panel s-ink" stroke-width="2"/>
+<circle cx="40" cy="583" r="13" class="f-route"/><text x="40" y="589" font-size="16" font-weight="700" text-anchor="middle" class="f-paper">6</text>
+<text x="64" y="567">Test from every</text><text x="64" y="589">marshal spot.</text><text x="64" y="611">Check Health.</text>
+</g>
+<path d="M120 144 V168 H258" class="s-route" stroke-width="3" fill="none" marker-end="url(#seq-ar)"/>
+<path d="M360 258 V284 H222" class="s-route" stroke-width="3" fill="none" marker-end="url(#seq-ar)"/>
+<path d="M120 372 V418" class="s-route" stroke-width="3" fill="none" marker-end="url(#seq-ar)"/>
+<path d="M222 456 H498" class="s-route" stroke-width="3" fill="none" marker-end="url(#seq-ar)"/>
+<path d="M600 494 V517 H120 V538" class="s-route" stroke-width="3" fill="none" marker-end="url(#seq-ar)"/>
+<text x="268" y="316" font-size="17" class="t-route" font-weight="700">repeat 2 and 3</text>
+<text x="268" y="336" font-size="17" class="t-route" font-weight="700">for each depot</text>
+<text x="360" y="444" font-size="17" class="t-route" font-weight="700" text-anchor="middle">in person or by message app</text>
+</svg>
+<figcaption>Set-up in order. The depot needs the invite before it has an ID, so the invite is updated once per depot before it goes to marshals.</figcaption>
+</figure>
+
+<div class="col">
+<h3>Weeks before</h3>
+<ol class="steps">
+<li>Walk or drive the course. Note each marshal spot, the high points with a way to power, and anywhere a radio will struggle: dips, cuttings, the far side of a hill.</li>
+<li>Decide the layout: depots, your own repeaters and whether to use a region. <a href="#layout">Choosing the layout</a> below gives the rules.</li>
+<li>Name the people: a host for each depot, net control, and who stands where.</li>
+<li>In the Organiser, tap <strong>New event</strong>. Give it a name and the dates, in UTC. Under <strong>Advanced</strong>, tap <strong>Suggest a region</strong> only if you will set it on your own repeaters.</li>
+<li>Tap <strong>Add a depot</strong> for each depot you plan, with a label such as "Church tower". It shows as Planned.</li>
+<li>Gather the kit. Flash each depot board following <a href="depot.html">Depot setup</a>, charge everything, and give each marshal a companion radio.</li>
+</ol>
+</div>
+
+<div class="shots">
+<figure>
+<img src="../images/console-new-event.png" width="520" height="330" alt="The web console's New invite screen with the event name Reading Half Marathon, start and end times in UTC, an Advanced section and a Create invite button.">
+<figcaption>New event: a name and dates in UTC.</figcaption>
+</figure>
+<figure>
+<img src="../images/console-plan.png" width="520" height="590" alt="The plan screen for the event, with Plan and Health tabs, buttons for Share invite, Update invite and Export plan file, and two planned depots, Net control tower and Finish line hall, each with Provision, Edit and Remove.">
+<figcaption>The plan with two depots added. Each shows Planned until it is set up.</figcaption>
+</figure>
+</div>
+
+<div class="col">
+<h3>The day before</h3>
+<ol class="steps">
+<li>Set up each depot at HQ, not up a mast. Join its <code>Meshkeep-XXXX</code> Wi-Fi, open <code>http://192.168.4.1</code>, claim it with a password and paste the event invite. Press <strong>Add to depot</strong>. <a href="depot.html">Depot setup</a> has the detail. You can also set a depot up from the web console over USB in Chrome or Edge.</li>
+<li>The depot page then shows an updated invite with the depot's ID in it. In the plan tap <strong>Update invite</strong>, then <strong>Paste</strong>, and paste it in. Do this for every depot. The plan shows each as Provisioned.</li>
+<li>If you use a region, set the same name on each of your own repeaters now.</li>
+<li>Tap <strong>Share invite</strong> and send it to marshals by message app, or show the QR code in person. Never send it over MeshCore.</li>
+<li>Test the layout. Take a companion to each marshal spot, send a test message and wait for it to show <strong>Stored (1)</strong>. A spot that never gets there needs a fix now: see <a href="#coverage">Check coverage</a>.</li>
+<li>Tap <strong>Export plan file</strong> and keep the file and its passphrase somewhere safe.</li>
+</ol>
+</div>
+
+<div class="shots">
+<figure>
+<img src="../images/console-update-invite.png" width="520" height="580" alt="The Update invite screen with Paste and Scan buttons under the heading Updated invite, then fields for the dates and a New secret switch.">
+<figcaption>Update invite: paste the invite the depot page showed. It adds that depot.</figcaption>
+</figure>
+<figure>
+<img src="../images/console-invite.png" width="520" height="540" alt="The Invite screen showing the event name, validity and version, a QR code, a reminder to treat the invite like a password, and Share and Show text buttons.">
+<figcaption>Share invite: a QR code and a text version. Treat it like a password.</figcaption>
+</figure>
+</div>
+
+<div class="col">
+<h3>On the day</h3>
+<ol class="steps">
+<li>Power the depots first, then the repeaters, then net control's radio. Check each depot's screen shows it is running.</li>
+<li>At the briefing, marshals join with the invite. Remind them: batch runner numbers into one report, glance at the label, and keep voice for anything urgent.</li>
+<li>Check every station's channel shows <strong>Checked with depot at</strong> with a recent time. Have each marshal send a short test.</li>
+<li>Net control reads the channel. The organiser keeps the <strong>Health</strong> tab open. Join the channel with a radio there to see what is heard on air.</li>
+<li>If a radio or phone is lost, tap <strong>Update invite</strong>, turn on <strong>New secret</strong>, and set the depots up again. Everyone else joins with the new invite.</li>
+</ol>
+</div>
+
+<div class="shots">
+<figure>
+<img src="../images/console-health.png" width="520" height="510" alt="The Health tab for the event, with sections Flags, On air through this radio, Last visit, Senders heard and Your messages. This example has no radio joined and no provisioned depots, so each section is empty.">
+<figcaption>Health, before a radio has joined. Once one has, each depot shows when it was last heard, and flags appear for a depot not heard for a while, a nearly full store, or a fault.</figcaption>
+</figure>
+</div>
+
+<div class="col">
+<h3>After</h3>
+<ol class="steps">
+<li>Marshals open the menu on the channel and choose <strong>Leave channel</strong>.</li>
+<li>Depot hosts bring the depots back.</li>
+<li>The organiser visits each depot and chooses <strong>Remove after the event</strong>, deletes the shared copies of the invite and taps <strong>Delete plan</strong>. The <a href="organiser.html#checklist">checklist</a> has the detail.</li>
+</ol>
+
+<h2 id="layout">Choosing the layout</h2>
+<p>Three questions set the shape: where the depots go, whether your own repeaters carry the event, and whether to use a region. Everything else follows.</p>
+
+<h3>Where a depot goes</h3>
+<ul>
+<li><strong>High.</strong> A depot must hear a message to keep it and be heard to say so. Height helps both.</li>
+<li><strong>Powered.</strong> Mains, or a battery that lasts the whole event with room to spare. A depot that dies silently looks like a quiet net.</li>
+<li><strong>Few repeaters between it and the marshals.</strong> A message that has passed through a long chain of repeaters can be too long for a depot to capture, and a far-off marshal can be answered only along a short route. So centre it on where marshals are or pass, not on a convenient car park.</li>
+<li><strong>Where you can reach it.</strong> For setup at the start and a check at lunchtime. Beside net control is usual.</li>
+</ul>
+
+<h3>How many depots</h3>
+<ul>
+<li><strong>One</strong> suits a short course or one covered by a single repeater. Put it at net control.</li>
+<li><strong>Two</strong> suit a long course. The second goes at the far end. It serves marshals out there directly and spares the busiest repeater the repair traffic. Each message then shows Stored (2) once both hold it.</li>
+<li><strong>More than two or three</strong> rarely helps. Each depot adds its own announcements to the air, and an invite pins at most eight.</li>
+</ul>
+
+<h3>Depots and repeaters</h3>
+<ul>
+<li><strong>Your own repeaters</strong> on masts or high ground carry the event. A message goes out once and your repeaters pass it on across the course. Add one per stretch of about four stations, as in the worked example.</li>
+<li><strong>Existing public repeaters</strong> need no change and nobody needs asking. They relay a station's checks and catch-up when that is the best route, which can rescue a checkpoint in a dip. Treat that as a bonus: their owners may move or switch them off, and you cannot see their load.</li>
+<li><strong>A depot that also repeats.</strong> The depot firmware is a repeater as well, so a depot on a good high site can be one of your three repeaters. It saves a mast. Do not move a depot to a remote hilltop just because a repeater would be good there: power and reach to net control come first.</li>
+<li>A depot built from a Linux computer with a stock companion radio is a depot only. It does not repeat.</li>
+</ul>
+
+<h3>Region and area paths, in plain words</h3>
+<p>A <strong>region</strong> is a label on the event's broadcasts. Repeaters that know the label pass the broadcast on; repeaters that do not, drop it. Set it on your own repeaters and the event stays on them. Public repeaters never carry it.</p>
+<ul>
+<li>With a region, each message is broadcast once, by your repeaters only.</li>
+<li>Without one, a message spreads as far as public repeaters allow, and every one that hears it spends airtime on it, about 2% of its hour at 50 messages an hour. If you cannot set a region, tell the local repeater operators first.</li>
+<li>If you set a region in the plan, every repeater that is meant to carry the event needs the same name. One without it drops the event's broadcasts, so a stretch of the course goes quiet. Repeaters older than version 1.10 forward them anyway.</li>
+</ul>
+<p>An <strong>area path</strong> tells a depot which repeaters to use to announce "I hold this" to a part of the course. It is the list of repeaters from the depot to a chosen one, and that last repeater says it to everyone nearby. Pick the repeater nearest each part of the course, up to eight per depot. Then a marshal who has never had a message stored still learns the way to the depot. The stretch right next to the depot hears it directly and needs no path.</p>
+
+<h3 id="coverage">Check coverage</h3>
+<p>Do this the day before, at each marshal spot, with the radio the marshal will carry.</p>
+<ol class="steps">
+<li>Send a short message.</li>
+<li>Watch the label. <strong>Sent</strong> means a repeater passed it on. <strong>Stored (1)</strong> means a depot has it.</li>
+<li>Open the channel and check <strong>Checked with depot at</strong> shows a recent time.</li>
+</ol>
+<p>Sent but never Stored means the depot cannot hear you, or you cannot hear it. Raise the marshal, move the spot, add a repeater, or add a depot nearer.</p>
+
+<h3>A marshal out of reach</h3>
+<p>If no depot can be reached, the message does not fail. It stays in the marshal's outbox as <strong>Waiting for a depot</strong> for up to 30 minutes, then shows <strong>No depot in reach</strong>. It is held, with its copy kept. When the marshal comes into reach of a depot, or taps <strong>Try again</strong>, it goes, and net control gets it by Catch up.</p>
+<p>Nothing can deliver to a radio that never returns to reach, and the held message waits for as long as that takes. For a spot you know is bad, give the marshal a plan: voice for anything urgent, a short walk to a better place to send, or move the checkpoint.</p>
+
+<h3>Rules of thumb</h3>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Rule</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>About four stations to a repeater</td><td>It is the layout the airtime figures below assume.</td></tr>
+<tr><td>Put a depot beside net control</td><td>Net control wants the fullest picture and the quickest catch-up.</td></tr>
+<tr><td>Add a second depot at the far end for a long course</td><td>It halves the repairs that cross the busiest repeater.</td></tr>
+<tr><td>Batch runner numbers: about 18 to a report</td><td>A full message is 101 characters; fewer, fuller messages cost less air than many short ones.</td></tr>
+<tr><td>Set the region only where you own the repeaters</td><td>A region on a repeater that lacks it silences that stretch.</td></tr>
+<tr><td>Test from every spot the day before</td><td>Coverage on the map is not coverage at the checkpoint.</td></tr>
+<tr><td>Leave a margin on power</td><td>Depots and repeaters carry the whole event; a flat battery silences the stretch.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>How busy is busy?</h3>
+<p>A full message costs the busiest repeater about 3.6 seconds of air time, and catch-up traffic adds about 47 seconds an hour. For twelve stations on three repeaters with one depot, this is the share of the busiest repeater's hour that Meshkeep uses, assuming one message in ten is missed first time:</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Messages an hour</th><th class="n">Share of its hour</th></tr></thead>
+<tbody>
+<tr><td>20</td><td class="n">3%</td></tr>
+<tr><td>50</td><td class="n">6%</td></tr>
+<tr><td>100</td><td class="n">11%</td></tr>
+</tbody>
+</table>
+</div>
+<p>That is before any public traffic the repeater also carries. On a crowded site, batch more numbers per report and add the second depot at the far end. These are estimates until measured at a real event.</p>
+</div>
+
+<div class="col">
+<h2 id="example">Worked example: a marathon</h2>
+<p>A marathon course in three stretches. Twelve stations: net control, nine checkpoints and two sweep vehicles. The club has three repeaters, one for each stretch, with about four stations in each. There are two depots. The invite is for the whole event; the region, <code>#reading-half-k3f9</code> in this example, is set on all three repeaters.</p>
+</div>
+
+<figure>
+<svg viewBox="-20 0 740 460" class="halo" role="img" aria-labelledby="map-t map-d" style="max-width:44rem">
+<title id="map-t">A sample layout for a marathon course</title>
+<desc id="map-d">A course runs from the start, on the left, to the finish, on the right. Net control and the first depot sit at the start. Three of the club's repeaters, R1, R2 and R3, each cover one stretch. Checkpoints 1 and 2 are in R1's reach, checkpoints 4, 5 and 6 and the first sweep vehicle in R2's, and checkpoints 7, 8 and 9 and the second sweep vehicle in R3's. Checkpoint 3 sits in a dip outside every repeater's reach, marked as out of reach: its messages are held and delivered later. A second depot sits at the finish. A public repeater stands at the top left, outside the event's region.</desc>
+<g class="s-muted" stroke-width="1.5" stroke-dasharray="6 7" fill="none">
+<circle cx="100" cy="215" r="115"/>
+<circle cx="355" cy="195" r="115"/>
+<circle cx="570" cy="190" r="115"/>
+</g>
+<path class="s-muted" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M40 290 L110 250 L180 285 L260 240 L330 285 L410 235 L490 270 L550 230 L620 275 L690 225"/>
+<g style="color:var(--route)">
+<g transform="translate(86 191)"><path d="M14 0 V48 M4 48 L14 20 L24 48 M7 39 H21" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linejoin="round"/></g>
+<g transform="translate(341 171)"><path d="M14 0 V48 M4 48 L14 20 L24 48 M7 39 H21" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linejoin="round"/></g>
+<g transform="translate(556 166)"><path d="M14 0 V48 M4 48 L14 20 L24 48 M7 39 H21" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linejoin="round"/></g>
+</g>
+<text x="120" y="201" font-size="20" font-weight="700" class="t-route">R1</text>
+<text x="375" y="181" font-size="20" font-weight="700" class="t-route">R2</text>
+<text x="590" y="176" font-size="20" font-weight="700" class="t-route">R3</text>
+<g style="color:var(--muted)" transform="translate(241 52)"><path d="M14 0 V48 M4 48 L14 20 L24 48 M7 39 H21" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linejoin="round"/></g>
+<text x="275" y="76" font-size="18" class="t-muted">Existing repeater</text>
+<rect x="20" y="270" width="40" height="40" rx="6" class="f-ink"/>
+<text x="40" y="296" font-size="17" font-weight="700" text-anchor="middle" class="f-paper" style="stroke:none">NC</text>
+<text x="14" y="332" font-size="19" font-weight="700">Net control</text>
+<rect x="94" y="346" width="32" height="32" rx="6" class="f-stored"/>
+<text x="110" y="369" font-size="19" font-weight="700" text-anchor="middle" class="f-paper" style="stroke:none">D</text>
+<text x="134" y="369" font-size="19" font-weight="700">Depot 1</text>
+<g font-size="17" font-weight="700" text-anchor="middle">
+<circle cx="110" cy="250" r="14" class="f-paper s-ink" stroke-width="2.5"/><text x="110" y="256">1</text>
+<circle cx="180" cy="285" r="14" class="f-paper s-ink" stroke-width="2.5"/><text x="180" y="291">2</text>
+<circle cx="220" cy="262" r="14" class="f-paper s-wait" stroke-width="3" stroke-dasharray="4 3"/><text x="220" y="268" class="t-wait">3</text>
+<circle cx="260" cy="240" r="14" class="f-paper s-ink" stroke-width="2.5"/><text x="260" y="246">4</text>
+<circle cx="330" cy="285" r="14" class="f-paper s-ink" stroke-width="2.5"/><text x="330" y="291">5</text>
+<circle cx="410" cy="235" r="14" class="f-paper s-ink" stroke-width="2.5"/><text x="410" y="241">6</text>
+<circle cx="490" cy="270" r="14" class="f-paper s-ink" stroke-width="2.5"/><text x="490" y="276">7</text>
+<circle cx="550" cy="230" r="14" class="f-paper s-ink" stroke-width="2.5"/><text x="550" y="236">8</text>
+<circle cx="620" cy="275" r="14" class="f-paper s-ink" stroke-width="2.5"/><text x="620" y="281">9</text>
+</g>
+<rect x="443" y="246" width="18" height="18" transform="rotate(45 452 255)" class="f-ink"/>
+<rect x="645" y="243" width="18" height="18" transform="rotate(45 654 252)" class="f-ink"/>
+<rect x="676" y="211" width="28" height="28" rx="4" class="f-paper s-ink" stroke-width="2.5" stroke-dasharray="5 4"/>
+<text x="704" y="204" font-size="19" font-weight="700" text-anchor="end">Finish</text>
+<rect x="650" y="300" width="32" height="32" rx="6" class="f-stored"/>
+<text x="666" y="323" font-size="19" font-weight="700" text-anchor="middle" class="f-paper" style="stroke:none">D</text>
+<text x="704" y="352" font-size="19" font-weight="700" text-anchor="end">Depot 2</text>
+<path d="M220 280 V322" class="s-wait" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="232" y="338" font-size="18" font-weight="700" class="t-wait">Out of reach:</text>
+<text x="232" y="360" font-size="18" font-weight="700" class="t-wait">held, then delivered</text>
+<g font-size="17">
+<circle cx="30" cy="410" r="10" class="f-paper s-ink" stroke-width="2.5"/><text x="48" y="416">Marshal</text>
+<rect x="132" y="402" width="14" height="14" transform="rotate(45 139 409)" class="f-ink"/><text x="154" y="416">Sweep</text>
+<rect x="232" y="399" width="22" height="22" rx="4" class="f-stored"/><text x="262" y="416">Depot</text>
+<circle cx="350" cy="410" r="11" fill="none" class="s-muted" stroke-width="1.5" stroke-dasharray="4 4"/><text x="368" y="416">Repeater reach</text>
+<text x="20" y="446" class="t-muted">Masts R1 to R3 are the club's repeaters, set to the event region. The grey mast is outside it.</text>
+</g>
+</svg>
+<figcaption>Twelve stations, three repeaters, two depots. The first depot sits at net control beside R1; the second at the finish. Checkpoint 3 is in a dip that no repeater reaches.</figcaption>
+</figure>
+
+<div class="col">
+<h3>What was decided, and why</h3>
+<ul>
+<li><strong>Three repeaters, one per stretch.</strong> The recce found a high point in each, and four stations or so fit under each.</li>
+<li><strong>Depot 1 at net control, beside R1.</strong> Net control gets the quickest catch-up, and the first stretch hears the depot directly.</li>
+<li><strong>Depot 2 at the finish.</strong> It is the far end, so it serves the last stretch directly and spares R1 the repair traffic. It is also a second copy if Depot 1 fails.</li>
+<li><strong>A region on all three repeaters.</strong> Public repeaters nearby stay out of it, and only the club's three carry the event.</li>
+<li><strong>Area paths.</strong> Depot 1 announces by way of R2 and R3, the nearest repeaters to the middle and last stretches. Depot 2 does the same towards R2 and R1.</li>
+<li><strong>Checkpoint 3.</strong> The day-before test showed Sent but never Stored from its spot. The lay-by 100 metres up the road reaches R1, so the marshal sends from there, and uses voice for anything urgent.</li>
+</ul>
+
+<h3>How the day goes</h3>
+<ol class="steps">
+<li>The evening before, the organiser sets up both depots, updates the invite for each, and shares it. Every marshal tests from their spot.</li>
+<li>On the morning, depots and repeaters go up first. Marshals join at the briefing and each sends a test. Net control sees all twelve stations and, against each message, how many depots hold it.</li>
+<li>Reports flow at 50 messages an hour at peak. With one depot that would be about 6% of R1's hour. The second depot takes some of the repair traffic off it.</li>
+<li>Mid-morning, checkpoint 3 sends from the dip by mistake. The message sits on <strong>Waiting for a depot</strong>. The marshal walks to the lay-by and taps <strong>Try again</strong>; it goes, and shows <strong>Stored (2)</strong> a moment later.</li>
+<li>Net control saw <strong>Message missing</strong> in that stretch while it waited. Catch up fills it as soon as the depot has it.</li>
+<li>After the finish, the hosts collect the depots, the organiser removes the event from each and deletes the plan, and marshals leave the channel.</li>
+</ol>
+<p>If checkpoint 3 had never left the dip, its reports would show <strong>No depot in reach</strong> after 30 minutes, with a copy kept and sent the moment a depot came into reach. That is the point of the design: nobody wonders whether a report went.</p>
+
+<p class="next">Next: <a href="organiser.html">Organiser guide</a>, or <a href="depot.html">Depot setup</a></p>
+</div>
+</main>
+<footer class="site-foot">
+<p>An independent project built on MeshCore; not affiliated with or endorsed by the MeshCore team. Text CC BY 4.0.</p>
+<p><a href="../console/">Console</a> | <a href="https://github.com/meshkeep/meshkeep-spec">Design and source</a> | <a href="../privacy.html">App privacy</a></p>
+</footer>
+</body>
+</html>
