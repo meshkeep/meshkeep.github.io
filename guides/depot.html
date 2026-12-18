@@ -33,7 +33,9 @@
 <ol class="steps">
 <li>From the release page, download the <code>mk_depot</code> image for your board ending in <code>-merged.bin</code>, plus <code>SHA256SUMS</code>. Check the file with <code>sha256sum -c --ignore-missing SHA256SUMS</code>.</li>
 <li>Plug the board in over USB and write the image at offset 0 with <a href="https://docs.espressif.com/projects/esptool/">esptool</a>:
-<pre><code>esptool --chip esp32s3 write-flash 0x0 mk_depot_Heltec_v3-VERSION-merged.bin</code></pre></li>
+<pre><code>esptool --chip esp32s3 erase-flash
+esptool --chip esp32s3 write-flash 0x0 mk_depot_Heltec_v3-VERSION-merged.bin</code></pre>
+Erasing first clears settings left by earlier firmware, so the depot starts on the UK preset.</li>
 <li>To update later, use the file without <code>-merged</code> in its name.</li>
 </ol>
 
