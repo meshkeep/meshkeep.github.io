@@ -19,7 +19,7 @@
 <main id="main">
 <div class="col">
 <h1>Status</h1>
-<p class="lede">Meshkeep is at an early stage. The core parts work and early testers are next. The first radio firmware is out as a pre-release.</p>
+<p class="lede">Meshkeep is at an early stage. The core parts work and test builds are out. Depot firmware is out as a pre-release.</p>
 
 <h2>Works today</h2>
 <ul>
@@ -31,21 +31,24 @@
 </ul>
 
 <h2>Test builds</h2>
-<p>Android: a signed APK from the GitHub Releases page of the app. iPhone: TestFlight, through a public link. Both coming soon.</p>
+<p>Android: a signed APK from the GitHub Releases page of the app. iPhone: TestFlight, through a public link from the organiser.</p>
 
 <h2>Not yet</h2>
 <ul>
 <li>Depots on nRF52 boards.</li>
 <li>Meshkeep radio firmware for members, which keeps the outbox on the radio.</li>
-<li>Close-range sync from a sweep vehicle.</li>
+</ul>
+<h2>Deferred</h2>
+<ul>
+<li>Close-range sync from a sweep vehicle, deferred past version 1.</li>
 </ul>
 <p>No dates are promised. The roadmap is in the <a href="https://github.com/meshkeep/meshkeep-spec">design repository</a>.</p>
 
 <h2>Hardware</h2>
-<p>The kinds of kit a trial needs. Every board here runs stock MeshCore today, so it is useful straight away.</p>
+<p>The kinds of kit a trial needs. Every board here runs stock MeshCore, and ESP32-S3 boards can also run the depot firmware.</p>
 <ul>
-<li><strong>ESP32-S3 LoRa boards</strong> for the group's own repeaters and for companion radios at checkpoints without one.</li>
-<li><strong>A small Linux computer</strong> for the depot, with a companion board attached over USB.</li>
+<li><strong>ESP32-S3 LoRa boards</strong> for the group's own repeaters, for companion radios at checkpoints without one, or for a depot on a radio board.</li>
+<li><strong>A small Linux computer</strong> for a host depot, with a companion board attached over USB.</li>
 <li><strong>A low-power nRF52 board</strong> with a small solar panel, for a site that must run for days.</li>
 <li><strong>868 MHz mast antennas</strong> and low-loss feeder for the repeaters.</li>
 <li><strong>Weatherproof enclosures and USB power banks</strong> for a day on battery.</li>
