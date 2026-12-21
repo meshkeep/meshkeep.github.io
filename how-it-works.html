@@ -170,13 +170,15 @@
 <li><span class="state hold">Waiting for a depot</span><span>Not confirmed, and no depot known to be in reach yet. For up to 30 minutes.</span></li>
 <li><span class="state hold">No depot in reach</span><span>The message is held. The app keeps it and tries again when a depot is heard, or when you choose Try again.</span></li>
 <li><span class="state ok">Stored (2)</span><span>Two depots have confirmed they hold a copy.</span></li>
+<li><span class="state ok">Stored</span><span>A depot confirmed a copy. The sender has stopped tracking how many depots hold it.</span></li>
 <li><span class="state">Expired</span><span>Older than the depots keep. Shown as such, never hidden.</span></li>
 </ul>
 <p>There is no "failed". A message that cannot yet be stored stays visible and held.</p>
 
 <h2>What "Stored" means</h2>
 <p>Stored means a named depot has written the message to its storage and said so. It does not mean anyone has read it; there are no read receipts.</p>
-<p>Stored is not the end of the sender's responsibility. The sender keeps its own copy until the depot would have cleared it anyway, up to 30 days. If a depot is wiped, replaced or retired, the senders' apps notice, check again, and hand those messages over to a depot that can keep them. That is how Meshkeep keeps its promise when a box on a hill fails.</p>
+<p>The sender keeps a backup for up to 30 days. When the outbox fills, the oldest backup of a Stored message makes room for a new message. A message still waiting for confirmation never gives up its place.</p>
+<p>While the sender has a backup, it can supply the message again if a depot loses its copy. After that, if every depot loses the message, a station that missed it may see a gap it cannot fill. A second depot gives you another copy.</p>
 <p>Each station also checks with the depots every time its radio reconnects, before showing the channel as up to date, and shows when it last checked. So a gap is either filled or on screen.</p>
 <h2>How public repeaters help</h2>
 <p>An event can lean on public MeshCore repeaters safely, and they do useful work.</p>
