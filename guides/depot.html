@@ -27,7 +27,7 @@
 <p>A depot is either a radio board running Meshkeep firmware, which needs no computer, or a small Linux computer with a stock companion radio on USB. This page covers both. The board is the simpler one to set up.</p>
 
 <h2 id="board">Depot on a radio board</h2>
-<p>The first firmware release is a <a href="https://github.com/meshkeep/meshkeep-firmware/releases/tag/meshkeep-v0.1.0-upstream-1.19.0">pre-release</a>. It has images for the Heltec V3, the Heltec V4 and the LilyGo T3-S3. Boards with a nRF52 chip are not included yet. The board is also the site's repeater.</p>
+<p>Firmware 0.2.2 is a <a href="https://github.com/meshkeep/meshkeep-firmware/releases/tag/meshkeep-v0.2.2-upstream-1.19.0">pre-release</a>. It has images for the Heltec V3, the Heltec V4 and the LilyGo T3-S3. There is no depot image for nRF52 boards yet. The board is also the site's repeater.</p>
 
 <h3>Flash it</h3>
 <ol class="steps">
@@ -35,7 +35,7 @@
 <li>Plug the board in over USB and write the image at offset 0 with <a href="https://docs.espressif.com/projects/esptool/">esptool</a>:
 <pre><code>esptool --chip esp32s3 erase-flash
 esptool --chip esp32s3 write-flash 0x0 mk_depot_Heltec_v3-VERSION-merged.bin</code></pre>
-Erasing first clears settings left by earlier firmware, so the depot starts on the UK preset.</li>
+Only erase for a fresh depot installation. This clears saved settings and messages. The depot starts on the UK preset.</li>
 <li>To update later, use the file without <code>-merged</code> in its name.</li>
 </ol>
 

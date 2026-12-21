@@ -19,13 +19,14 @@
 <main id="main">
 <div class="col">
 <h1>Status</h1>
-<p class="lede">Meshkeep is at an early stage. The core parts work and test builds are out. Depot firmware is out as a pre-release.</p>
+<p class="lede">Meshkeep is at an early stage. The core parts work and test builds are out. Depot and companion firmware are available as pre-releases.</p>
 
 <h2>Works today</h2>
 <ul>
 <li><strong>The core library.</strong> Everything that makes a message safe: sending, storing, checking and catching up.</li>
 <li><strong>The depot.</strong> Runs on a small Linux computer with a stock companion radio attached, or on its own on a radio board.</li>
-<li><strong>Depot firmware (pre-release).</strong> Images for the Heltec V3, Heltec V4 and LilyGo T3-S3, set up over the board's own Wi-Fi. See the <a href="https://github.com/meshkeep/meshkeep-firmware/releases/tag/meshkeep-v0.1.0-upstream-1.19.0">release</a> and <a href="guides/depot.html#board">Depot setup</a>. Members use stock MeshCore companions with the Meshkeep app.</li>
+<li><strong>Depot firmware (pre-release).</strong> Images for the Heltec V3, Heltec V4 and LilyGo T3-S3, set up over the board's own Wi-Fi. See the <a href="https://github.com/meshkeep/meshkeep-firmware/releases/tag/meshkeep-v0.2.2-upstream-1.19.0">release</a> and <a href="guides/depot.html#board">Depot setup</a>.</li>
+<li><strong>Companion firmware (pre-release).</strong> Stock MeshCore companions work with the app. On a Heltec V3 or Wio Tracker L1, the optional Meshkeep companion keeps working when the phone disconnects. See <a href="guides/member.html#radio">Connect your radio</a>.</li>
 <li><strong>The Meshkeep app.</strong> Join a Meshkeep channel by invite, send messages, see each message's state, and catch up on what you missed. Ordinary MeshCore channels and messages work as before.</li>
 <li><strong>The organiser tools.</strong> Plan an event, make and update invites, and watch depots on the Health tab, in the app or in the <a href="console/">web console</a>.</li>
 </ul>
@@ -36,7 +37,6 @@
 <h2>Not yet</h2>
 <ul>
 <li>Depots on nRF52 boards.</li>
-<li>Meshkeep radio firmware for members, which keeps the outbox on the radio.</li>
 </ul>
 <h2>Deferred</h2>
 <ul>
@@ -45,7 +45,7 @@
 <p>No dates are promised. The roadmap is in the <a href="https://github.com/meshkeep/meshkeep-spec">design repository</a>.</p>
 
 <h2>Hardware</h2>
-<p>The kinds of kit a trial needs. Every board here runs stock MeshCore, and ESP32-S3 boards can also run the depot firmware.</p>
+<p>The kinds of kit a trial needs. Check the exact board and its role against the images in the release before you choose one.</p>
 <ul>
 <li><strong>ESP32-S3 LoRa boards</strong> for the group's own repeaters, for companion radios at checkpoints without one, or for a depot on a radio board.</li>
 <li><strong>A small Linux computer</strong> for a host depot, with a companion board attached over USB.</li>

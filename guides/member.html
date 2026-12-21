@@ -22,7 +22,7 @@
 <p class="lede">For checkpoint marshals, sweeps and net control operators. From install to your first message.</p>
 
 <h2>What it does for you</h2>
-<p>A message you send either arrives or shows you that it has not. Each one carries a label saying where it has got to.</p>
+<p>The label under each message tells you whether a depot has a copy. If you need someone to confirm they saw it, ask them to reply.</p>
 <p>FM voice stays the main net. Use Meshkeep for the lists: runner numbers past a checkpoint, retirements, where the sweep is.</p>
 
 <h2>Install</h2>
@@ -32,8 +32,10 @@
 </ul>
 <p>Meshkeep is also an ordinary MeshCore app. Your normal channels and direct messages work in it as before.</p>
 
-<h2>Connect your radio</h2>
-<p>Connect your companion radio as you always do. Nothing on the radio needs changing.</p>
+<h2 id="radio">Connect your radio</h2>
+<p>With a stock MeshCore companion, connect as usual and keep the phone connected. The app runs the outbox and checks for missed messages.</p>
+<p>With a Meshkeep companion, the radio can keep sending queued messages and catching up while the phone is disconnected. Reconnect to see what happened.</p>
+<p>For organisers setting up radios, the <a href="https://github.com/meshkeep/meshkeep-firmware/releases/tag/meshkeep-v0.2.2-upstream-1.19.0">0.2.2 pre-release</a> has <code>mk_companion_</code> images for Heltec V3 and Wio Tracker L1. Check the hardware test notes and <a href="https://github.com/meshkeep/meshkeep-firmware/blob/main/meshkeep/RELEASE.md#what-is-built">installation instructions</a> first. The depot erase procedure would clear the companion's data.</p>
 
 <h2>Join the event channel</h2>
 <p>The organiser gives you an invite, as a QR code or a line of text starting <code>MESHKEEP:</code>. Treat it like a password: whoever holds it is inside. Never send it over MeshCore.</p>
@@ -60,7 +62,7 @@
 <li><span class="state ok">Stored (2)</span><span>That many depots hold a copy, so anyone who missed it can still get it. It does not mean anyone has read it.</span></li>
 <li><span class="state">Expired</span><span>Older than the depots keep.</span></li>
 </ul>
-<p>There is no "failed". A message that is not yet safe stays on screen and says so.</p>
+<p>If you see <strong>Not confirmed by radio</strong> followed by a name, the app has no confirmation from that radio. <strong>Held on radio</strong> means the last known copy was on the named radio. Reconnect to that radio to check. If you choose <strong>Send again</strong> on another radio, both radios may send it.</p>
 <p>A depot is a small box, usually at net control, that keeps a copy of the channel's messages for anyone who missed them.</p>
 <p>Notes you may see in the message list.</p>
 <ul class="states">
