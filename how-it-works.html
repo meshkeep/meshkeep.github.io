@@ -84,7 +84,7 @@
 <div class="col">
 <h2>The parts</h2>
 <h3>Companion radios</h3>
-<p>The small LoRa radio each station carries, paired with a phone over Bluetooth. Stock MeshCore firmware works: the app keeps the outbox while the phone is connected. Meshkeep companion firmware, which would keep the outbox on the radio itself, is not available yet.</p>
+<p>The small LoRa radio each station carries, paired with a phone over Bluetooth. Stock MeshCore firmware works: the app keeps the outbox while the phone is connected. The optional <a href="guides/member.html#radio">Meshkeep companion firmware</a> runs the outbox and catches up on the radio itself.</p>
 <h3>Public repeaters</h3>
 <p>The existing MeshCore network. To a repeater, Meshkeep traffic looks like ordinary private channel traffic, so public repeaters help an event exactly as their owners run them; more on that below.</p>
 <h3>Organiser repeaters</h3>
@@ -154,7 +154,7 @@
 
 <div class="col">
 <ol class="steps">
-<li><strong>Sent once.</strong> The radio transmits the message once, and the repeaters in the event region carry it to everyone.</li>
+<li><strong>First broadcast.</strong> The radio transmits the message and repeaters in the event region pass it on.</li>
 <li><strong>Sent.</strong> The sender hears a repeater pass it on, so it knows the message really went out. Everyone in range receives it as normal. Here, net control misses it.</li>
 <li><strong>Stored safely.</strong> The depot checks the message belongs to the channel and writes it to storage before saying anything.</li>
 <li><strong>Stored.</strong> The depot announces what it now holds. One short broadcast covers several messages and serves as a receipt for every sender at once. Net control sees a message listed that it does not have.</li>
@@ -183,7 +183,8 @@
 <ul>
 <li><strong>Safe to carry.</strong> A public repeater only ever handles scrambled event traffic it cannot read. It cannot slip in anything a depot would store or a station would accept. At worst it drops a packet, and Meshkeep already catches that like any other miss.</li>
 <li><strong>Useful with no change.</strong> When the best route to a depot runs through a public repeater, it relays a station's checks, catch-up and the depot's announcements like any other traffic. A checkpoint in a dip, for example, can reach net control by way of a public repeater on a hilltop. Nobody asks the owner to do anything.</li>
-<li><strong>Spared the broadcasts.</strong> Each message is broadcast once, on the group's own repeaters inside the event region. Public repeaters carry only the follow-up traffic routed through them, never a broadcast across the country.</li>
+<li><strong>Keeping broadcasts local.</strong> Set an <a href="guides/event.html#region">event region</a> on the group's repeaters. Without one, public repeaters can pass on the broadcast too. Older repeaters may ignore regions.</li>
+<li><strong>After a restart.</strong> If the sender cannot tell whether the first broadcast went out, it can repeat it once. A confirmed transmission is never broadcast again automatically.</li>
 </ul>
 </div>
 

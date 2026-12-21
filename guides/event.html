@@ -263,16 +263,16 @@
 
 <h3>Depots and repeaters</h3>
 <ul>
-<li><strong>Your own repeaters</strong> on masts or high ground carry the event. A message goes out once and your repeaters pass it on across the course. Add one per stretch of about four stations, as in the worked example.</li>
+<li><strong>Your own repeaters</strong> on masts or high ground carry the event. Your repeaters pass the initial broadcast along the course. Add one per stretch of about four stations, as in the worked example.</li>
 <li><strong>Existing public repeaters</strong> need no change and nobody needs asking. They relay a station's checks and catch-up when that is the best route, which can rescue a checkpoint in a dip. Treat that as a bonus: their owners may move or switch them off, and you cannot see their load.</li>
 <li><strong>A depot that also repeats.</strong> The depot firmware is a repeater as well, so a depot on a good high site can be one of your three repeaters. It saves a mast. Do not move a depot to a remote hilltop just because a repeater would be good there: power and reach to net control come first.</li>
 <li>A depot built from a Linux computer with a stock companion radio is a depot only. It does not repeat.</li>
 </ul>
 
-<h3>Region and area paths, in plain words</h3>
+<h3 id="region">Region and area paths, in plain words</h3>
 <p>A <strong>region</strong> is a label on the event's broadcasts. Repeaters that know the label pass the broadcast on; repeaters that do not, drop it. Set it on your own repeaters and the event stays on them. Public repeaters never carry it.</p>
 <ul>
-<li>With a region, each message is broadcast once, by your repeaters only.</li>
+<li>With a region, repeaters that support regions pass on the broadcast only if they know the label.</li>
 <li>Without one, a message spreads as far as public repeaters allow, and every one that hears it spends airtime on it, about 2% of its hour at 50 messages an hour. If you cannot set a region, tell the local repeater operators first.</li>
 <li>If you set a region in the plan, every repeater that is meant to carry the event needs the same name. One without it drops the event's broadcasts, so a stretch of the course goes quiet. Repeaters older than version 1.10 forward them anyway.</li>
 </ul>
