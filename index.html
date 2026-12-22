@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="format-detection" content="telephone=no">
-<title>Meshkeep: text over MeshCore that does not go missing</title>
-<meta name="description" content="Meshkeep: text messages over MeshCore that are never lost silently, for event marshalling groups.">
+<title>Meshkeep - Radio messages that can wait</title>
+<meta name="description" content="Send a message by radio, find out who has a copy and catch up after time out of range. Try Meshkeep on MeshCore and follow the packet radio experiments.">
+<script src="journey.js" defer></script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
@@ -16,53 +17,91 @@
 <a class="brand" href="./"><svg viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="220" fill="#36283D"/><path fill="#FFB39B" fill-rule="evenodd" d="M192 246h152v102h92V246h152v102h92V246h152v345a94 94 0 0 1-94 94H453L296 794V685h-10a94 94 0 0 1-94-94zm149 206a29 29 0 0 0 0 58h342a29 29 0 0 0 0-58zm0 103a29 29 0 0 0 0 58h216a29 29 0 0 0 0-58z"/></svg>Meshkeep</a>
 <nav class="route-nav" aria-label="Pages"><ol><li aria-current="page"><a href="./">Home</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="guides/">Guides</a></li><li><a href="privacy-and-rules.html">Privacy</a></li><li><a href="status.html">Status</a></li></ol></nav>
 </header>
-<main id="main">
-<div class="col">
-<h1>Messages that arrive, or tell you they have not.</h1>
-<p class="lede">Meshkeep is for sending checkpoint reports and other short text over MeshCore at a marshalled walk or run, so that no message is ever lost without someone knowing. It works alongside FM voice, not instead of it.</p>
-<p class="status">Early stage: the core, a depot (on a Linux computer or a radio board), the app and the web console exist. Test builds are out, and depot firmware is out as a pre-release. See the <a href="status.html">status</a>.</p>
+<main id="main" class="home">
+<section class="opening" aria-labelledby="question">
+<div>
+<p class="eyebrow">Experimental radio messaging</p>
+<h1 id="question">Can I switch the radio off?</h1>
+<p class="lede">You've sent a message. I'm out of range and won't switch on until tonight. Who's keeping a copy for me?</p>
+<p>Meshkeep gives a radio station a second job. It can keep messages for a group and hand them to people who missed them. We call that station a <strong>depot</strong>.</p>
+<p><a class="primary" href="how-it-works.html">How Meshkeep works <span aria-hidden="true">&rarr;</span></a></p>
 </div>
-
-<figure>
-<svg viewBox="0 0 900 170" role="img" aria-labelledby="hero-t hero-d">
-<title id="hero-t">Where a message is, at a glance</title>
-<desc id="hero-d">A route line with three stops. Queued: the message is in your outbox. Sent: a repeater was heard passing it on. Stored: a depot has confirmed it holds a copy.</desc>
-<path class="s-route" stroke-width="6" stroke-linecap="round" d="M60 70 L 840 70"/>
-<circle class="f-paper s-route" stroke-width="5" cx="80" cy="70" r="16"/>
-<circle class="f-paper s-route" stroke-width="5" cx="450" cy="70" r="16"/>
-<circle class="f-stored" cx="820" cy="70" r="20"/>
-<path d="M810 70 l7 8 l14 -16" fill="none" stroke="var(--paper)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="80" y="122" font-size="30" font-weight="700" text-anchor="start" dx="-16">Queued</text>
-<text x="80" y="150" font-size="20" class="t-muted" dx="-16">In your outbox</text>
-<text x="450" y="122" font-size="30" font-weight="700" text-anchor="middle">Sent</text>
-<text x="450" y="150" font-size="20" class="t-muted" text-anchor="middle">A repeater passed it on</text>
-<text x="840" y="122" font-size="30" font-weight="700" text-anchor="end" class="t-stored">Stored</text>
-<text x="840" y="150" font-size="20" class="t-muted" text-anchor="end">A depot holds a copy</text>
+<figure id="contacts" class="journey" aria-labelledby="journey-title">
+<figcaption id="journey-title">One message, three separate contacts</figcaption>
+<blockquote>"Back at the hut. Tea's on."</blockquote>
+<svg viewBox="0 0 440 210" role="img" aria-labelledby="map-title map-desc">
+<title id="map-title">Across the ridge</title>
+<desc id="map-desc">A radio on the left reaches a local depot. A packet radio link later joins two depots. The radio on the right can ask its own depot for the message after the link closes.</desc>
+<defs>
+<path id="ridge" d="M-12 184 Q28 172 57 146 T120 118 Q159 126 185 93 L219 47 Q243 66 261 95 T324 115 Q352 111 375 141 T453 169"/>
+<g id="handset" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<rect x="-11" y="-16" width="22" height="36" rx="4" class="f-paper"/>
+<path d="M-6 -16v-16M4 -16v-3M-5 5H5M-5 11H5"/>
+<rect x="-6" y="-10" width="12" height="8" rx="1" fill="currentColor" stroke="none"/>
+</g>
+<g id="mast" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M-13 18L0 -15 13 18M-17 18H17M-8 7H8M-4 -3H4M0 -18V-23"/>
+<circle cy="-24" r="3" fill="currentColor"/>
+<path d="M-7 -30Q-13 -24 -7 -18M7 -30Q13 -24 7 -18"/>
+</g>
+</defs>
+<g stroke="currentColor" class="terrain" fill="none">
+<use href="#ridge"/><use href="#ridge" y="9"/><use href="#ridge" y="18"/><use href="#ridge" y="27"/><use href="#ridge" y="36"/><use href="#ridge" y="45"/><use href="#ridge" y="54"/><use href="#ridge" y="63"/>
+</g>
+<g fill="none" stroke-linecap="round" stroke-width="3" stroke-dasharray="2 7">
+<path class="leg leg1" d="M47 100Q66 57 100 55"/>
+<path class="leg leg2" d="M139 51Q220 -6 301 51"/>
+<path class="leg leg3" d="M340 55Q374 57 393 100"/>
+</g>
+<use href="#handset" x="39" y="129" class="station sender"/>
+<use href="#mast" x="120" y="79" class="station west"/>
+<use href="#mast" x="320" y="79" class="station east"/>
+<use href="#handset" x="401" y="129" class="station receiver"/>
+<g text-anchor="middle" font-size="15" font-weight="bold">
+<text x="39" y="175">You</text><text x="120" y="116">Depot A</text>
+<text x="320" y="116">Depot B</text><text x="400" y="175">Me</text>
+</g>
+<g class="legend" text-anchor="middle" font-size="13" font-weight="bold">
+<text x="220" y="15">Packet radio</text>
+</g>
 </svg>
+<div class="journey-controls" role="group" aria-label="Follow the message" hidden>
+<button type="button" aria-controls="journey-log" aria-pressed="true">1. Send</button>
+<button type="button" aria-controls="journey-log" aria-pressed="false">2. Forward</button>
+<button type="button" aria-controls="journey-log" aria-pressed="false">3. Catch up</button>
+</div>
+<ol id="journey-log" aria-live="polite" aria-atomic="true">
+<li>You send the message. Depot A saves it and confirms it has a copy. You switch off. My radio is still off.</li>
+<li>Later, the packet link opens. Depot A passes a copy to Depot B. Both our radios are off.</li>
+<li>The link has closed. I switch on, ask Depot B what I missed and get your message.</li>
+</ol>
+<p class="lab-note">Software experiment. The test builds use local depots.</p>
 </figure>
+</section>
 
-<div class="col">
-<h2>The problem</h2>
-<p>MeshCore text is best effort. A message goes out once. If the checkpoint is in a dip or behind a hill, the phone has dropped its Bluetooth link to the radio, two stations transmit at once, or a repeater is busy, the message is gone and nobody is told. For chat that is fine. For a checkpoint report saying which runners have passed, a missed message is a runner nobody can account for, and nobody notices until the sweep arrives.</p>
-<p>On voice, operators read back. Meshkeep gives text the same habit, without anyone having to do it.</p>
-
-<h2>The promise</h2>
-<ul class="promise">
-<li><strong>No silent loss.</strong> Every message is either still in the sender's outbox or held by a depot that has confirmed it. A depot is a small storage box on the event's network. The sender keeps its own copy too, in case that depot is lost.</li>
-<li><strong>You know what arrived.</strong> Each message shows where it has got to. Every station checks with the depots whenever it reconnects, spots anything it missed, and fetches it. Each sender's messages appear in order, with gaps marked rather than hidden.</li>
-<li><strong>Honest limits.</strong> Nothing can deliver to a radio that never comes back into range. When a message is not yet safe, Meshkeep says so on screen rather than guessing.</li>
-</ul>
-
-<h2>Alongside voice</h2>
-<p>FM voice stays the main net, for urgent traffic and anything that needs a conversation. Meshkeep carries the lists that are tedious to read over the air and easy to mishear: runner numbers past a checkpoint, retirements, where the sweep has got to.</p>
-
-<h2>Built on what is already there</h2>
-<p>Meshkeep rides the MeshCore network as it is. Stock repeaters carry it unchanged, and stock companion radios work with it. Messages are encrypted at least as well as on a MeshCore private channel. Nothing needs an internet connection or mobile signal.</p>
-<h2>Planning an event</h2>
-<p><a href="guides/event.html">Running an event</a> covers who does what, where to put depots and repeaters, and a timeline from the first recce to clearing up.</p>
+<div class="reading">
+<section>
+<h2>What a receipt tells you</h2>
+<p><strong>Sent</strong> means the message went out over the radio. A depot might have missed it. Or the depot might have saved it and you missed the reply.</p>
+<p><strong>Stored</strong> means a depot confirmed it saved a copy. You can switch off knowing another station has it. You still don't know whether I've picked it up. Depots keep messages for a limited time.</p>
+<p>If you need an answer from me, ask me to reply.</p>
+</section>
+<section>
+<h2>What you can try today</h2>
+<p>The test builds use MeshCore private channels. A group can set up a depot, share an invite, send short reports and catch up after time out of range. The radios can do this without the internet.</p>
+<p>Meshkeep began with marshals sending checkpoint reports. That's still a useful way to try it. For urgent traffic, keep using your voice net.</p>
+<p><a href="guides/">Read the trial guides</a> &middot; <a href="status.html#builds">Find test builds</a></p>
+</section>
 </div>
 
-<p class="next">Next: <a href="how-it-works.html">How it works</a></p>
+<section class="direction" id="direction">
+<p class="eyebrow">Where we're heading</p>
+<h2>Different radios, different times</h2>
+<p>We want two people to be able to exchange messages without the internet, even if they use different kinds of radio and never hear the same station. A group of friends should be able to pick up a conversation where they left off, without setting up a new event each time.</p>
+<p>In software, a message has already crossed two separate MeshCore networks over a simulated packet radio link. There was never a working path all the way from sender to listener.</p>
+<p>The hard part is often the first hop. If two people press Send together, their messages can collide at the first repeater. And a station busy helping people catch up can get in the way of the reply you're waiting for.</p>
+<p><a href="status.html#experiments">What the experiments showed</a> &middot; <a href="https://m0lte.uk/posts/can-i-switch-the-radio-off/">Read the project story</a></p>
+</section>
 </main>
 <footer class="site-foot">
 <p>An independent project built on MeshCore; not affiliated with or endorsed by the MeshCore team. Text CC BY 4.0.</p>

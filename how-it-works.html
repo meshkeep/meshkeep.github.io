@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="format-detection" content="telephone=no">
 <title>How it works - Meshkeep</title>
-<meta name="description" content="Meshkeep: text messages over MeshCore that are never lost silently, for event marshalling groups.">
+<meta name="description" content="How the MeshCore test builds send a report, confirm a depot has stored it and recover messages after a gap.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
@@ -18,8 +18,9 @@
 </header>
 <main id="main">
 <div class="col">
-<h1>How it works</h1>
-<p class="lede">Five parts, most of which you may already have. The new piece is the depot: a small box that keeps a copy of every message and hands it back to anyone who missed it.</p>
+<h1>How it works on MeshCore</h1>
+<p class="lede">You can hear a message as it goes out, or collect it later from a station that kept a copy. That station is a depot.</p>
+<p>This page describes the current test builds. The <a href="status.html#experiments">experiment linking separate networks</a> runs in software.</p>
 </div>
 
 <figure>
@@ -93,7 +94,7 @@
 <p>A depot keeps a copy of the channel's messages and hands them back to anyone who missed them. It stores messages it cannot read, and only those carrying the channel's mark, so outsiders cannot fill it with junk. A depot is a small Linux computer with a stock companion radio attached, or a radio board running Meshkeep depot firmware. ESP32 boards have depot firmware; nRF52 boards do not yet.</p>
 <h3>The app</h3>
 <p>On a phone. It shows each message's state honestly, and when it last checked with the depots. Using the app from a browser served by the radio itself is not available yet.</p>
-<p>It is also an ordinary MeshCore app. Normal channels and direct messages work as usual, so an operator needs one radio and one app for both. Only Meshkeep channels carry the delivery promise.</p>
+<p>It is also an ordinary MeshCore app. Normal channels and direct messages work as usual, so an operator needs one radio and one app for both. Only Meshkeep channels use depots for storage and catch-up.</p>
 
 <h2>A message's journey</h2>
 </div>
@@ -155,13 +156,13 @@
 <div class="col">
 <ol class="steps">
 <li><strong>First broadcast.</strong> The radio transmits the message and repeaters in the event region pass it on.</li>
-<li><strong>Sent.</strong> The sender hears a repeater pass it on, so it knows the message really went out. Everyone in range receives it as normal. Here, net control misses it.</li>
-<li><strong>Stored safely.</strong> The depot checks the message belongs to the channel and writes it to storage before saying anything.</li>
+<li><strong>Sent.</strong> The sender hears a repeater pass it on, so it knows the message really went out. Other stations may hear the same broadcast. In this example net control misses it.</li>
+<li><strong>At the depot.</strong> The depot checks the message belongs to the channel and writes it to storage before saying anything.</li>
 <li><strong>Stored.</strong> The depot announces what it now holds. One short broadcast covers several messages and serves as a receipt for every sender at once. Net control sees a message listed that it does not have.</li>
 <li><strong>Caught up.</strong> Net control fetches it from the depot, and the repeater relays the request and the copy. Before asking, a station waits a moment at random, in case a neighbour's fetch brings the copy within earshot first.</li>
 </ol>
 
-<p>If the sender hears no announcement, it asks a depot directly whether it holds the message, and if not, hands it over along the route it knows. It never sends the message to everyone a second time. With no depot in reach at all, the message waits as "Waiting for a depot" for up to 30 minutes, then shows "No depot in reach", and is kept until a depot is heard or you try again.</p>
+<p>If the sender hears no announcement, it asks a depot directly whether it holds the message, and if not, hands it over along the route it knows. Once it knows the first broadcast went out, it avoids broadcasting it again. With no depot in reach at all, the message waits as "Waiting for a depot" for up to 30 minutes, then shows "No depot in reach", and is kept until a depot is heard or you try again.</p>
 
 <h2>What the app shows</h2>
 <ul class="states">
@@ -175,15 +176,15 @@
 </ul>
 <p>There is no "failed". A message that cannot yet be stored stays visible and held.</p>
 
-<h2>What "Stored" means</h2>
-<p>Stored means a named depot has written the message to its storage and said so. It does not mean anyone has read it; there are no read receipts.</p>
+<h2 id="stored">What "Stored" means</h2>
+<p>A depot has written the message to storage and confirmed that to the sender. A person may still be out of range or have their radio switched off. There are no read receipts.</p>
 <p>The sender keeps a backup for up to 30 days. When the outbox fills, the oldest backup of a Stored message makes room for a new message. A message still waiting for confirmation never gives up its place.</p>
 <p>While the sender has a backup, it can supply the message again if a depot loses its copy. After that, if every depot loses the message, a station that missed it may see a gap it cannot fill. A second depot gives you another copy.</p>
-<p>Each station also checks with the depots every time its radio reconnects, before showing the channel as up to date, and shows when it last checked. So a gap is either filled or on screen.</p>
+<p>When your radio reconnects, the app checks with the depots and shows when it last checked. Suppose you hear reports 1 and 3 from one station. You know to look for report 2. If you hear only report 1, you cannot tell from that alone whether the station sent another.</p>
 <h2>How public repeaters help</h2>
-<p>An event can lean on public MeshCore repeaters safely, and they do useful work.</p>
+<p>Groups can use existing MeshCore repeaters. Coverage and other traffic affect how quickly a message gets through.</p>
 <ul>
-<li><strong>Safe to carry.</strong> A public repeater only ever handles scrambled event traffic it cannot read. It cannot slip in anything a depot would store or a station would accept. At worst it drops a packet, and Meshkeep already catches that like any other miss.</li>
+<li><strong>Forwarding.</strong> A repeater passes the message on without reading its contents. Hearing a repeater pass it on gives the sender evidence that it went out. The depot still has to confirm storage.</li>
 <li><strong>Useful with no change.</strong> When the best route to a depot runs through a public repeater, it relays a station's checks, catch-up and the depot's announcements like any other traffic. A checkpoint in a dip, for example, can reach net control by way of a public repeater on a hilltop. Nobody asks the owner to do anything.</li>
 <li><strong>Keeping broadcasts local.</strong> Set an <a href="guides/event.html#region">event region</a> on the group's repeaters. Without one, public repeaters can pass on the broadcast too. Older repeaters may ignore regions.</li>
 <li><strong>After a restart.</strong> If the sender cannot tell whether the first broadcast went out, it can repeat it once. A confirmed transmission is never broadcast again automatically.</li>

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="format-detection" content="telephone=no">
 <title>Status - Meshkeep</title>
-<meta name="description" content="Meshkeep: text messages over MeshCore that are never lost silently, for event marshalling groups.">
+<meta name="description" content="What you can try on MeshCore, what the disconnected radio experiments showed and what needs testing on real radios.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
@@ -18,12 +18,13 @@
 </header>
 <main id="main">
 <div class="col">
-<h1>Status</h1>
-<p class="lede">Meshkeep is at an early stage. The core parts work and test builds are out. Depot and companion firmware are available as pre-releases.</p>
+<h1>What works today?</h1>
+<p class="lede">Meshkeep is a radio messaging project in testing. The current builds use MeshCore. Try sending a message while another member has their radio switched off. Once you see Stored, ask them to switch on and collect it from the depot.</p>
+<p><a href="#builds">Test builds</a> &middot; <a href="#experiments">Software experiments</a> &middot; <a href="#bench">Next radio test</a></p>
 
-<h2>Works today</h2>
+<h2>In the MeshCore builds</h2>
 <ul>
-<li><strong>The core library.</strong> Everything that makes a message safe: sending, storing, checking and catching up.</li>
+<li><strong>Message tracking.</strong> The sender can see whether a message is still in the outbox, has gone out over the radio or has been confirmed by a depot.</li>
 <li><strong>The depot.</strong> Runs on a small Linux computer with a stock companion radio attached, or on its own on a radio board.</li>
 <li><strong>Depot firmware (pre-release).</strong> Images for the Heltec V3, Heltec V4 and LilyGo T3-S3, set up over the board's own Wi-Fi. See the <a href="https://github.com/meshkeep/meshkeep-firmware/releases/tag/meshkeep-v0.2.2-upstream-1.19.0">release</a> and <a href="guides/depot.html#board">Depot setup</a>.</li>
 <li><strong>Companion firmware (pre-release).</strong> Stock MeshCore companions work with the app. On a Heltec V3 or Wio Tracker L1, the optional Meshkeep companion keeps working when the phone disconnects. See <a href="guides/member.html#radio">Connect your radio</a>.</li>
@@ -31,8 +32,20 @@
 <li><strong>The organiser tools.</strong> Plan an event, make and update invites, and watch depots on the Health tab, in the app or in the <a href="console/">web console</a>.</li>
 </ul>
 
-<h2>Test builds</h2>
-<p>Android: a signed APK from the GitHub Releases page of the app. iPhone: TestFlight, through a public link from the organiser.</p>
+<h2 id="builds">Test builds</h2>
+<p>For Android, see the <a href="https://github.com/meshkeep/meshkeep-app/releases">app releases</a>. For iPhone, ask the person running your trial for a TestFlight link. The <a href="guides/member.html">member guide</a> covers installation, connecting the radio and joining a channel.</p>
+<h2 id="experiments">What the software experiments showed</h2>
+<h3>Three contacts can carry one message</h3>
+<p>We simulated two local MeshCore networks, each with a depot. The sender switched off after the first depot confirmed storage. Later the depots exchanged a copy over a simulated packet radio link using <a href="https://m0lte.uk/projects/dapps/">DAPPS</a>. The link closed before the recipient switched on.</p>
+<p>The recipient collected one copy. At no point could the two people reach one another directly. This was a controlled test with a shared test channel. The app cannot forward your channels to another network.</p>
+<p><a href="index.html#contacts">Follow the message</a> &middot; <a href="https://github.com/meshkeep/meshkeep-spec/blob/main/docs/reviews/2026-12-22-disconnected.md">Read the first experiments</a></p>
+<h3>Getting a reply back can be harder</h3>
+<p>A missing receipt can mean the message was lost, or just that the reply was lost. In a later simulation we let a sender ask a depot to save the message and confirm it in the same exchange. If a reply went missing, the sender could ask again without filling the depot with extra copies.</p>
+<p>When several people pressed Send together, the first repeater often heard overlapping signals. Spreading the first transmissions out helped busy groups, but made a lone sender wait. Letting the depot reply before helping other stations catch up also helped senders. Someone switching on just afterwards could wait longer for the first bit of news.</p>
+<p>These timing changes are experiments. We have yet to find a setting that works well for both a quiet group and a busy one.</p>
+<h2 id="bench">Next radio test</h2>
+<p>Put two senders where each can reach the same repeater but neither can hear the other. Vary when they transmit and which signal is stronger. Check what the repeater actually passes on and which senders hear a reply. The simulator treats overlapping signals as lost. Real receivers may favour the stronger one.</p>
+<p><a href="https://github.com/meshkeep/meshkeep-spec/issues/378">Follow the bench test</a> &middot; <a href="https://m0lte.uk/posts/can-i-switch-the-radio-off/#findings">Read the project notes</a></p>
 
 <h2>Not yet</h2>
 <ul>
@@ -44,7 +57,7 @@
 </ul>
 <p>No dates are promised. The roadmap is in the <a href="https://github.com/meshkeep/meshkeep-spec">design repository</a>.</p>
 
-<h2>Hardware</h2>
+<h2>Hardware for a MeshCore trial</h2>
 <p>The kinds of kit a trial needs. Check the exact board and its role against the images in the release before you choose one.</p>
 <ul>
 <li><strong>ESP32-S3 LoRa boards</strong> for the group's own repeaters, for companion radios at checkpoints without one, or for a depot on a radio board.</li>
