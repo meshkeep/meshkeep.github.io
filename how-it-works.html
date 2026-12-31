@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="format-detection" content="telephone=no">
-<title>How it works - Meshkeep</title>
-<meta name="description" content="How the MeshCore test builds send a report, confirm a depot has stored it and recover messages after a gap.">
+<title>How a local handover would work - Meshkeep</title>
+<meta name="description" content="What the sender knows, what a depot promises and what still needs a reply from the reader.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
@@ -14,189 +14,38 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
 <a class="brand" href="./"><svg viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="220" fill="#36283D"/><path fill="#FFB39B" fill-rule="evenodd" d="M192 246h152v102h92V246h152v102h92V246h152v345a94 94 0 0 1-94 94H453L296 794V685h-10a94 94 0 0 1-94-94zm149 206a29 29 0 0 0 0 58h342a29 29 0 0 0 0-58zm0 103a29 29 0 0 0 0 58h216a29 29 0 0 0 0-58z"/></svg>Meshkeep</a>
-<nav class="route-nav" aria-label="Pages"><ol><li><a href="./">Home</a></li><li aria-current="page"><a href="how-it-works.html">How it works</a></li><li><a href="guides/">Guides</a></li><li><a href="privacy-and-rules.html">Privacy</a></li><li><a href="status.html">Status</a></li></ol></nav>
+<nav class="route-nav" aria-label="Pages"><ol><li><a href="./">Home</a></li><li aria-current="page"><a href="how-it-works.html">How it works</a></li><li><a href="status.html">Status</a></li><li><a href="privacy-and-rules.html">Privacy</a></li><li><a href="guides/">Archive</a></li></ol></nav>
 </header>
 <main id="main">
 <div class="col">
-<h1>How it works on MeshCore</h1>
-<p class="lede">You can hear a message as it goes out, or collect it later from a station that kept a copy. That station is a depot.</p>
-<p>This page describes the current test builds. The <a href="status.html#experiments">experiment linking separate networks</a> runs in software.</p>
-</div>
-
-<figure>
-<svg viewBox="0 0 670 540" class="halo" role="img" aria-labelledby="sys-t sys-d">
-<title id="sys-t">The parts of Meshkeep</title>
-<desc id="sys-d">Inside the event region: two of the group's own repeaters on masts, carrying the event's messages between a checkpoint and the depot at net control. Outside the region, a public repeater, unchanged, relays a station's checks and catch-up to the depot, for a checkpoint in a dip. The wider MeshCore network beyond them carries none of the event's messages. A sweep vehicle's radio could swap messages with the depot at close range; that is deferred past version 1.</desc>
-<defs>
-<symbol id="mast" viewBox="0 0 40 70"><path d="M20 4 V66 M8 66 L20 30 L32 66 M12 54 H28 M14 44 H26" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linejoin="round"/><path d="M8 14 a14 14 0 0 1 4 -12 M32 14 a14 14 0 0 0 -4 -12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
-<symbol id="radio" viewBox="0 0 30 50"><rect x="3" y="16" width="24" height="32" rx="4" stroke="currentColor" stroke-width="2.5" fill="var(--paper)"/><path d="M21 16 V2" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><rect x="8" y="22" width="14" height="8" rx="1" stroke="currentColor" stroke-width="1.5" fill="none"/></symbol>
-<symbol id="phone" viewBox="0 0 26 46"><rect x="2" y="2" width="22" height="42" rx="5" stroke="currentColor" stroke-width="2.5" fill="var(--paper)"/><path d="M7 10 H19 M7 16 H19 M7 22 H15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-<symbol id="depot" viewBox="0 0 60 56"><path d="M44 14 V2" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><rect x="2" y="14" width="56" height="40" rx="5" stroke="currentColor" stroke-width="2.5" fill="var(--panel)"/><path d="M10 26 H50 M10 34 H50 M10 42 H50" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-</defs>
-
-<rect x="10" y="10" width="640" height="70" rx="10" class="f-panel"/>
-<text x="26" y="40" font-size="21" font-weight="700">Wider MeshCore network</text>
-<text x="26" y="66" font-size="19" class="t-muted">The event's messages stay off it</text>
-<use href="#mast" x="440" y="20" width="30" height="52" style="color:var(--muted)"/>
-<use href="#mast" x="510" y="24" width="26" height="48" style="color:var(--muted)"/>
-<use href="#mast" x="580" y="20" width="30" height="52" style="color:var(--muted)"/>
-
-<rect x="14" y="100" width="420" height="190" rx="14" class="s-route" stroke-width="1.5" stroke-dasharray="6 6" fill="none"/>
-<text x="30" y="126" font-size="18" class="t-route">Event region</text>
-
-<path class="s-route" stroke-width="2.5" stroke-dasharray="8 6" d="M138 190 L 294 190"/>
-<path class="s-route" stroke-width="2.5" stroke-dasharray="8 6" d="M106 390 L 114 268"/>
-<path class="s-route" stroke-width="2.5" stroke-dasharray="8 6" d="M346 290 L 420 380"/>
-<path class="s-muted" stroke-width="2.5" stroke-dasharray="2 6" stroke-linecap="round" d="M528 308 L 470 380"/>
-<path class="s-muted" stroke-width="2.5" stroke-dasharray="2 6" stroke-linecap="round" d="M596 390 L 576 308"/>
-
-<use href="#mast" x="92" y="136" width="52" height="92" style="color:var(--route)"/>
-<use href="#mast" x="294" y="136" width="52" height="92" style="color:var(--route)"/>
-<use href="#mast" x="526" y="136" width="52" height="92" style="color:var(--muted)"/>
-<g font-size="19" text-anchor="middle">
-<text x="118" y="256" font-weight="700" class="t-route">Group's repeater</text>
-<text x="320" y="256" font-weight="700" class="t-route">Group's repeater</text>
-<text x="552" y="256" font-weight="700">Public repeater</text>
-<text x="552" y="278" class="t-muted">relays checks</text>
-<text x="552" y="298" class="t-muted">and catch-up</text>
-</g>
-
-<use href="#phone" x="30" y="400" width="34" height="58" style="color:var(--ink)"/>
-<path class="s-ink" stroke-width="2" d="M66 430 H 84"/>
-<use href="#radio" x="84" y="380" width="40" height="66" style="color:var(--ink)"/>
-<text x="26" y="486" font-size="20" font-weight="700">Checkpoint</text>
-
-<use href="#radio" x="230" y="380" width="40" height="66" style="color:var(--ink)"/>
-<path class="s-stored" stroke-width="3" stroke-dasharray="2 5" stroke-linecap="round" d="M276 414 L 404 414"/>
-<text x="340" y="402" font-size="17" text-anchor="middle" class="t-stored">Close range</text>
-<text x="250" y="486" font-size="20" font-weight="700" text-anchor="middle">Sweep</text>
-
-<use href="#depot" x="406" y="372" width="76" height="70" style="color:var(--ink)"/>
-<text x="444" y="486" font-size="20" font-weight="700" text-anchor="middle">Depot</text>
-<text x="444" y="510" font-size="18" text-anchor="middle" class="t-muted">at net control</text>
-
-<use href="#radio" x="580" y="380" width="40" height="66" style="color:var(--ink)"/>
-<text x="600" y="486" font-size="20" font-weight="700" text-anchor="middle">Checkpoint</text>
-<text x="600" y="510" font-size="18" text-anchor="middle" class="t-muted">in a dip</text>
-</svg>
-<figcaption>Dashes carry the event's messages, inside the event region. Grey dots are a station's checks and catch-up passing through a public repeater on the way to the depot. Green is a sweep vehicle swapping everything with the depot at close range, in seconds; this is deferred past version 1.</figcaption>
-</figure>
-
-<div class="col">
-<h2>The parts</h2>
-<h3>Companion radios</h3>
-<p>The small LoRa radio each station carries, paired with a phone over Bluetooth. Stock MeshCore firmware works: the app keeps the outbox while the phone is connected. The optional <a href="guides/member.html#radio">Meshkeep companion firmware</a> runs the outbox and catches up on the radio itself.</p>
-<h3>Public repeaters</h3>
-<p>The existing MeshCore network. To a repeater, Meshkeep traffic looks like ordinary private channel traffic, so public repeaters help an event exactly as their owners run them; more on that below.</p>
-<h3>Organiser repeaters</h3>
-<p>The event's own repeaters, on masts at high points along the route. Set to an event region, they keep event messages among themselves instead of spreading them across the country. They are optional.</p>
-<h3>Depots</h3>
-<p>A depot keeps a copy of the channel's messages and hands them back to anyone who missed them. It stores messages it cannot read, and only those carrying the channel's mark, so outsiders cannot fill it with junk. A depot is a small Linux computer with a stock companion radio attached, or a radio board running Meshkeep depot firmware. ESP32 boards have depot firmware; nRF52 boards do not yet.</p>
-<h3>The app</h3>
-<p>On a phone. It shows each message's state honestly, and when it last checked with the depots. Using the app from a browser served by the radio itself is not available yet.</p>
-<p>It is also an ordinary MeshCore app. Normal channels and direct messages work as usual, so an operator needs one radio and one app for both. Only Meshkeep channels use depots for storage and catch-up.</p>
-
-<h2>A message's journey</h2>
-</div>
-
-<figure>
-<svg viewBox="0 0 540 600" role="img" aria-labelledby="jr-t jr-d" style="max-width:34rem">
-<title id="jr-t">A message's journey</title>
-<desc id="jr-d">Four lifelines over time: checkpoint, repeater, depot and net control. Step 1: the checkpoint sends the message to the repeater. Step 2: the repeater relays it; the checkpoint hears the relay and shows Sent, the depot receives it, and net control misses it. Step 3: the depot writes it to storage. Step 4: the depot announces that it holds it; the repeater relays the announcement to the checkpoint, which shows Stored, and to net control, which sees a message it lacks. Step 5: net control sends a fetch through the repeater to the depot, and the depot sends a copy back through the repeater to net control.</desc>
-<defs>
-<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink)"/></marker>
-<marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--route)"/></marker>
-<marker id="ahs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--stored)"/></marker>
-</defs>
-<g font-size="19" font-weight="700" text-anchor="middle">
-<text x="70" y="30">Checkpoint</text>
-<text x="200" y="30">Repeater</text>
-<text x="330" y="30">Depot</text>
-<text x="465" y="30">Net control</text>
-</g><g class="s-rule" stroke-width="2" stroke-dasharray="4 6">
-<path d="M70 44 V585"/>
-<path d="M200 44 V585"/>
-<path d="M330 44 V585"/>
-<path d="M465 44 V585"/>
-</g>
-<path class="s-route" stroke-width="2.5" d="M74 80 H 194" marker-end="url(#ahr)"/>
-<circle cx="20" cy="80" r="12" class="f-route"/><text x="20" y="85" font-size="15" font-weight="700" text-anchor="middle" style="fill:var(--paper)">1</text>
-<text x="135" y="70" font-size="16" text-anchor="middle" class="t-route">message</text>
-<path class="s-ink" stroke-width="2.5" d="M196 128 H 76" marker-end="url(#ah)"/>
-<path class="s-ink" stroke-width="2.5" d="M204 128 H 324" marker-end="url(#ah)"/>
-<path class="s-ink" stroke-width="2.5" stroke-dasharray="7 5" d="M204 158 H 443"/>
-<path class="s-wait" stroke-width="3" stroke-linecap="round" d="M456 149 l18 18 M474 149 l-18 18"/>
-<circle cx="20" cy="128" r="12" class="f-route"/><text x="20" y="133" font-size="15" font-weight="700" text-anchor="middle" style="fill:var(--paper)">2</text>
-<text x="265" y="118" font-size="16" text-anchor="middle" class="">relay</text>
-<rect x="33.0" y="152" width="74" height="30" rx="15" class="f-panel"/><text x="70" y="173" font-size="17" font-weight="700" text-anchor="middle" style="">Sent</text>
-<text x="467" y="192" font-size="16" text-anchor="middle" class="t-wait">missed it</text>
-<rect x="272" y="216" width="116" height="52" rx="8" class="f-panel"/>
-<text x="330" y="238" font-size="16" text-anchor="middle" class="">writes it</text>
-<text x="330" y="258" font-size="16" text-anchor="middle" class="">to storage</text>
-<circle cx="20" cy="242" r="12" class="f-route"/><text x="20" y="247" font-size="15" font-weight="700" text-anchor="middle" style="fill:var(--paper)">3</text>
-<path class="s-stored" stroke-width="2.5" d="M326 305 H 206" marker-end="url(#ahs)"/>
-<text x="265" y="295" font-size="16" text-anchor="middle" class="t-stored">"I hold it"</text>
-<circle cx="20" cy="305" r="12" class="f-route"/><text x="20" y="310" font-size="15" font-weight="700" text-anchor="middle" style="fill:var(--paper)">4</text>
-<path class="s-stored" stroke-width="2.5" d="M196 341 H 76" marker-end="url(#ahs)"/>
-<path class="s-stored" stroke-width="2.5" d="M204 341 H 459" marker-end="url(#ahs)"/>
-<rect x="24.0" y="363" width="92" height="30" rx="15" class="f-stored"/><text x="70" y="384" font-size="17" font-weight="700" text-anchor="middle" style="fill:var(--paper)">Stored</text>
-<text x="465" y="383" font-size="16" text-anchor="middle" class="t-muted">sees a gap</text>
-<path class="s-ink" stroke-width="2.5" d="M461 440 H 206" marker-end="url(#ah)"/>
-<text x="398" y="430" font-size="16" text-anchor="middle" class="">fetch</text>
-<circle cx="20" cy="440" r="12" class="f-route"/><text x="20" y="445" font-size="15" font-weight="700" text-anchor="middle" style="fill:var(--paper)">5</text>
-<path class="s-ink" stroke-width="2.5" d="M204 468 H 324" marker-end="url(#ah)"/>
-<path class="s-ink" stroke-width="2.5" d="M326 508 H 206" marker-end="url(#ah)"/>
-<text x="265" y="498" font-size="16" text-anchor="middle" class="">copy</text>
-<path class="s-ink" stroke-width="2.5" d="M204 536 H 459" marker-end="url(#ah)"/>
-<rect x="413.0" y="554" width="104" height="30" rx="15" class="f-panel"/><text x="465" y="575" font-size="17" font-weight="700" text-anchor="middle" style="">Received</text>
-</svg>
-<figcaption>If net control had heard the message first time, step 5 would not happen.</figcaption>
-</figure>
-
-<div class="col">
-<ol class="steps">
-<li><strong>First broadcast.</strong> The radio transmits the message and repeaters in the event region pass it on.</li>
-<li><strong>Sent.</strong> The sender hears a repeater pass it on, so it knows the message really went out. Other stations may hear the same broadcast. In this example net control misses it.</li>
-<li><strong>At the depot.</strong> The depot checks the message belongs to the channel and writes it to storage before saying anything.</li>
-<li><strong>Stored.</strong> The depot announces what it now holds. One short broadcast covers several messages and serves as a receipt for every sender at once. Net control sees a message listed that it does not have.</li>
-<li><strong>Caught up.</strong> Net control fetches it from the depot, and the repeater relays the request and the copy. Before asking, a station waits a moment at random, in case a neighbour's fetch brings the copy within earshot first.</li>
-</ol>
-
-<p>If the sender hears no announcement, it asks a depot directly whether it holds the message, and if not, hands it over along the route it knows. Once it knows the first broadcast went out, it avoids broadcasting it again. With no depot in reach at all, the message waits as "Waiting for a depot" for up to 30 minutes, then shows "No depot in reach", and is kept until a depot is heard or you try again.</p>
-
-<h2>What the app shows</h2>
+<p class="eyebrow">Proposed service</p>
+<h1>Leaving a report by radio</h1>
+<p class="lede">Alice wants Bob to know the south gate is locked. They agree to use East depot. Bob expects to pass within reach this evening.</p>
+<h2>Before Alice leaves</h2>
+<p>Alice saves the report on her own station. She asks East to keep a complete copy through the evening. An ordinary MeshCore repeater can help the signal reach East. The repeater has no job to do once the signal has passed.</p>
+<p>East checks that it can keep the report alongside everything it has already promised to keep. It saves the report and reserves the space before replying. If it cannot do that, it must refuse.</p>
+<h2 id="stored">What does the reply prove?</h2>
 <ul class="states">
-<li><span class="state">Queued</span><span>In the outbox, not yet transmitted.</span></li>
-<li><span class="state">Sent</span><span>Actually transmitted, not just handed to the radio. If no depot has confirmed it yet, the app is checking with one.</span></li>
-<li><span class="state hold">Waiting for a depot</span><span>Not confirmed, and no depot known to be in reach yet. For up to 30 minutes.</span></li>
-<li><span class="state hold">No depot in reach</span><span>The message is held. The app keeps it and tries again when a depot is heard, or when you choose Try again.</span></li>
-<li><span class="state ok">Stored (2)</span><span>Two depots have confirmed they hold a copy.</span></li>
-<li><span class="state ok">Stored</span><span>A depot confirmed a copy. The sender has stopped tracking how many depots hold it.</span></li>
-<li><span class="state">Expired</span><span>Older than the depots keep. Shown as such, never hidden.</span></li>
+<li><span class="state">Saved here</span><span>Alice has her original. It stays on her station even after a handover.</span></li>
+<li><span class="state">Sent</span><span>Her radio transmitted. She may be the only station with a copy.</span></li>
+<li><span class="state">Stored</span><span>A depot reported saving a copy. This is the most the earlier trial can tell Alice about storage. The depot may already have made room for other messages.</span></li>
+<li><span class="state ok">Protected until midnight</span><span>Alice has checked that East made a promise for this report. East must keep it until midnight, even if that means turning away new reports.</span></li>
+<li><span class="state">Delivered to Bob's station</span><span>Bob's station has separately confirmed receipt. Bob may be away from the screen.</span></li>
+<li><span class="state">Acknowledged</span><span>Bob has replied himself. If Alice needs him to unlock the gate, she still needs to know what he agreed to do.</span></li>
 </ul>
-<p>There is no "failed". A message that cannot yet be stored stays visible and held.</p>
-
-<h2 id="stored">What "Stored" means</h2>
-<p>A depot has written the message to storage and confirmed that to the sender. A person may still be out of range or have their radio switched off. There are no read receipts.</p>
-<p>The sender keeps a backup for up to 30 days. When the outbox fills, the oldest backup of a Stored message makes room for a new message. A message still waiting for confirmation never gives up its place.</p>
-<p>While the sender has a backup, it can supply the message again if a depot loses its copy. After that, if every depot loses the message, a station that missed it may see a gap it cannot fill. A second depot gives you another copy.</p>
-<p>When your radio reconnects, the app checks with the depots and shows when it last checked. Suppose you hear reports 1 and 3 from one station. You know to look for report 2. If you hear only report 1, you cannot tell from that alone whether the station sent another.</p>
-<h2>How public repeaters help</h2>
-<p>Groups can use existing MeshCore repeaters. Coverage and other traffic affect how quickly a message gets through.</p>
-<ul>
-<li><strong>Forwarding.</strong> A repeater passes the message on without reading its contents. Hearing a repeater pass it on gives the sender evidence that it went out. The depot still has to confirm storage.</li>
-<li><strong>Useful with no change.</strong> When the best route to a depot runs through a public repeater, it relays a station's checks, catch-up and the depot's announcements like any other traffic. A checkpoint in a dip, for example, can reach net control by way of a public repeater on a hilltop. Nobody asks the owner to do anything.</li>
-<li><strong>Keeping broadcasts local.</strong> Set an <a href="guides/event.html#region">event region</a> on the group's repeaters. Without one, public repeaters can pass on the broadcast too. Older repeaters may ignore regions.</li>
-<li><strong>After a restart.</strong> If the sender cannot tell whether the first broadcast went out, it can repeat it once. A confirmed transmission is never broadcast again automatically.</li>
-</ul>
+<p>These are separate facts. Bob might reply before Alice ever hears from East.</p>
+<h2>When can she switch off?</h2>
+<p>If her job is to leave a copy for this evening, a checked promise from East through midnight is enough. A late reply leaves less time. A reply that arrives at eleven gives her just one hour. After midnight it tells her only what East promised earlier.</p>
+<p>Silence leaves Alice unsure. Either the report or the reply may have gone missing. Her station would try again a limited number of times, then stop, keep the original and show that the handover is unconfirmed.</p>
+<h2>When Bob switches on</h2>
+<p>Bob asks East for reports he missed. Alice can be miles away with her station off. If East has lost power, Bob has to wait or come back. A storage promise cannot keep a radio on air or recover a destroyed disk.</p>
+<p>If Bob asks West depot, an empty answer tells him only what West has. Moving a copy between sites would need a separate agreement and a working link. <a href="status.html#transfer">See the experiment with two depots</a>.</p>
+<p class="next"><a href="status.html">What have we proved so far?</a></p>
 </div>
-
-
-<p class="next">Next: <a href="on-the-day.html">On the day</a></p>
 </main>
 <footer class="site-foot">
-<p>An independent project built on MeshCore; not affiliated with or endorsed by the MeshCore team. Text CC BY 4.0.</p>
-<p><a href="console/">Console</a> | <a href="https://github.com/meshkeep/meshkeep-spec">Design and source</a> | <a href="privacy.html">App privacy</a></p>
+<p>Meshkeep is an independent radio project. It has no affiliation with the MeshCore team. Text CC BY 4.0.</p>
+<p><a href="build-plan.html">Build plan</a> &middot; <a href="https://github.com/meshkeep/meshkeep-spec">Design</a> &middot; <a href="console/">Trial console</a> &middot; <a href="privacy.html">Trial app privacy</a></p>
 </footer>
 </body>
 </html>
