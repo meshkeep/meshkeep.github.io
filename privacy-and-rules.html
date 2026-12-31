@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="format-detection" content="telephone=no">
-<title>Privacy and the rules - Meshkeep</title>
-<meta name="description" content="What an invite shares, what depots store and what to consider when choosing a radio channel for a Meshkeep trial.">
+<title>Privacy and membership - Meshkeep</title>
+<meta name="description" content="Who could read a report, what a depot could see and what happens when membership changes.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
@@ -14,43 +14,29 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
 <a class="brand" href="./"><svg viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="220" fill="#36283D"/><path fill="#FFB39B" fill-rule="evenodd" d="M192 246h152v102h92V246h152v102h92V246h152v345a94 94 0 0 1-94 94H453L296 794V685h-10a94 94 0 0 1-94-94zm149 206a29 29 0 0 0 0 58h342a29 29 0 0 0 0-58zm0 103a29 29 0 0 0 0 58h216a29 29 0 0 0 0-58z"/></svg>Meshkeep</a>
-<nav class="route-nav" aria-label="Pages"><ol><li><a href="./">Home</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="guides/">Guides</a></li><li aria-current="page"><a href="privacy-and-rules.html">Privacy</a></li><li><a href="status.html">Status</a></li></ol></nav>
+<nav class="route-nav" aria-label="Pages"><ol><li><a href="./">Home</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="status.html">Status</a></li><li aria-current="page"><a href="privacy-and-rules.html">Privacy</a></li><li><a href="guides/">Archive</a></li></ol></nav>
 </header>
 <main id="main">
 <div class="col">
-<h1>Privacy and the rules</h1>
-<p class="lede">Meshkeep messages are encrypted, and the boxes that store them cannot read them. Here is how, and what it still gives away.</p>
-
-<p>What the app sends and keeps on your phone: <a href="privacy.html">App privacy</a>.</p>
-
-<h2>Encrypted like a private channel, and better</h2>
-<ul>
-<li>Every message is encrypted with the channel's key, exactly as on a MeshCore private channel.</li>
-<li>Inside that, a second layer adds a stronger seal. A message forged or altered by someone outside the channel is rejected, and repeated text does not show up as a repeated pattern on air.</li>
-<li>Depots cannot read what they store. A depot keeps each message exactly as it was heard, scrambled, and never holds the key that opens it. A stolen depot gives a thief nothing readable.</li>
-<li>A depot can confirm several messages in one broadcast without naming the senders.</li>
-</ul>
-
-<h2>What it still gives away</h2>
-<ul>
-<li>As with any MeshCore channel, a listener can see that the channel is busy, and when.</li>
-<li>A station that missed something asks a depot for it. That request shows that someone near a particular repeater is following the channel.</li>
-<li>A depot is an archive. Someone who steals the channel's key later could fetch whatever the depots still hold. A fresh key for each event limits this.</li>
-<li>A depot's announcements show how busy it is and which stretches of the route it serves.</li>
-<li>Members are trusted. Anyone with the invite is inside, and one member could pretend to be another. The design makes that visible, not impossible.</li>
-</ul>
-
-<h2>Why encryption is allowed here</h2>
-<p>An amateur licence forbids messages encoded to obscure their meaning. Meshkeep does not use amateur bands or an amateur licence. MeshCore in the UK runs at 869.4 to 869.65 MHz, a licence-exempt short range device band open to anyone within its rules. The amateur rule on obscured messages does not apply there, and the band's own rules say nothing about message content.</p>
-<p>So a group can run its FM voice net under members' amateur licences and Meshkeep under the licence-exempt rules, side by side.</p>
-
+<p class="eyebrow">Proposed service</p>
+<h1>Who can read it?</h1>
+<p class="lede">The plan is for members to read the conversation. A depot should be able to keep and return a sealed copy without having the key to open it.</p>
+<h2>Who lets someone in?</h2>
+<p>A conversation can last as long as its members need it. One member looks after invitations and names a successor. That person can be offline while the group exchanges reports. An event is one possible use.</p>
+<p>Each change starts a new period with new keys. A new member would need separate permission and keys to read older reports. Removing someone cannot take back their keys or erase their copies. A station that missed the change may still be using old details.</p>
+<h2>Whose word is it?</h2>
+<p>Alice's station should check that a promise came from the depot she chose and covers her exact report. The first design relies on members being honest about their names. A name on a message alone cannot prove who wrote it.</p>
+<h2>What can others see or keep?</h2>
+<p>Someone listening may spot when a station is active and how often it transmits. A depot operator can observe requests and keep copies. Members can save or share what they read. The end of a storage promise is no assurance that every copy has been erased.</p>
+<p>Passing a report to another site would need explicit permission for that transfer. A second depot would have to make its own promise.</p>
+<h2>Before using a radio</h2>
+<p>Check the rules for your location, equipment and network, including whether you may send encrypted messages. Access to one network gives no permission to forward traffic onto another.</p>
+<p class="next"><a href="privacy.html">Privacy information for the earlier trial app</a></p>
 </div>
-
-<p class="next">Next: <a href="status.html">Status</a></p>
 </main>
 <footer class="site-foot">
-<p>An independent project built on MeshCore; not affiliated with or endorsed by the MeshCore team. Text CC BY 4.0.</p>
-<p><a href="console/">Console</a> | <a href="https://github.com/meshkeep/meshkeep-spec">Design and source</a> | <a href="privacy.html">App privacy</a></p>
+<p>Meshkeep is an independent radio project. It has no affiliation with the MeshCore team. Text CC BY 4.0.</p>
+<p><a href="build-plan.html">Build plan</a> &middot; <a href="https://github.com/meshkeep/meshkeep-spec">Design</a> &middot; <a href="console/">Trial console</a> &middot; <a href="privacy.html">Trial app privacy</a></p>
 </footer>
 </body>
 </html>

@@ -333,7 +333,7 @@ pre code { font-size: inherit; }
 .shots img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 6px; }
 .shots figcaption { margin-top: 0.5rem; }
 
-/* Home page and the three contacts in the experiment. */
+/* Home page and the three handover scenarios. */
 .opening, .reading {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
@@ -368,17 +368,17 @@ pre code { font-size: inherit; }
 .journey .legend text { fill: var(--muted); }
 .leg { stroke: var(--route); }
 .station { color: var(--route); }
-[data-step] .leg { stroke: var(--muted); opacity: 0.34; }
-[data-step] .station { color: var(--muted); opacity: 0.48; }
-[data-step="1"] .leg1, [data-step="2"] .leg2, [data-step="3"] .leg3 {
-  opacity: 1;
-  stroke-width: 4;
-  stroke: var(--route);
-  stroke-dasharray: 8 6;
-}
-[data-step="1"] :is(.sender,.west), [data-step="2"] :is(.west,.east), [data-step="3"] :is(.east,.receiver) {
-  opacity: 1;
-  color: var(--route);
+[data-step="3"] .collect { stroke: var(--muted); opacity: 0.35; }
+.journey text { paint-order: stroke; stroke: var(--panel); stroke-width: 6px; }
+.archive { background: var(--panel); padding: 0.85rem 1rem; border-left: 4px solid var(--wait); margin-bottom: 2rem; font: 1rem/1.5 var(--sans); }
+caption { text-align: left; color: var(--muted); padding-bottom: 0.5rem; }
+main { overflow-wrap: anywhere; }
+.table-wrap { overflow-wrap: normal; }
+pre { overflow-wrap: normal; }
+@media (max-width: 32rem) {
+  .route-nav a { padding-right: 0.12rem; font-size: 0.8rem; }
+  .route-nav ol { grid-template-columns: 0.85fr 1.25fr 0.9fr 1fr 1fr; }
+  th, td { font-size: 0.85rem; padding-right: 0.3rem; }
 }
 .journey-controls:not([hidden]) { display: flex; gap: 0.3rem; }
 .journey-controls button {

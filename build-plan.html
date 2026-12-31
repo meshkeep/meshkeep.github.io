@@ -2,11 +2,41 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="refresh" content="0; url=status.html">
-<title>Status - Meshkeep</title>
-<link rel="canonical" href="status.html">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="format-detection" content="telephone=no">
+<title>Build plan - Meshkeep</title>
+<meta name="description" content="How to take part and what a local handover must pass before release.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<p>This page has moved: <a href="status.html">Status</a>.</p>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+<a class="brand" href="./"><svg viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="220" fill="#36283D"/><path fill="#FFB39B" fill-rule="evenodd" d="M192 246h152v102h92V246h152v102h92V246h152v345a94 94 0 0 1-94 94H453L296 794V685h-10a94 94 0 0 1-94-94zm149 206a29 29 0 0 0 0 58h342a29 29 0 0 0 0-58zm0 103a29 29 0 0 0 0 58h216a29 29 0 0 0 0-58z"/></svg>Meshkeep</a>
+<nav class="route-nav" aria-label="Pages"><ol><li><a href="./">Home</a></li><li><a href="how-it-works.html">How it works</a></li><li aria-current="page"><a href="status.html">Status</a></li><li><a href="privacy-and-rules.html">Privacy</a></li><li><a href="guides/">Archive</a></li></ol></nav>
+</header>
+<main id="main">
+<div class="col">
+<p class="eyebrow">Development plan</p>
+<h1>One report first</h1>
+<p class="lede">The first test ends with Alice's whole station off. Can Bob switch on later with no previous copy and read her report?</p>
+<ol class="steps">
+<li><strong>Agree what each station can say.</strong> Write examples that software can check. Include a depot that refuses a report, a lost answer and a reply that arrives too late.</li>
+<li><strong>Try to break the promise.</strong> Fill the depot, stop it halfway through a write, restart it and try the same report twice. Check that it keeps earlier promises and that Alice keeps her original.</li>
+<li><strong>Use ordinary radios.</strong> Start with a small Linux computer and a stock MeshCore companion at each station, including the depot. Leave repeaters unchanged. Check the <a href="status.html#experiments">same deadlines</a> and what happens out of range.</li>
+<li><strong>Try a group.</strong> Change membership, send together and catch up after time away. Count missing reports separately from missing replies. Check what people think the screen means.</li>
+<li><strong>Try a second site separately.</strong> Test an agreed transfer between two depots, then try it over packet radio. The local service must work with the link removed.</li>
+</ol>
+<h2>How to take part</h2>
+<p><a href="https://github.com/meshkeep/meshkeep-spec/issues">Tell us about a handover</a>. How long can you wait for a reply? When will the next person switch on? Would a copy at the depot be enough, or do you need an answer from someone? Leave private messages, locations and invites out of public reports.</p>
+<p>We'll publish what passed and what failed. A release needs a tested combination of software and equipment, with a guide for that version.</p>
+<p class="next"><a href="status.html">See the evidence so far</a></p>
+</div>
+</main>
+<footer class="site-foot">
+<p>Meshkeep is an independent radio project. It has no affiliation with the MeshCore team. Text CC BY 4.0.</p>
+<p><a href="build-plan.html">Build plan</a> &middot; <a href="https://github.com/meshkeep/meshkeep-spec">Design</a> &middot; <a href="console/">Trial console</a> &middot; <a href="privacy.html">Trial app privacy</a></p>
+</footer>
 </body>
 </html>

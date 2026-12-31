@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="format-detection" content="telephone=no">
-<title>Meshkeep - Radio messages that can wait</title>
-<meta name="description" content="Send a message by radio, find out who has a copy and catch up after time out of range. Try Meshkeep on MeshCore and follow the packet radio experiments.">
+<title>Can I switch the radio off? - Meshkeep</title>
+<meta name="description" content="A short radio report can wait at a local station for someone who switches on later. Explore the proposed handover, simulation results and earlier MeshCore trials.">
 <script src="journey.js" defer></script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -15,23 +15,23 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
 <a class="brand" href="./"><svg viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="220" fill="#36283D"/><path fill="#FFB39B" fill-rule="evenodd" d="M192 246h152v102h92V246h152v102h92V246h152v345a94 94 0 0 1-94 94H453L296 794V685h-10a94 94 0 0 1-94-94zm149 206a29 29 0 0 0 0 58h342a29 29 0 0 0 0-58zm0 103a29 29 0 0 0 0 58h216a29 29 0 0 0 0-58z"/></svg>Meshkeep</a>
-<nav class="route-nav" aria-label="Pages"><ol><li aria-current="page"><a href="./">Home</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="guides/">Guides</a></li><li><a href="privacy-and-rules.html">Privacy</a></li><li><a href="status.html">Status</a></li></ol></nav>
+<nav class="route-nav" aria-label="Pages"><ol><li aria-current="page"><a href="./">Home</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="status.html">Status</a></li><li><a href="privacy-and-rules.html">Privacy</a></li><li><a href="guides/">Archive</a></li></ol></nav>
 </header>
 <main id="main" class="home">
 <section class="opening" aria-labelledby="question">
 <div>
-<p class="eyebrow">Experimental radio messaging</p>
+<p class="eyebrow">Radio messaging in development</p>
 <h1 id="question">Can I switch the radio off?</h1>
-<p class="lede">You've sent a message. I'm out of range and won't switch on until tonight. Who's keeping a copy for me?</p>
-<p>Meshkeep gives a radio station a second job. It can keep messages for a group and hand them to people who missed them. We call that station a <strong>depot</strong>.</p>
-<p><a class="primary" href="how-it-works.html">How Meshkeep works <span aria-hidden="true">&rarr;</span></a></p>
+<p class="lede">Alice is heading home. Bob will switch on tonight. How can she leave him a message by radio?</p>
+<p>Meshkeep is building a way to leave a short report with a local station called a <strong>depot</strong>. Before she leaves, Alice wants to know which depot will keep it, and until when.</p>
+<p><a class="primary" href="how-it-works.html">Follow the report <span aria-hidden="true">&rarr;</span></a></p>
 </div>
 <figure id="contacts" class="journey" aria-labelledby="journey-title">
-<figcaption id="journey-title">One message, three separate contacts</figcaption>
-<blockquote>"Back at the hut. Tea's on."</blockquote>
-<svg viewBox="0 0 440 210" role="img" aria-labelledby="map-title map-desc">
-<title id="map-title">Across the ridge</title>
-<desc id="map-desc">A radio on the left reaches a local depot. A packet radio link later joins two depots. The radio on the right can ask its own depot for the message after the link closes.</desc>
+<figcaption id="journey-title">One depot, three possible outcomes</figcaption>
+<blockquote>"South gate locked."</blockquote>
+<svg viewBox="0 0 440 188" role="img" aria-labelledby="map-title map-desc">
+<title id="map-title">Two visits to East depot</title>
+<desc id="map-desc">Alice tries to leave a report at East in the morning. Bob tries to collect it from East that evening. Alice and Bob are never on air together.</desc>
 <defs>
 <path id="ridge" d="M-12 184 Q28 172 57 146 T120 118 Q159 126 185 93 L219 47 Q243 66 261 95 T324 115 Q352 111 375 141 T453 169"/>
 <g id="handset" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none">
@@ -48,64 +48,53 @@
 <g stroke="currentColor" class="terrain" fill="none">
 <use href="#ridge"/><use href="#ridge" y="9"/><use href="#ridge" y="18"/><use href="#ridge" y="27"/><use href="#ridge" y="36"/><use href="#ridge" y="45"/><use href="#ridge" y="54"/><use href="#ridge" y="63"/>
 </g>
-<g fill="none" stroke-linecap="round" stroke-width="3" stroke-dasharray="2 7">
-<path class="leg leg1" d="M47 100Q66 57 100 55"/>
-<path class="leg leg2" d="M139 51Q220 -6 301 51"/>
-<path class="leg leg3" d="M340 55Q374 57 393 100"/>
+
+<g fill="none" stroke-linecap="round" stroke-width="3" stroke-dasharray="3 7">
+<path class="leg deposit" d="M55 93 Q100 16 190 26"/>
+<path class="leg collect" d="M250 26 Q340 16 385 93"/>
 </g>
-<use href="#handset" x="39" y="129" class="station sender"/>
-<use href="#mast" x="120" y="79" class="station west"/>
-<use href="#mast" x="320" y="79" class="station east"/>
-<use href="#handset" x="401" y="129" class="station receiver"/>
-<g text-anchor="middle" font-size="15" font-weight="bold">
-<text x="39" y="175">You</text><text x="120" y="116">Depot A</text>
-<text x="320" y="116">Depot B</text><text x="400" y="175">Me</text>
-</g>
-<g class="legend" text-anchor="middle" font-size="13" font-weight="bold">
-<text x="220" y="15">Packet radio</text>
+<use href="#handset" x="43" y="127" class="station"/>
+<use href="#mast" x="220" y="36" class="station"/>
+<use href="#handset" x="397" y="127" class="station"/>
+<g text-anchor="middle" font-size="18" font-weight="bold">
+<text x="43" y="174">Alice</text><text x="220" y="82">East depot</text><text x="397" y="174">Bob</text>
+<text x="81" y="26">08:00</text><text x="359" y="26">18:00</text>
 </g>
 </svg>
-<div class="journey-controls" role="group" aria-label="Follow the message" hidden>
-<button type="button" aria-controls="journey-log" aria-pressed="true">1. Send</button>
-<button type="button" aria-controls="journey-log" aria-pressed="false">2. Forward</button>
-<button type="button" aria-controls="journey-log" aria-pressed="false">3. Catch up</button>
+<div class="journey-controls" role="group" aria-label="Choose an outcome" hidden>
+<button type="button" aria-controls="journey-log" aria-pressed="true">Handover</button>
+<button type="button" aria-controls="journey-log" aria-pressed="false">Reply lost</button>
+<button type="button" aria-controls="journey-log" aria-pressed="false">Depot full</button>
 </div>
-<ol id="journey-log" aria-live="polite" aria-atomic="true">
-<li>You send the message. Depot A saves it and confirms it has a copy. You switch off. My radio is still off.</li>
-<li>Later, the packet link opens. Depot A passes a copy to Depot B. Both our radios are off.</li>
-<li>The link has closed. I switch on, ask Depot B what I missed and get your message.</li>
-</ol>
-<p class="lab-note">Software experiment. The test builds use local depots.</p>
+<ul id="journey-log" aria-live="polite" aria-atomic="true">
+<li><strong>Handover.</strong> East confirms it will keep the report until midnight. Alice can switch off. Bob collects it at six. Alice still has no reply from Bob.</li>
+<li><strong>Reply lost.</strong> East keeps the report but its answer never reaches Alice. Bob collects it at six while Alice still sees no confirmation.</li>
+<li><strong>Depot full.</strong> East refuses the report to keep its earlier promises. Alice keeps her original. If she leaves now, Bob finds nothing at East.</li>
+</ul>
+<p class="lab-note">An example of the proposed service. The earlier trial software cannot reserve space for a report.</p>
 </figure>
 </section>
-
-<div class="reading">
-<section>
-<h2>What a receipt tells you</h2>
-<p><strong>Sent</strong> means the message went out over the radio. A depot might have missed it. Or the depot might have saved it and you missed the reply.</p>
-<p><strong>Stored</strong> means a depot confirmed it saved a copy. You can switch off knowing another station has it. You still don't know whether I've picked it up. Depots keep messages for a limited time.</p>
-<p>If you need an answer from me, ask me to reply.</p>
-</section>
-<section>
-<h2>What you can try today</h2>
-<p>The test builds use MeshCore private channels. A group can set up a depot, share an invite, send short reports and catch up after time out of range. The radios can do this without the internet.</p>
-<p>Meshkeep began with marshals sending checkpoint reports. That's still a useful way to try it. For urgent traffic, keep using your voice net.</p>
-<p><a href="guides/">Read the trial guides</a> &middot; <a href="status.html#builds">Find test builds</a></p>
-</section>
+<section class="reading">
+<div>
+<h2>Why a local depot?</h2>
+<p>Two people can use the same hilltop hours apart. The depot stays on between visits. Neither person needs an internet connection or an event to join.</p>
+<p><a href="privacy-and-rules.html">Who can read the report?</a></p>
 </div>
-
+<div>
+<h2>What have we tried?</h2>
+<p>In software tests a depot sometimes had the report while the sender was still waiting for confirmation. With two senders starting together, both could miss out entirely.</p>
+<p><a href="status.html#experiments">See the results and missed targets</a></p>
+</div>
+</section>
 <section class="direction" id="direction">
-<p class="eyebrow">Where we're heading</p>
-<h2>Different radios, different times</h2>
-<p>We want two people to be able to exchange messages without the internet, even if they use different kinds of radio and never hear the same station. A group of friends should be able to pick up a conversation where they left off, without setting up a new event each time.</p>
-<p>In software, a message has already crossed two separate MeshCore networks over a simulated packet radio link. There was never a working path all the way from sender to listener.</p>
-<p>The hard part is often the first hop. If two people press Send together, their messages can collide at the first repeater. And a station busy helping people catch up can get in the way of the reply you're waiting for.</p>
-<p><a href="status.html#experiments">What the experiments showed</a> &middot; <a href="https://m0lte.uk/posts/can-i-switch-the-radio-off/">Read the project story</a></p>
+<h2>Follow the first build</h2>
+<p>We plan to start with ordinary MeshCore radios and a small computer at each station. There is no protected handover build to install yet.</p>
+<p><a href="build-plan.html">Follow the build plan</a> &middot; <a href="guides/">Looking for the earlier trial guides?</a></p>
 </section>
 </main>
 <footer class="site-foot">
-<p>An independent project built on MeshCore; not affiliated with or endorsed by the MeshCore team. Text CC BY 4.0.</p>
-<p><a href="console/">Console</a> | <a href="https://github.com/meshkeep/meshkeep-spec">Design and source</a> | <a href="privacy.html">App privacy</a></p>
+<p>Meshkeep is an independent radio project. It has no affiliation with the MeshCore team. Text CC BY 4.0.</p>
+<p><a href="build-plan.html">Build plan</a> &middot; <a href="https://github.com/meshkeep/meshkeep-spec">Design</a> &middot; <a href="console/">Trial console</a> &middot; <a href="privacy.html">Trial app privacy</a></p>
 </footer>
 </body>
 </html>
